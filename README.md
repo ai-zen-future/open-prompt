@@ -76,6 +76,54 @@ Every prompt is represented as a structured object with:
 
 ---
 
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                        USER INPUT                                    │
+│  "Generate a SEO article EEAT evaluation prompt"                    │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 1: INTENT CLASSIFIER                                         │
+│  • Multi-intent detection with confidence scoring                   │
+│  • Each intent: reasoning + suggested direction                    │
+│  Output: [SEO Content Evaluation (95%), Quality Assessment (88%)]  │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 2: STRUCTURE FRAMEWORK SELECTOR                              │
+│  • Maps intents to optimal thinking frameworks                     │
+│  • Selects from CoT, MECE, SCQA, ToT, ReAct, or creates custom    │
+│  Output: [CoT (0.92), MECE (0.87)]                                  │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 3: PROMPT IR GENERATOR                                       │
+│  • Creates Cartesian product: Intent × Framework                    │
+│  • Generates structured PromptIR for each combination               │
+│  Output: 2-6 PromptIR variations per user input                     │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 4: FINAL PROMPT CONSTRUCTOR                                  │
+│  • Transforms PromptIR into polished, ready-to-use prompts          │
+│  • Style modes: General | GPT | Claude                              │
+│  Output: Production prompts ready for deployment                    │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                    FINAL PROMPT OUTPUT                              │
+│  Optimized for target provider with proper structure and language   │
+└─────────────────────────────────────────────────────────────────────┘
+```
+---
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -145,55 +193,8 @@ const finalPrompt = await finalConstructor.construct({
 console.log(finalPrompt.finalPrompt.content);
 ```
 
----
 
-## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        USER INPUT                                    │
-│  "Generate a SEO article EEAT evaluation prompt"                    │
-└──────────────────────────┬──────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  LAYER 1: INTENT CLASSIFIER                                         │
-│  • Multi-intent detection with confidence scoring                   │
-│  • Each intent: reasoning + suggested direction                    │
-│  Output: [SEO Content Evaluation (95%), Quality Assessment (88%)]  │
-└──────────────────────────┬──────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  LAYER 2: STRUCTURE FRAMEWORK SELECTOR                              │
-│  • Maps intents to optimal thinking frameworks                     │
-│  • Selects from CoT, MECE, SCQA, ToT, ReAct, or creates custom    │
-│  Output: [CoT (0.92), MECE (0.87)]                                  │
-└──────────────────────────┬──────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  LAYER 3: PROMPT IR GENERATOR                                       │
-│  • Creates Cartesian product: Intent × Framework                    │
-│  • Generates structured PromptIR for each combination               │
-│  Output: 2-6 PromptIR variations per user input                     │
-└──────────────────────────┬──────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  LAYER 4: FINAL PROMPT CONSTRUCTOR                                  │
-│  • Transforms PromptIR into polished, ready-to-use prompts          │
-│  • Style modes: General | GPT | Claude                              │
-│  • Auto-detects language (Chinese, Japanese, Korean, English)       │
-│  Output: Production prompts ready for deployment                    │
-└──────────────────────────┬──────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                    FINAL PROMPT OUTPUT                              │
-│  Optimized for target provider with proper structure and language   │
-└─────────────────────────────────────────────────────────────────────┘
-```
 ---
 
 ## 📚 Documentation

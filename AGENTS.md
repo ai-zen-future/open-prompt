@@ -91,6 +91,27 @@ core/llm/
    - Feature details → Keep in `docs/spec/`, reference from AGENTS.md
    - Unit tests → Follow standard test directory conventions
 
+- **Code Comment Guidelines (CRITICAL)**:
+   - **Logic-Focused Comments**: Only write comments that explain the business logic, algorithm, or "why" behind the code. Do NOT comment on obvious implementation details.
+   - **No Implementation Thoughts**: Do NOT include implementation thought process, requirements, or step-by-step reasoning in comments. Comments should describe WHAT the code does logically, not HOW it was implemented or WHY it was implemented in a certain way.
+   - **English-Only Comments**: ALL comments must be written in English only, regardless of the project's primary language.
+   - **Examples**:
+     ```typescript
+     // ✅ GOOD: Explains the logic/purpose
+     // Calculate compound interest using the formula A = P(1 + r)^t
+
+     // ❌ BAD: Implementation detail/redundant
+     // Loop through the array and increment counter
+
+     // ❌ BAD: Implementation thought process
+     // I chose to use a Map here because it provides O(1) lookup
+
+     // ❌ BAD: Requirements/step-by-step
+     // Step 1: Validate input
+     // Step 2: Transform data
+     // Step 3: Return result
+     ```
+
 ### 3.3 Core Implementation Capabilities (CRITICAL)
 
 The core package must implement the following four-layer architecture for prompt generation:

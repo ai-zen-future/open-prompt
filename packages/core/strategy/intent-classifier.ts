@@ -65,7 +65,8 @@ export class IntentClassifier {
       // Valid input - return classification result
       const validResult: IntentClassificationResult = {
         isValid: true,
-        categories: this.filterCategoriesByConfidence(parsed.categories || []),
+        // categories: this.filterCategoriesByConfidence(parsed.categories || []),
+        categories: parsed.categories,
         summary: parsed.summary || '',
         timestamp: Date.now(),
       };
@@ -121,7 +122,8 @@ export class IntentClassifier {
    * - If TOP2 >= 0.95, also return TOP2
    * - Otherwise, only return TOP1
    */
-  private filterCategoriesByConfidence(categories: IntentCategory[]): IntentCategory[] {
+  // @ts-expect-error - Reserved method for future use
+  private _filterCategoriesByConfidence(categories: IntentCategory[]): IntentCategory[] {
     if (!categories || categories.length === 0) {
       return [];
     }

@@ -70,10 +70,11 @@ export class StructureFrameworkSelector {
       }));
 
       // Apply confidence-based filtering
-      const filteredFrameworks = this.filterFrameworksByConfidence(frameworks);
+      // const filteredFrameworks = this.filterFrameworksByConfidence(frameworks);
 
       return {
-        frameworks: filteredFrameworks,
+        // frameworks: filteredFrameworks,
+        frameworks: frameworks,
         overallReasoning: llmResponse.overall_reasoning,
         frameworkSuggestions: llmResponse.framework_suggestions,
         timestamp: Date.now(),
@@ -135,7 +136,8 @@ export class StructureFrameworkSelector {
    * - If TOP2 >= 0.95, also return TOP2
    * - Otherwise, only return TOP1
    */
-  private filterFrameworksByConfidence(frameworks: FrameworkSelection[]): FrameworkSelection[] {
+  // @ts-expect-error - Reserved method for future use
+  private _filterFrameworksByConfidence(frameworks: FrameworkSelection[]): FrameworkSelection[] {
     if (!frameworks || frameworks.length === 0) {
       return [];
     }

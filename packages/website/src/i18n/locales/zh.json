@@ -1,0 +1,100 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "cancel": "取消",
+    "save": "保存",
+    "copy": "复制",
+    "copied": "已复制！",
+    "processing": "正在处理...",
+    "executing": "正在执行 {stage}",
+    "waiting": "等待执行",
+    "notStarted": "{stage} 尚未开始",
+    "yourPrompt": "您的提示词：",
+    "step": "步骤 {step}",
+    "of": "/ {total}",
+    "previous": "上一步",
+    "next": "下一步",
+    "selected": "已选择",
+    "clickToSelect": "点击选择",
+    "proceedWithSelected": "基于勾选进行下一步 ({count} 个已选)",
+    "description": "描述",
+    "matchReasoning": "匹配理由",
+    "applicationHint": "应用建议",
+    "hideTemplate": "收起模板",
+    "viewTemplate": "查看模板",
+    "overallAnalysis": "整体分析",
+    "suggestions": "建议",
+    "basedOnIntents": "基于 {count} 个选中的 Intent 生成",
+    "pressCtrlEnterToSubmit": "按 Ctrl+Enter 提交",
+    "approachingCharLimit": "接近字符限制（最多 {max} 个字符）",
+    "maxCharLimitReached": "已达到最大字符限制",
+    "clickToUse": "点击使用",
+    "selectExampleOrWrite": "选择上面的示例或编写您自己的提示词",
+    "promptirCombinations": "共生成 {count} 个 PromptIR 组合",
+    "generateFinalPrompt": "生成最终 Prompt",
+    "confidence": "置信度"
+  },
+  "home": {
+    "title": "open-prompt",
+    "subtitle": "提示词不再是魔法，而是可确定的",
+    "inputPlaceholder": "描述您想要生成的内容...",
+    "createYourPrompt": "创建您的提示词",
+    "examples": {
+      "title": "示例提示",
+      "seo": "生成SEO文章EEAT评估提示词",
+      "docs": "为REST端点创建API文档",
+      "analysis": "分析电商用户行为数据",
+      "debug": "帮助调试React性能问题"
+    },
+    "generateButton": "生成",
+    "settingsButton": "设置"
+  },
+  "progress": {
+    "title": "生成进度",
+    "stages": {
+      "1": "意图分类",
+      "2": "结构框架选择",
+      "3": "提示词中间表示生成",
+      "4": "最终提示词构建"
+    },
+    "completed": "已完成",
+    "inProgress": "进行中",
+    "pending": "等待中",
+    "processing": "处理中...",
+    "retry": "重试",
+    "stage1Complete": "意图分类完成",
+    "stage1CompleteDesc": "请选择您想要继续的 Intent",
+    "stage1Failed": "意图分类失败",
+    "stage2Complete": "结构框架选择完成",
+    "stage2CompleteDesc": "已根据选中的 Intent 生成框架建议",
+    "stage2Failed": "结构框架选择失败",
+    "selectIntent": "请选择 Intent",
+    "selectIntentDesc": "请至少选择一个 Intent 继续",
+    "selectFramework": "请选择 Framework",
+    "selectFrameworkDesc": "请选择一个 Framework 继续",
+    "stage3Complete": "PromptIR 生成完成",
+    "stage3CompleteDesc": "PromptIR 已成功生成",
+    "stage3Failed": "PromptIR 生成失败"
+  },
+  "promptir": {
+    "title": "PromptIR查看器",
+    "view": "查看",
+    "edit": "编辑",
+    "export": "导出JSON"
+  },
+  "settings": {
+    "title": "设置",
+    "apiKey": "OpenAI API密钥",
+    "baseUrl": "基础URL（可选）",
+    "model": "模型",
+    "save": "保存",
+    "cancel": "取消",
+    "validation": {
+      "valid": "API密钥有效",
+      "invalid": "无效的API密钥",
+      "checking": "验证中..."
+    }
+  }
+}
