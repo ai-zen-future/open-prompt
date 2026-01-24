@@ -1,8 +1,5 @@
-import type { LLMClient } from '../llm';
-import {
-  INTENT_CLASSIFIER_SYSTEM_PROMPT,
-  buildUserPrompt,
-} from '../prompts';
+import type { LLMClient } from "../llm";
+import { INTENT_CLASSIFIER_SYSTEM_PROMPT, buildUserPrompt } from "../prompts";
 import type {
   IntentCategory,
   IntentClassificationResult,
@@ -10,7 +7,7 @@ import type {
   IntentClassifierOutput,
   IntentInstance,
   InvalidInputResult,
-} from './types/intent.types';
+} from "./types/intent.types";
 
 /**
  * Intent Classifier
@@ -33,15 +30,17 @@ export class IntentClassifier {
    * Classify user intent from input text
    * Returns either IntentClassificationResult or InvalidInputResult
    */
-  async classify(input: IntentClassifierInput): Promise<IntentClassifierOutput> {
+  async classify(
+    input: IntentClassifierInput,
+  ): Promise<IntentClassifierOutput> {
     const userPrompt = buildUserPrompt(input);
 
     try {
       const response = await this.llmClient.chat({
         model: this.model,
         messages: [
-          { role: 'system', content: this.systemPrompt },
-          { role: 'user', content: userPrompt },
+          { role: "system", content: this.systemPrompt },
+          { role: "user", content: userPrompt },
         ],
         temperature: 0.7, // Balance creativity and reliability
         maxTokens: 800,
@@ -67,13 +66,13 @@ export class IntentClassifier {
         isValid: true,
         // categories: this.filterCategoriesByConfidence(parsed.categories || []),
         categories: parsed.categories,
-        summary: parsed.summary || '',
+        summary: parsed.summary || "",
         timestamp: Date.now(),
       };
       return validResult;
     } catch (error) {
       throw new Error(
-        `Intent classification failed: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Intent classification failed: ${error instanceof Error ? error.message : "Unknown error"}`,
       );
     }
   }
@@ -92,14 +91,14 @@ export class IntentClassifier {
       } else {
         // Handle incomplete markdown blocks (missing closing ```)
         // Remove opening ```json or ``` if present
-        jsonContent = content.replace(/^```(?:json)?\s*/, '').trim();
+        jsonContent = content.replace(/^```(?:json)?\s*/, "").trim();
       }
 
       // Try parsing extracted JSON or entire response as JSON
       return JSON.parse(jsonContent);
     } catch (error) {
       throw new Error(
-        `Failed to parse LLM response as JSON: ${error instanceof Error ? error.message : 'Unknown error'}\nResponse content:\n${content}`
+        `Failed to parse LLM response as JSON: ${error instanceof Error ? error.message : "Unknown error"}\nResponse content:\n${content}`,
       );
     }
   }
@@ -123,7 +122,9 @@ export class IntentClassifier {
    * - Otherwise, only return TOP1
    */
   // @ts-expect-error - Reserved method for future use
-  private _filterCategoriesByConfidence(categories: IntentCategory[]): IntentCategory[] {
+  private _filterCategoriesByConfidence(
+    categories: IntentCategory[],
+  ): IntentCategory[] {
     if (!categories || categories.length === 0) {
       return [];
     }
@@ -137,7 +138,7 @@ export class IntentClassifier {
 
     const allIntents: IntentWithCategory[] = [];
     categories.forEach((category, categoryIndex) => {
-      category.intents.forEach(intent => {
+      category.intents.forEach((intent) => {
         allIntents.push({
           intent,
           categoryIndex,
@@ -170,7 +171,7 @@ export class IntentClassifier {
     // Step 4: Reconstruct categories with filtered intents
     const resultMap = new Map<number, IntentInstance[]>();
 
-    intentsToKeep.forEach(item => {
+    intentsToKeep.forEach((item) => {
       if (!resultMap.has(item.categoryIndex)) {
         resultMap.set(item.categoryIndex, []);
       }
@@ -188,8 +189,8 @@ export class IntentClassifier {
 
     // Sort result by highest intent confidence (descending)
     result.sort((a, b) => {
-      const maxA = Math.max(...a.intents.map(i => i.confidence), 0);
-      const maxB = Math.max(...b.intents.map(i => i.confidence), 0);
+      const maxA = Math.max(...a.intents.map((i) => i.confidence), 0);
+      const maxB = Math.max(...b.intents.map((i) => i.confidence), 0);
       return maxB - maxA;
     });
 

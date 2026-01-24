@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 import type {
   IntentClassificationResult,
   FrameworkSelectorOutput,
@@ -6,7 +6,7 @@ import type {
   PromptIRGenerationOutput,
   FinalPromptConstructorOutput,
   IntentInstance,
-} from '@open-prompt/core';
+} from "@open-prompt/core";
 
 interface GenerationProgress {
   stage1: IntentClassificationResult | null;
@@ -15,7 +15,7 @@ interface GenerationProgress {
   stage4: FinalPromptConstructorOutput | null;
 }
 
-type StageStatus = 'idle' | 'running' | 'completed' | 'error';
+type StageStatus = "idle" | "running" | "completed" | "error";
 
 interface StageExecutionStatus {
   stage1: StageStatus;
@@ -71,10 +71,10 @@ const initialProgress: GenerationProgress = {
 };
 
 const initialStageExecutionStatus: StageExecutionStatus = {
-  stage1: 'idle',
-  stage2: 'idle',
-  stage3: 'idle',
-  stage4: 'idle',
+  stage1: "idle",
+  stage2: "idle",
+  stage3: "idle",
+  stage4: "idle",
 };
 
 export const useGenerationStore = create<GenerationState>((set, get) => ({
@@ -101,7 +101,10 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
       executionTime: null,
       viewingStep: 1,
       selectedIntents: [],
-      stageExecutionStatus: { ...initialStageExecutionStatus, stage1: 'running' },
+      stageExecutionStatus: {
+        ...initialStageExecutionStatus,
+        stage1: "running",
+      },
     }),
 
   setStage: (stage) => set({ currentStage: stage }),
@@ -110,7 +113,10 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
     set((state) => ({
       progress: { ...state.progress, stage1: data },
       currentStage: 1, // Stay at stage 1 until user makes selection
-      stageExecutionStatus: { ...state.stageExecutionStatus, stage1: 'completed' },
+      stageExecutionStatus: {
+        ...state.stageExecutionStatus,
+        stage1: "completed",
+      },
       isGenerating: false, // Stop generating, wait for user selection
     })),
 
@@ -118,7 +124,10 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
     set((state) => ({
       progress: { ...state.progress, stage2: data },
       currentStage: 2,
-      stageExecutionStatus: { ...state.stageExecutionStatus, stage2: 'completed' },
+      stageExecutionStatus: {
+        ...state.stageExecutionStatus,
+        stage2: "completed",
+      },
       viewingStep: 2,
       isGenerating: false, // Stop after stage 2 for now
     })),
@@ -127,7 +136,10 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
     set((state) => ({
       progress: { ...state.progress, stage3: data },
       currentStage: 3,
-      stageExecutionStatus: { ...state.stageExecutionStatus, stage3: 'completed' },
+      stageExecutionStatus: {
+        ...state.stageExecutionStatus,
+        stage3: "completed",
+      },
       viewingStep: 3,
       isGenerating: false,
     })),
@@ -137,7 +149,10 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
       progress: { ...state.progress, stage4: data },
       currentStage: 4,
       isGenerating: false,
-      stageExecutionStatus: { ...state.stageExecutionStatus, stage4: 'completed' },
+      stageExecutionStatus: {
+        ...state.stageExecutionStatus,
+        stage4: "completed",
+      },
       viewingStep: 4,
     })),
 
@@ -148,10 +163,18 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
       // Mark current running stage as error
       stageExecutionStatus: {
         ...state.stageExecutionStatus,
-        ...(state.stageExecutionStatus.stage1 === 'running' && { stage1: 'error' }),
-        ...(state.stageExecutionStatus.stage2 === 'running' && { stage2: 'error' }),
-        ...(state.stageExecutionStatus.stage3 === 'running' && { stage3: 'error' }),
-        ...(state.stageExecutionStatus.stage4 === 'running' && { stage4: 'error' }),
+        ...(state.stageExecutionStatus.stage1 === "running" && {
+          stage1: "error",
+        }),
+        ...(state.stageExecutionStatus.stage2 === "running" && {
+          stage2: "error",
+        }),
+        ...(state.stageExecutionStatus.stage3 === "running" && {
+          stage3: "error",
+        }),
+        ...(state.stageExecutionStatus.stage4 === "running" && {
+          stage4: "error",
+        }),
       },
     })),
 
@@ -183,12 +206,18 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
   toggleIntentSelection: (intent) =>
     set((state) => {
       const isSelected = state.selectedIntents.some(
-        (i) => i.intentType === intent.intentType && i.reasoning === intent.reasoning
+        (i) =>
+          i.intentType === intent.intentType &&
+          i.reasoning === intent.reasoning,
       );
       if (isSelected) {
         return {
           selectedIntents: state.selectedIntents.filter(
-            (i) => !(i.intentType === intent.intentType && i.reasoning === intent.reasoning)
+            (i) =>
+              !(
+                i.intentType === intent.intentType &&
+                i.reasoning === intent.reasoning
+              ),
           ),
         };
       } else {
@@ -210,16 +239,16 @@ export const useGenerationStore = create<GenerationState>((set, get) => ({
         ...state.stageExecutionStatus,
         [`stage${stage}`]: status,
       },
-      isGenerating: status === 'running',
+      isGenerating: status === "running",
     })),
 
   // Helper getters
   getMaxCompletedStep: () => {
     const state = get();
-    if (state.stageExecutionStatus.stage4 === 'completed') return 4;
-    if (state.stageExecutionStatus.stage3 === 'completed') return 3;
-    if (state.stageExecutionStatus.stage2 === 'completed') return 2;
-    if (state.stageExecutionStatus.stage1 === 'completed') return 1;
+    if (state.stageExecutionStatus.stage4 === "completed") return 4;
+    if (state.stageExecutionStatus.stage3 === "completed") return 3;
+    if (state.stageExecutionStatus.stage2 === "completed") return 2;
+    if (state.stageExecutionStatus.stage1 === "completed") return 1;
     return 1;
   },
 

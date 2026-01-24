@@ -6,15 +6,15 @@ import type {
   GenerationRequest,
   GenerationResponse,
   GenerationOptions,
-} from '@/types/generation.types';
+} from "@/types/generation.types";
 import type {
   IntentClassificationResult,
   FrameworkSelectorOutput,
   PromptIRGenerationOutput,
   FinalPromptConstructorOutput,
-} from '@open-prompt/core';
+} from "@open-prompt/core";
 
-const API_BASE = '/api';
+const API_BASE = "/api";
 
 // ============================================================================
 // Stage-specific APIs
@@ -27,17 +27,27 @@ export async function generateStage1(
   userInput: string,
   apiKey: string,
   baseUrl?: string,
-  model?: string
-): Promise<{ success: boolean; data: IntentClassificationResult; error?: string }> {
+  model?: string,
+): Promise<{
+  success: boolean;
+  data: IntentClassificationResult;
+  error?: string;
+}> {
   const response = await fetch(`${API_BASE}/stage1`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ userInput, settings: { apiKey, baseUrl, model } }),
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ error: 'Unknown error' }));
-    return { success: false, data: null as any, error: error.error || 'Stage 1 failed' };
+    const error = await response
+      .json()
+      .catch(() => ({ error: "Unknown error" }));
+    return {
+      success: false,
+      data: null as any,
+      error: error.error || "Stage 1 failed",
+    };
   }
 
   return response.json();
@@ -51,17 +61,31 @@ export async function generateStage2(
   intents: any[],
   apiKey: string,
   baseUrl?: string,
-  model?: string
-): Promise<{ success: boolean; data: FrameworkSelectorOutput; error?: string }> {
+  model?: string,
+): Promise<{
+  success: boolean;
+  data: FrameworkSelectorOutput;
+  error?: string;
+}> {
   const response = await fetch(`${API_BASE}/stage2`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ userInput, intents, settings: { apiKey, baseUrl, model } }),
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      userInput,
+      intents,
+      settings: { apiKey, baseUrl, model },
+    }),
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ error: 'Unknown error' }));
-    return { success: false, data: null as any, error: error.error || 'Stage 2 failed' };
+    const error = await response
+      .json()
+      .catch(() => ({ error: "Unknown error" }));
+    return {
+      success: false,
+      data: null as any,
+      error: error.error || "Stage 2 failed",
+    };
   }
 
   return response.json();
@@ -76,11 +100,15 @@ export async function generateStage3(
   frameworkResult: FrameworkSelectorOutput,
   apiKey: string,
   baseUrl?: string,
-  model?: string
-): Promise<{ success: boolean; data: PromptIRGenerationOutput; error?: string }> {
+  model?: string,
+): Promise<{
+  success: boolean;
+  data: PromptIRGenerationOutput;
+  error?: string;
+}> {
   const response = await fetch(`${API_BASE}/stage3`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       userInput,
       intentResult,
@@ -90,8 +118,14 @@ export async function generateStage3(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ error: 'Unknown error' }));
-    return { success: false, data: null as any, error: error.error || 'Stage 3 failed' };
+    const error = await response
+      .json()
+      .catch(() => ({ error: "Unknown error" }));
+    return {
+      success: false,
+      data: null as any,
+      error: error.error || "Stage 3 failed",
+    };
   }
 
   return response.json();
@@ -106,11 +140,15 @@ export async function generateStage4(
   apiKey: string,
   baseUrl?: string,
   model?: string,
-  options?: GenerationOptions
-): Promise<{ success: boolean; data: FinalPromptConstructorOutput; error?: string }> {
+  options?: GenerationOptions,
+): Promise<{
+  success: boolean;
+  data: FinalPromptConstructorOutput;
+  error?: string;
+}> {
   const response = await fetch(`${API_BASE}/stage4`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       promptIR,
       originalUserInput,
@@ -120,8 +158,14 @@ export async function generateStage4(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ error: 'Unknown error' }));
-    return { success: false, data: null as any, error: error.error || 'Stage 4 failed' };
+    const error = await response
+      .json()
+      .catch(() => ({ error: "Unknown error" }));
+    return {
+      success: false,
+      data: null as any,
+      error: error.error || "Stage 4 failed",
+    };
   }
 
   return response.json();
@@ -140,7 +184,7 @@ export async function generatePrompt(
   apiKey: string,
   baseUrl?: string,
   model?: string,
-  options?: GenerationOptions
+  options?: GenerationOptions,
 ): Promise<GenerationResponse> {
   const request: GenerationRequest = {
     userInput,
@@ -153,18 +197,18 @@ export async function generatePrompt(
   };
 
   const response = await fetch(`${API_BASE}/generate`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(request),
   });
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({
-      error: 'Unknown error',
+      error: "Unknown error",
     }));
-    throw new Error(error.error || 'Generation failed');
+    throw new Error(error.error || "Generation failed");
   }
 
   return response.json();
@@ -179,18 +223,18 @@ export async function generatePrompt(
  */
 export async function validateApiKey(
   apiKey: string,
-  baseUrl?: string
+  baseUrl?: string,
 ): Promise<{ valid: boolean; model?: string; error?: string }> {
   const response = await fetch(`${API_BASE}/validate-key`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ apiKey, baseUrl }),
   });
 
   if (!response.ok) {
-    return { valid: false, error: 'Validation request failed' };
+    return { valid: false, error: "Validation request failed" };
   }
 
   return response.json();

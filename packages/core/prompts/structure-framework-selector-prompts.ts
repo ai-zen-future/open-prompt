@@ -248,7 +248,7 @@ export function buildStructureFrameworkSelectorUserPrompt(
     confidence: number;
     suggestedPromptDirection?: string;
   }>,
-  userInput: string
+  userInput: string,
 ): string {
   const intentSummary = intents
     .map(
@@ -260,10 +260,10 @@ export function buildStructureFrameworkSelectorUserPrompt(
 ${
   intent.suggestedPromptDirection
     ? `- Suggested Direction: ${intent.suggestedPromptDirection}`
-    : ''
-}`
+    : ""
+}`,
     )
-    .join('\n');
+    .join("\n");
 
   return `# User Input
 

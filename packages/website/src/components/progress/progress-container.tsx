@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useGenerationStore } from '@/lib/generation-store';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { FlowDiagram } from './flow-diagram';
-import { IntentCards } from './intent-cards';
-import { FrameworkCards } from './framework-cards';
-import { PromptIRCards } from './promptir-cards';
-import { FinalPromptCards } from './final-prompt-cards';
-import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
-import { useI18n } from '@/components/providers/i18n-provider';
+import { useGenerationStore } from "@/lib/generation-store";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { FlowDiagram } from "./flow-diagram";
+import { IntentCards } from "./intent-cards";
+import { FrameworkCards } from "./framework-cards";
+import { PromptIRCards } from "./promptir-cards";
+import { FinalPromptCards } from "./final-prompt-cards";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { useI18n } from "@/components/providers/i18n-provider";
 
 interface ProgressContainerProps {
   userInput: string;
@@ -19,7 +19,12 @@ interface ProgressContainerProps {
   onProceedToStage4?: () => void;
 }
 
-export function ProgressContainer({ userInput, onProceedToStage2, onProceedToStage3, onProceedToStage4 }: ProgressContainerProps) {
+export function ProgressContainer({
+  userInput,
+  onProceedToStage2,
+  onProceedToStage3,
+  onProceedToStage4,
+}: ProgressContainerProps) {
   const { t } = useI18n();
   const {
     progress,
@@ -34,12 +39,19 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
   const maxCompletedStep = getMaxCompletedStep();
 
   // Get current step status
-  const currentStepStatus = stageExecutionStatus[`stage${viewingStep}` as keyof typeof stageExecutionStatus];
-  const isCurrentStepRunning = currentStepStatus === 'running';
-  const isCurrentStepCompleted = currentStepStatus === 'completed';
+  const currentStepStatus =
+    stageExecutionStatus[
+      `stage${viewingStep}` as keyof typeof stageExecutionStatus
+    ];
+  const isCurrentStepRunning = currentStepStatus === "running";
+  const isCurrentStepCompleted = currentStepStatus === "completed";
 
   // Navigation handlers
-  const canGoPrev = viewingStep > 1 && stageExecutionStatus[`stage${viewingStep - 1}` as keyof typeof stageExecutionStatus] === 'completed';
+  const canGoPrev =
+    viewingStep > 1 &&
+    stageExecutionStatus[
+      `stage${viewingStep - 1}` as keyof typeof stageExecutionStatus
+    ] === "completed";
   const canGoNext = viewingStep < maxCompletedStep;
 
   const handlePrev = () => {
@@ -56,24 +68,27 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
 
   // Stage titles - use i18n
   const stageTitles: Record<number, string> = {
-    1: t.progress.stages['1'],
-    2: t.progress.stages['2'],
-    3: t.progress.stages['3'],
-    4: t.progress.stages['4'],
+    1: t.progress.stages["1"],
+    2: t.progress.stages["2"],
+    3: t.progress.stages["3"],
+    4: t.progress.stages["4"],
   };
 
   // Render current step content
   const renderStepContent = () => {
     // Loading state for current step
     // Also show loading if we are at step 1 and status is idle (initial load)
-    if (isCurrentStepRunning || (viewingStep === 1 && currentStepStatus === 'idle')) {
+    if (
+      isCurrentStepRunning ||
+      (viewingStep === 1 && currentStepStatus === "idle")
+    ) {
       return (
         <Card className="w-full">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="mb-4 h-12 w-12 animate-spin text-primary" />
             <p className="text-lg font-semibold">{t.common.processing}</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              {t.common.executing.replace('{stage}', stageTitles[viewingStep])}
+              {t.common.executing.replace("{stage}", stageTitles[viewingStep])}
             </p>
           </CardContent>
         </Card>
@@ -82,7 +97,7 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
 
     // Step 1: Intent Classification
     if (viewingStep === 1 && progress.stage1) {
-      const isSelectable = stageExecutionStatus.stage2 === 'idle'; // Only selectable if stage 2 hasn't started
+      const isSelectable = stageExecutionStatus.stage2 === "idle"; // Only selectable if stage 2 hasn't started
       return (
         <Card className="w-full overflow-hidden">
           <CardHeader className="pb-3">
@@ -104,7 +119,7 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
 
     // Step 2: Framework Selection
     if (viewingStep === 2 && progress.stage2) {
-      const isSelectable = stageExecutionStatus.stage3 === 'idle'; // Only selectable if stage 3 hasn't started
+      const isSelectable = stageExecutionStatus.stage3 === "idle"; // Only selectable if stage 3 hasn't started
       return (
         <Card className="w-full overflow-hidden">
           <CardHeader className="pb-3">
@@ -114,7 +129,10 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
             </div>
             {selectedIntents.length > 0 && (
               <p className="text-sm text-muted-foreground mt-2">
-                {t.common.basedOnIntents.replace('{count}', String(selectedIntents.length))}
+                {t.common.basedOnIntents.replace(
+                  "{count}",
+                  String(selectedIntents.length),
+                )}
               </p>
             )}
           </CardHeader>
@@ -141,16 +159,16 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
           </CardHeader>
           <CardContent>
             <PromptIRCards data={progress.stage3} />
-            {stageExecutionStatus.stage4 === 'idle' && onProceedToStage4 && (
+            {stageExecutionStatus.stage4 === "idle" && onProceedToStage4 && (
               <div className="mt-6 flex justify-end">
                 <Button onClick={onProceedToStage4} className="gap-2">
-                  {t.common.generateFinalPrompt || 'Generate Final Prompt'}
+                  {t.common.generateFinalPrompt || "Generate Final Prompt"}
                   <ChevronRight className="h-4 w-4" />
                 </Button>
               </div>
             )}
           </CardContent>
-        </Card >
+        </Card>
       );
     }
 
@@ -172,13 +190,16 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
     }
 
     // Empty state - waiting for data
-    if (!isCurrentStepRunning && !progress[`stage${viewingStep}` as keyof typeof progress]) {
+    if (
+      !isCurrentStepRunning &&
+      !progress[`stage${viewingStep}` as keyof typeof progress]
+    ) {
       return (
         <Card className="w-full">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <p className="text-lg font-semibold">{t.common.waiting}</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              {t.common.notStarted.replace('{stage}', stageTitles[viewingStep])}
+              {t.common.notStarted.replace("{stage}", stageTitles[viewingStep])}
             </p>
           </CardContent>
         </Card>
@@ -200,7 +221,9 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
         {/* User Input Display */}
         <Card className="mb-6 w-full">
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground mb-1">{t.common.yourPrompt}</p>
+            <p className="text-sm text-muted-foreground mb-1">
+              {t.common.yourPrompt}
+            </p>
             <p className="text-base break-words">{userInput}</p>
           </CardContent>
         </Card>
@@ -218,9 +241,7 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
         )}
 
         {/* Current Step Content */}
-        <div className="flex-1">
-          {renderStepContent()}
-        </div>
+        <div className="flex-1">{renderStepContent()}</div>
 
         {/* Navigation Footer */}
         {(isCurrentStepCompleted || maxCompletedStep > 1) && (
@@ -236,8 +257,12 @@ export function ProgressContainer({ userInput, onProceedToStage2, onProceedToSta
             </Button>
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>{t.common.step.replace('{step}', String(viewingStep))}</span>
-              <span>{t.common.of.replace('{total}', String(maxCompletedStep))}</span>
+              <span>
+                {t.common.step.replace("{step}", String(viewingStep))}
+              </span>
+              <span>
+                {t.common.of.replace("{total}", String(maxCompletedStep))}
+              </span>
             </div>
 
             <Button

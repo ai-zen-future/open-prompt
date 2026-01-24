@@ -1,6 +1,6 @@
-import { useSettingsStore } from '@/lib/store';
-import type { Settings, Theme, Language } from '@/types/settings.types';
-import { useEffect } from 'react';
+import { useSettingsStore } from "@/lib/store";
+import type { Settings, Theme, Language } from "@/types/settings.types";
+import { useEffect } from "react";
 
 /**
  * Hook to access and manage settings

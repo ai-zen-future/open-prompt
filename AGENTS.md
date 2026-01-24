@@ -50,9 +50,9 @@ All LLM calls must follow this strict architecture:
 - **No Direct SDK Calls**: Business logic layers MUST NOT directly call model SDKs
 - **Unified Interface**: The entire project should only depend on the `LLMClient` interface, not specific provider implementations
 - **Provider Implementations**: New model providers must:
-   - Implement the unified `LLMClient` interface
-   - Be placed in `core/llm/providers/*` (e.g., `core/llm/providers/openai.ts`)
-   - Follow the established provider pattern
+  - Implement the unified `LLMClient` interface
+  - Be placed in `core/llm/providers/*` (e.g., `core/llm/providers/openai.ts`)
+  - Follow the established provider pattern
 
 **Example structure:**
 
@@ -70,47 +70,48 @@ core/llm/
 
 - **Temporary Test Code Directory**: All AI-generated temporary test code, experimental scripts, and quick validation snippets MUST be placed in `temp/test/` at the repository root. Do NOT scatter temporary test files in other directories.
 
-   **Unit tests are exempt** from this rule and should follow standard conventions:
-   - `packages/*/tests/` or `packages/*/src/__tests__/` for package-specific unit tests
-   - Test files co-located with source code using `.test.ts` or `.spec.ts` suffixes
+  **Unit tests are exempt** from this rule and should follow standard conventions:
+  - `packages/*/tests/` or `packages/*/src/__tests__/` for package-specific unit tests
+  - Test files co-located with source code using `.test.ts` or `.spec.ts` suffixes
 
 - **Global Rules Maintenance**: Every code modification MUST include a check to determine if global rules in AGENTS.md need adjustment. If code changes reveal new patterns or requirements, update AGENTS.md accordingly.
 
 - **Single Source of Truth**: AGENTS.md should ONLY contain:
-   - Global architectural principles
-   - Cross-cutting concerns
-   - Repository-wide rules
-   - Technology stack decisions
+  - Global architectural principles
+  - Cross-cutting concerns
+  - Repository-wide rules
+  - Technology stack decisions
 
 - **Reference-Based Documentation**: Feature-specific details, implementation guides, and module-specific documentation should be placed in `docs/spec/*.md` and referenced from AGENTS.md using links. This keeps AGENTS.md focused on global rules while maintaining detailed documentation elsewhere.
 
 - **Workflow:**
-   - AI generates specs → `docs/spec/feature-name.md`
-   - AI generates test scripts → `temp/test/feature-name.test.ts`
-   - Implementation completed → Review if AGENTS.md needs updates
-   - Feature details → Keep in `docs/spec/`, reference from AGENTS.md
-   - Unit tests → Follow standard test directory conventions
+  - AI generates specs → `docs/spec/feature-name.md`
+  - AI generates test scripts → `temp/test/feature-name.test.ts`
+  - Implementation completed → Review if AGENTS.md needs updates
+  - Feature details → Keep in `docs/spec/`, reference from AGENTS.md
+  - Unit tests → Follow standard test directory conventions
 
 - **Code Comment Guidelines (CRITICAL)**:
-   - **Logic-Focused Comments**: Only write comments that explain the business logic, algorithm, or "why" behind the code. Do NOT comment on obvious implementation details.
-   - **No Implementation Thoughts**: Do NOT include implementation thought process, requirements, or step-by-step reasoning in comments. Comments should describe WHAT the code does logically, not HOW it was implemented or WHY it was implemented in a certain way.
-   - **English-Only Comments**: ALL comments must be written in English only, regardless of the project's primary language.
-   - **Examples**:
-     ```typescript
-     // ✅ GOOD: Explains the logic/purpose
-     // Calculate compound interest using the formula A = P(1 + r)^t
+  - **Logic-Focused Comments**: Only write comments that explain the business logic, algorithm, or "why" behind the code. Do NOT comment on obvious implementation details.
+  - **No Implementation Thoughts**: Do NOT include implementation thought process, requirements, or step-by-step reasoning in comments. Comments should describe WHAT the code does logically, not HOW it was implemented or WHY it was implemented in a certain way.
+  - **English-Only Comments**: ALL comments must be written in English only, regardless of the project's primary language.
+  - **Examples**:
 
-     // ❌ BAD: Implementation detail/redundant
-     // Loop through the array and increment counter
+    ```typescript
+    // ✅ GOOD: Explains the logic/purpose
+    // Calculate compound interest using the formula A = P(1 + r)^t
 
-     // ❌ BAD: Implementation thought process
-     // I chose to use a Map here because it provides O(1) lookup
+    // ❌ BAD: Implementation detail/redundant
+    // Loop through the array and increment counter
 
-     // ❌ BAD: Requirements/step-by-step
-     // Step 1: Validate input
-     // Step 2: Transform data
-     // Step 3: Return result
-     ```
+    // ❌ BAD: Implementation thought process
+    // I chose to use a Map here because it provides O(1) lookup
+
+    // ❌ BAD: Requirements/step-by-step
+    // Step 1: Validate input
+    // Step 2: Transform data
+    // Step 3: Return result
+    ```
 
 ### 3.3 Core Implementation Capabilities (CRITICAL)
 
@@ -121,14 +122,14 @@ The core package must implement the following four-layer architecture for prompt
 - **Structure Framework Selector**: Based on identified intents, selects and supplements the most appropriate thinking structure frameworks (MECE, ACE framework, autoregressive decomposition thinking, etc.). Must map intents to optimal cognitive structure frameworks for structured reasoning.
 
 - **Prompt IR Generator**: Generates structured PromptIR for each intent by combining:
-   - Original user input
-   - Intent classification results
-   - Selected thinking structure frameworks
+  - Original user input
+  - Intent classification results
+  - Selected thinking structure frameworks
 
-   Must produce PromptIR outputs optimized for each intent direction with structure framework integration.
+  Must produce PromptIR outputs optimized for each intent direction with structure framework integration.
 
 - **Final Prompt Constructor**: Transforms PromptIR into polished, provider-optimized prompts.
-   Must output ready-to-use prompts (string or messages) aligned with the target style and language.
+  Must output ready-to-use prompts (string or messages) aligned with the target style and language.
 
 [See detailed spec: docs/spec/core-capabilities.md](../docs/spec/core-capabilities.md)
 
@@ -180,7 +181,10 @@ import type {
   IntentClassificationResult,
   IntentInstance,
 } from "./intent.types";
-import type { FrameworkSelection, FrameworkSelectorOutput } from "./structure-framework.types";
+import type {
+  FrameworkSelection,
+  FrameworkSelectorOutput,
+} from "./structure-framework.types";
 ```
 
 ## 4.Technology Stack
@@ -293,9 +297,9 @@ tsc --noEmit
 - **Monorepo Management**: Uses pnpm workspaces with centralized build and test scripts
 - **Type Safety**: TypeScript strict mode enabled across all packages with project references
 - **Testing Structure**:
-   - Integration tests: `packages/core/test/` (comprehensive strategy layer tests)
-   - Unit tests: `packages/*/tests/` or `packages/*/src/__tests__/`
-   - Temporary test code: `temp/test/` (for AI-generated experimental scripts)
+  - Integration tests: `packages/core/test/` (comprehensive strategy layer tests)
+  - Unit tests: `packages/*/tests/` or `packages/*/src/__tests__/`
+  - Temporary test code: `temp/test/` (for AI-generated experimental scripts)
 - **Entry Points**: Extension uses WXT's entrypoints pattern (popup entrypoint created)
 - **Config Files**: All packages have their own `package.json` and `tsconfig.json` extending the root configuration
 - **LLM Monitor**: Any LLM performance tracking, latency metrics, or provider observability should be captured via the centralized LLM abstraction in `packages/core/llm/` and reported through a shared monitor/logging interface (avoid ad-hoc logging in business logic).

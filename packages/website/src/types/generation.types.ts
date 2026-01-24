@@ -8,7 +8,7 @@ import type {
   FrameworkSelectorOutput,
   PromptIRGenerationOutput,
   FinalPromptConstructorOutput,
-} from '@open-prompt/core';
+} from "@open-prompt/core";
 
 // ============================================================================
 // Request Types
@@ -25,8 +25,8 @@ export interface GenerationRequest {
 }
 
 export interface GenerationOptions {
-  styleMode?: 'gpt' | 'claude' | 'general';
-  outputFormat?: 'string' | 'messages';
+  styleMode?: "gpt" | "claude" | "general";
+  outputFormat?: "string" | "messages";
   languageOverride?: string;
 }
 
@@ -63,7 +63,7 @@ export interface GenerationError {
 
 export interface StageProgress {
   stage: 1 | 2 | 3 | 4;
-  status: 'pending' | 'in-progress' | 'completed' | 'failed';
+  status: "pending" | "in-progress" | "completed" | "failed";
   data?: any;
   error?: string;
 }
@@ -78,35 +78,33 @@ export interface ValidationResult {
 }
 
 export function validateGenerationRequest(
-  request: any
+  request: any,
 ): request is GenerationRequest {
   return (
-    typeof request === 'object' &&
-    typeof request.userInput === 'string' &&
+    typeof request === "object" &&
+    typeof request.userInput === "string" &&
     request.userInput.trim().length > 0 &&
-    typeof request.settings === 'object' &&
-    typeof request.settings.apiKey === 'string' &&
+    typeof request.settings === "object" &&
+    typeof request.settings.apiKey === "string" &&
     request.settings.apiKey.length > 0
   );
 }
 
 export function validateGenerationOptions(
-  options: any
+  options: any,
 ): options is GenerationOptions {
-  if (!options || typeof options !== 'object') {
+  if (!options || typeof options !== "object") {
     return true; // Options are optional
   }
 
   if (options.styleMode) {
-    if (
-      !['gpt', 'claude', 'general'].includes(options.styleMode)
-    ) {
+    if (!["gpt", "claude", "general"].includes(options.styleMode)) {
       return false;
     }
   }
 
   if (options.outputFormat) {
-    if (!['string', 'messages'].includes(options.outputFormat)) {
+    if (!["string", "messages"].includes(options.outputFormat)) {
       return false;
     }
   }

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import type { Locale } from '@/i18n/config';
-import { defaultLocale } from '@/i18n/config';
-import en from '@/i18n/locales/en.json';
-import zh from '@/i18n/locales/zh.json';
+import * as React from "react";
+import type { Locale } from "@/i18n/config";
+import { defaultLocale } from "@/i18n/config";
+import en from "@/i18n/locales/en.json";
+import zh from "@/i18n/locales/zh.json";
 
 const messages = {
   en,
@@ -19,28 +19,22 @@ interface I18nContextType {
   t: Messages;
 }
 
-const I18nContext = React.createContext<I18nContextType | undefined>(
-  undefined
-);
+const I18nContext = React.createContext<I18nContextType | undefined>(undefined);
 
-export function I18nProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = React.useState<Locale>(defaultLocale);
 
   // Load locale from localStorage on mount
   React.useEffect(() => {
-    const savedLocale = localStorage.getItem('open-prompt-locale') as Locale;
-    if (savedLocale && (savedLocale === 'en' || savedLocale === 'zh')) {
+    const savedLocale = localStorage.getItem("open-prompt-locale") as Locale;
+    if (savedLocale && (savedLocale === "en" || savedLocale === "zh")) {
       setLocaleState(savedLocale);
     }
   }, []);
 
   const setLocale = React.useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);
-    localStorage.setItem('open-prompt-locale', newLocale);
+    localStorage.setItem("open-prompt-locale", newLocale);
   }, []);
 
   const value = React.useMemo(
@@ -49,7 +43,7 @@ export function I18nProvider({
       setLocale,
       t: messages[locale],
     }),
-    [locale, setLocale]
+    [locale, setLocale],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
@@ -58,7 +52,7 @@ export function I18nProvider({
 export function useI18n() {
   const context = React.useContext(I18nContext);
   if (!context) {
-    throw new Error('useI18n must be used within I18nProvider');
+    throw new Error("useI18n must be used within I18nProvider");
   }
   return context;
 }

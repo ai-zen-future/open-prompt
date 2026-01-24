@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 import {
   Dialog,
   DialogContent,
@@ -8,13 +8,13 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { useSettingsStore } from '@/lib/store';
-import { useI18n } from '@/components/providers/i18n-provider';
-import { ApiKeyInput } from './api-key-input';
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useSettingsStore } from "@/lib/store";
+import { useI18n } from "@/components/providers/i18n-provider";
+import { ApiKeyInput } from "./api-key-input";
 
 interface SettingsDialogProps {
   open: boolean;
@@ -23,24 +23,18 @@ interface SettingsDialogProps {
 
 export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
   const { t } = useI18n();
-  const {
-    apiKey,
-    baseUrl,
-    model,
-    setApiKey,
-    setBaseUrl,
-    setModel,
-  } = useSettingsStore();
+  const { apiKey, baseUrl, model, setApiKey, setBaseUrl, setModel } =
+    useSettingsStore();
 
-  const [localApiKey, setLocalApiKey] = React.useState(apiKey || '');
-  const [localBaseUrl, setLocalBaseUrl] = React.useState(baseUrl || '');
+  const [localApiKey, setLocalApiKey] = React.useState(apiKey || "");
+  const [localBaseUrl, setLocalBaseUrl] = React.useState(baseUrl || "");
   const [localModel, setLocalModel] = React.useState(model);
 
   // Update local state when dialog opens
   React.useEffect(() => {
     if (open) {
-      setLocalApiKey(apiKey || '');
-      setLocalBaseUrl(baseUrl || '');
+      setLocalApiKey(apiKey || "");
+      setLocalBaseUrl(baseUrl || "");
       setLocalModel(model);
     }
   }, [open, apiKey, baseUrl, model]);
@@ -54,8 +48,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
 
   const handleCancel = () => {
     // Reset to current values
-    setLocalApiKey(apiKey || '');
-    setLocalBaseUrl(baseUrl || '');
+    setLocalApiKey(apiKey || "");
+    setLocalBaseUrl(baseUrl || "");
     setLocalModel(model);
     onOpenChange(false);
   };

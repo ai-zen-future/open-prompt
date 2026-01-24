@@ -1,15 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useCallback, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { ProgressContainer } from '@/components/progress/progress-container';
-import { useI18n } from '@/components/providers/i18n-provider';
-import { useSettings } from '@/hooks/use-settings';
-import { useToast } from '@/hooks/use-toast';
-import { useGenerationStore } from '@/lib/generation-store';
-import { generateStage1, generateStage2, generateStage3, generateStage4 } from '@/lib/api';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { useEffect, useState, useCallback, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { ProgressContainer } from "@/components/progress/progress-container";
+import { useI18n } from "@/components/providers/i18n-provider";
+import { useSettings } from "@/hooks/use-settings";
+import { useToast } from "@/hooks/use-toast";
+import { useGenerationStore } from "@/lib/generation-store";
+import {
+  generateStage1,
+  generateStage2,
+  generateStage3,
+  generateStage4,
+} from "@/lib/api";
+import { ArrowLeft, Loader2 } from "lucide-react";
 
 export default function ProgressPage() {
   const { t } = useI18n();
@@ -32,60 +37,72 @@ export default function ProgressPage() {
     reset,
   } = useGenerationStore();
 
-  const [userInput, setUserInput] = useState<string>('');
+  const [userInput, setUserInput] = useState<string>("");
   const hasStartedRef = useRef(false);
 
   // Execute Stage 1: Intent Classification
-  const executeStage1 = useCallback(async (input: string) => {
-    if (!apiKey) {
-      toast({
-        title: 'API Key Required',
-        description: 'Please configure your OpenAI API key in settings',
-        variant: 'destructive',
-      });
-      router.push('/');
-      return;
-    }
-
-    setStageStatus(1, 'running');
-
-    try {
-      const response = await generateStage1(
-        input,
-        apiKey,
-        baseUrl || undefined,
-        model || undefined
-      );
-
-      if (!response.success) {
-        throw new Error(response.error || 'Stage 1 failed');
+  const executeStage1 = useCallback(
+    async (input: string) => {
+      if (!apiKey) {
+        toast({
+          title: "API Key Required",
+          description: "Please configure your OpenAI API key in settings",
+          variant: "destructive",
+        });
+        router.push("/");
+        return;
       }
 
-      updateStage1(response.data);
+      setStageStatus(1, "running");
 
-      toast({
-        title: t.progress.stage1Complete,
-        description: t.progress.stage1CompleteDesc,
-      });
-    } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : 'Unknown error occurred';
-      setError(errorMessage);
-      toast({
-        title: t.progress.stage1Failed,
-        description: errorMessage,
-        variant: 'destructive',
-      });
-    }
-  }, [apiKey, baseUrl, model, router, setError, setStageStatus, toast, updateStage1]);
+      try {
+        const response = await generateStage1(
+          input,
+          apiKey,
+          baseUrl || undefined,
+          model || undefined,
+        );
+
+        if (!response.success) {
+          throw new Error(response.error || "Stage 1 failed");
+        }
+
+        updateStage1(response.data);
+
+        toast({
+          title: t.progress.stage1Complete,
+          description: t.progress.stage1CompleteDesc,
+        });
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Unknown error occurred";
+        setError(errorMessage);
+        toast({
+          title: t.progress.stage1Failed,
+          description: errorMessage,
+          variant: "destructive",
+        });
+      }
+    },
+    [
+      apiKey,
+      baseUrl,
+      model,
+      router,
+      setError,
+      setStageStatus,
+      toast,
+      updateStage1,
+    ],
+  );
 
   // Execute Stage 2: Framework Selection with selected intents
   const executeStage2 = useCallback(async () => {
     if (!apiKey) {
       toast({
-        title: 'API Key Required',
-        description: 'Please configure your OpenAI API key in settings',
-        variant: 'destructive',
+        title: "API Key Required",
+        description: "Please configure your OpenAI API key in settings",
+        variant: "destructive",
       });
       return;
     }
@@ -94,12 +111,12 @@ export default function ProgressPage() {
       toast({
         title: t.progress.selectIntent,
         description: t.progress.selectIntentDesc,
-        variant: 'destructive',
+        variant: "destructive",
       });
       return;
     }
 
-    setStageStatus(2, 'running');
+    setStageStatus(2, "running");
 
     try {
       const response = await generateStage2(
@@ -107,11 +124,11 @@ export default function ProgressPage() {
         selectedIntents,
         apiKey,
         baseUrl || undefined,
-        model || undefined
+        model || undefined,
       );
 
       if (!response.success) {
-        throw new Error(response.error || 'Stage 2 failed');
+        throw new Error(response.error || "Stage 2 failed");
       }
 
       updateStage2(response.data);
@@ -122,57 +139,77 @@ export default function ProgressPage() {
       });
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : 'Unknown error occurred';
+        err instanceof Error ? err.message : "Unknown error occurred";
       setError(errorMessage);
       toast({
         title: t.progress.stage2Failed,
         description: errorMessage,
-        variant: 'destructive',
+        variant: "destructive",
       });
     }
-  }, [apiKey, baseUrl, model, selectedIntents, setError, setStageStatus, toast, updateStage2, userInput, t.progress.selectIntent, t.progress.selectIntentDesc, t.progress.stage2Complete, t.progress.stage2CompleteDesc, t.progress.stage2Failed]);
+  }, [
+    apiKey,
+    baseUrl,
+    model,
+    selectedIntents,
+    setError,
+    setStageStatus,
+    toast,
+    updateStage2,
+    userInput,
+    t.progress.selectIntent,
+    t.progress.selectIntentDesc,
+    t.progress.stage2Complete,
+    t.progress.stage2CompleteDesc,
+    t.progress.stage2Failed,
+  ]);
 
   // Execute Stage 3: PromptIR Generation with selected intents + framework
   const executeStage3 = useCallback(async () => {
     if (!apiKey) {
       toast({
-        title: 'API Key Required',
-        description: 'Please configure your OpenAI API key in settings',
-        variant: 'destructive',
+        title: "API Key Required",
+        description: "Please configure your OpenAI API key in settings",
+        variant: "destructive",
       });
       return;
     }
 
     if (!selectedFramework) {
       toast({
-        title: t.progress.selectFramework || 'Please Select Framework',
-        description: t.progress.selectFrameworkDesc || 'Please select a framework to continue',
-        variant: 'destructive',
+        title: t.progress.selectFramework || "Please Select Framework",
+        description:
+          t.progress.selectFrameworkDesc ||
+          "Please select a framework to continue",
+        variant: "destructive",
       });
       return;
     }
 
     if (!progress.stage1 || !progress.stage2) {
       toast({
-        title: 'Missing Data',
-        description: 'Intent classification or framework selection data is missing',
-        variant: 'destructive',
+        title: "Missing Data",
+        description:
+          "Intent classification or framework selection data is missing",
+        variant: "destructive",
       });
       return;
     }
 
-    setStageStatus(3, 'running');
+    setStageStatus(3, "running");
 
     try {
       // Build filtered filtered intent result with only selected intents
       // We create a synthetic result preserving the structure but only containing selected intents
       const filteredIntentResult = {
         ...progress.stage1,
-        categories: [{
-          category: 'Selected Intents',
-          description: 'Intents selected by user',
-          intents: selectedIntents
-        }]
+        categories: [
+          {
+            category: "Selected Intents",
+            description: "Intents selected by user",
+            intents: selectedIntents,
+          },
+        ],
       };
 
       // Build filtered framework result with only the selected framework
@@ -187,52 +224,71 @@ export default function ProgressPage() {
         filteredFrameworkResult,
         apiKey,
         baseUrl || undefined,
-        model || undefined
+        model || undefined,
       );
 
       if (!response.success) {
-        throw new Error(response.error || 'Stage 3 failed');
+        throw new Error(response.error || "Stage 3 failed");
       }
 
       updateStage3(response.data);
 
       toast({
-        title: t.progress.stage3Complete || 'PromptIR Generation Complete',
-        description: t.progress.stage3CompleteDesc || 'PromptIR has been generated successfully',
+        title: t.progress.stage3Complete || "PromptIR Generation Complete",
+        description:
+          t.progress.stage3CompleteDesc ||
+          "PromptIR has been generated successfully",
       });
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : 'Unknown error occurred';
+        err instanceof Error ? err.message : "Unknown error occurred";
       setError(errorMessage);
       toast({
-        title: t.progress.stage3Failed || 'PromptIR Generation Failed',
+        title: t.progress.stage3Failed || "PromptIR Generation Failed",
         description: errorMessage,
-        variant: 'destructive',
+        variant: "destructive",
       });
     }
-  }, [apiKey, baseUrl, model, progress.stage1, progress.stage2, selectedFramework, setError, setStageStatus, toast, updateStage3, userInput, t.progress]);
+  }, [
+    apiKey,
+    baseUrl,
+    model,
+    progress.stage1,
+    progress.stage2,
+    selectedFramework,
+    setError,
+    setStageStatus,
+    toast,
+    updateStage3,
+    userInput,
+    t.progress,
+  ]);
 
   // Execute Stage 4: Final Prompt Construction from PromptIR
   const executeStage4 = useCallback(async () => {
     if (!apiKey) {
       toast({
-        title: 'API Key Required',
-        description: 'Please configure your OpenAI API key in settings',
-        variant: 'destructive',
+        title: "API Key Required",
+        description: "Please configure your OpenAI API key in settings",
+        variant: "destructive",
       });
       return;
     }
 
-    if (!progress.stage3 || !progress.stage3.combinations || progress.stage3.combinations.length === 0) {
+    if (
+      !progress.stage3 ||
+      !progress.stage3.combinations ||
+      progress.stage3.combinations.length === 0
+    ) {
       toast({
-        title: 'Missing Data',
-        description: 'PromptIR data is missing. Please complete Stage 3 first.',
-        variant: 'destructive',
+        title: "Missing Data",
+        description: "PromptIR data is missing. Please complete Stage 3 first.",
+        variant: "destructive",
       });
       return;
     }
 
-    setStageStatus(4, 'running');
+    setStageStatus(4, "running");
 
     try {
       // Use the first combination for now
@@ -245,36 +301,46 @@ export default function ProgressPage() {
         userInput,
         apiKey,
         baseUrl || undefined,
-        model || undefined
+        model || undefined,
       );
 
       if (!response.success) {
-        throw new Error(response.error || 'Stage 4 failed');
+        throw new Error(response.error || "Stage 4 failed");
       }
 
       updateStage4(response.data);
 
       toast({
-        title: 'Final Prompt Generated',
-        description: 'Your final prompt is ready!',
+        title: "Final Prompt Generated",
+        description: "Your final prompt is ready!",
       });
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : 'Unknown error occurred';
-      console.error('Stage 4 Error:', err);
+        err instanceof Error ? err.message : "Unknown error occurred";
+      console.error("Stage 4 Error:", err);
       setError(errorMessage);
       toast({
-        title: 'Stage 4 Failed',
+        title: "Stage 4 Failed",
         description: errorMessage,
-        variant: 'destructive',
+        variant: "destructive",
       });
     }
-  }, [apiKey, baseUrl, model, progress.stage3, setError, setStageStatus, toast, updateStage4, userInput]);
+  }, [
+    apiKey,
+    baseUrl,
+    model,
+    progress.stage3,
+    setError,
+    setStageStatus,
+    toast,
+    updateStage4,
+    userInput,
+  ]);
 
   // Initialize on page load
   useEffect(() => {
     // Get user input from sessionStorage
-    const input = sessionStorage.getItem('userInput');
+    const input = sessionStorage.getItem("userInput");
     if (input) {
       setUserInput(input);
       setUserInput(input);
@@ -286,7 +352,7 @@ export default function ProgressPage() {
       }
     } else {
       // No input found, redirect to home
-      router.push('/');
+      router.push("/");
     }
 
     // Cleanup on unmount
@@ -298,14 +364,14 @@ export default function ProgressPage() {
 
   const handleGoBack = () => {
     reset();
-    router.push('/');
+    router.push("/");
   };
 
   const handleRegenerate = () => {
     if (userInput) {
       reset();
       hasStartedRef.current = false;
-      sessionStorage.setItem('userInput', userInput);
+      sessionStorage.setItem("userInput", userInput);
       // Trigger re-run by updating hasStarted
       setTimeout(() => {
         hasStartedRef.current = true;

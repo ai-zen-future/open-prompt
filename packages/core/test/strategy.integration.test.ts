@@ -10,20 +10,16 @@
  * This test suite uses a mock LLM client to avoid external API calls.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach } from "vitest";
 import {
   IntentClassifier,
   StructureFrameworkSelector,
   PromptIRGenerator,
   FinalPromptConstructor,
-} from '../strategy';
-import type {
-  IntentClassificationResult,
-} from '../strategy/types/intent.types';
-import type {
-  FrameworkSelectorOutput,
-} from '../strategy/types/structure-framework.types';
-import type { LLMClient } from '../llm';
+} from "../strategy";
+import type { IntentClassificationResult } from "../strategy/types/intent.types";
+import type { FrameworkSelectorOutput } from "../strategy/types/structure-framework.types";
+import type { LLMClient } from "../llm";
 
 /**
  * Mock LLM Client for testing
@@ -41,12 +37,12 @@ class MockLLMClient implements LLMClient {
   }
 
   async chat(options: any): Promise<any> {
-    const systemPrompt = options.messages[0]?.content || '';
+    const systemPrompt = options.messages[0]?.content || "";
 
     // Intent Classifier responses - look for "Prompt Generation Intent Analyst"
-    if (systemPrompt.includes('Prompt Generation Intent Analyst')) {
-      if (this.responseMap.has('intent')) {
-        return this.responseMap.get('intent');
+    if (systemPrompt.includes("Prompt Generation Intent Analyst")) {
+      if (this.responseMap.has("intent")) {
+        return this.responseMap.get("intent");
       }
       // Default response
       return {
@@ -54,100 +50,126 @@ class MockLLMClient implements LLMClient {
           isValid: true,
           categories: [
             {
-              category: 'Content Creation',
-              description: 'Creating written content',
+              category: "Content Creation",
+              description: "Creating written content",
               intents: [
                 {
-                  intentType: 'SEO Content Evaluation',
-                  reasoning: 'User wants to evaluate SEO content',
+                  intentType: "SEO Content Evaluation",
+                  reasoning: "User wants to evaluate SEO content",
                   confidence: 0.95,
-                  suggestedPromptDirection: 'Create EEAT evaluation framework',
+                  suggestedPromptDirection: "Create EEAT evaluation framework",
                 },
               ],
             },
           ],
-          summary: 'User wants to create a prompt for SEO article evaluation',
+          summary: "User wants to create a prompt for SEO article evaluation",
         }),
       };
     }
 
     // Structure Framework Selector responses - look for "expert in prompt engineering and cognitive structure frameworks"
-    if (systemPrompt.includes('expert in prompt engineering and cognitive structure frameworks')) {
-      if (this.responseMap.has('framework')) {
-        return this.responseMap.get('framework');
+    if (
+      systemPrompt.includes(
+        "expert in prompt engineering and cognitive structure frameworks",
+      )
+    ) {
+      if (this.responseMap.has("framework")) {
+        return this.responseMap.get("framework");
       }
       // Default response
       return {
         content: JSON.stringify({
           frameworks: [
             {
-              name: 'Chain of Thought',
-              type: 'existing',
-              description: 'Sequential reasoning approach',
+              name: "Chain of Thought",
+              type: "existing",
+              description: "Sequential reasoning approach",
               match_score: 0.92,
-              match_reasoning: 'Well-suited for systematic evaluation',
-              application_hint: 'Use step-by-step evaluation criteria',
-              template: 'Step 1: Analyze...\nStep 2: Evaluate...\nStep 3: Conclude...',
+              match_reasoning: "Well-suited for systematic evaluation",
+              application_hint: "Use step-by-step evaluation criteria",
+              template:
+                "Step 1: Analyze...\nStep 2: Evaluate...\nStep 3: Conclude...",
             },
           ],
-          overall_reasoning: 'CoT is ideal for structured evaluation tasks',
-          framework_suggestions: ['Consider adding MECE for comprehensive coverage'],
+          overall_reasoning: "CoT is ideal for structured evaluation tasks",
+          framework_suggestions: [
+            "Consider adding MECE for comprehensive coverage",
+          ],
         }),
       };
     }
 
     // Prompt IR Generator responses - look for "Prompt Engineering Expert" in context of IR
-    if (systemPrompt.includes('Prompt Engineering Expert specializing in creating high-quality, structured prompts') ||
-        systemPrompt.includes('Prompt IR (Intermediate Representation)')) {
-      if (this.responseMap.has('promptIR')) {
-        return this.responseMap.get('promptIR');
+    if (
+      systemPrompt.includes(
+        "Prompt Engineering Expert specializing in creating high-quality, structured prompts",
+      ) ||
+      systemPrompt.includes("Prompt IR (Intermediate Representation)")
+    ) {
+      if (this.responseMap.has("promptIR")) {
+        return this.responseMap.get("promptIR");
       }
       // Default response
       return {
         content: JSON.stringify({
-          role: 'SEO Content Evaluator',
-          goal: 'Evaluate articles based on EEAT principles',
-          context: 'EEAT stands for Experience, Expertise, Authoritativeness, and Trustworthiness',
+          role: "SEO Content Evaluator",
+          goal: "Evaluate articles based on EEAT principles",
+          context:
+            "EEAT stands for Experience, Expertise, Authoritativeness, and Trustworthiness",
           constraints: [
-            'Be objective and fair',
-            'Provide specific examples',
-            'Use numeric scores where applicable',
+            "Be objective and fair",
+            "Provide specific examples",
+            "Use numeric scores where applicable",
           ],
-          process: '1. Review the article\n2. Assess each EEAT component\n3. Provide overall score',
-          output: 'Structured evaluation report with scores and recommendations',
+          process:
+            "1. Review the article\n2. Assess each EEAT component\n3. Provide overall score",
+          output:
+            "Structured evaluation report with scores and recommendations",
           structure: {
-            frameworkName: 'Chain of Thought',
-            template: 'Step 1: {analysis}\nStep 2: {evaluation}\nStep 3: {conclusion}',
+            frameworkName: "Chain of Thought",
+            template:
+              "Step 1: {analysis}\nStep 2: {evaluation}\nStep 3: {conclusion}",
           },
-          tools: ['Google Search', 'Authority database'],
-          terminationConditions: ['All EEAT components evaluated'],
+          tools: ["Google Search", "Authority database"],
+          terminationConditions: ["All EEAT components evaluated"],
         }),
       };
     }
 
     // Final Prompt Constructor responses - look for "expert Prompt Engineer" with "transform structured PromptIR"
-    if (systemPrompt.includes('expert Prompt Engineer') && systemPrompt.includes('transform structured PromptIR')) {
-      if (this.responseMap.has('finalPrompt')) {
-        return this.responseMap.get('finalPrompt');
+    if (
+      systemPrompt.includes("expert Prompt Engineer") &&
+      systemPrompt.includes("transform structured PromptIR")
+    ) {
+      if (this.responseMap.has("finalPrompt")) {
+        return this.responseMap.get("finalPrompt");
       }
       // Default response
       return {
         content: JSON.stringify({
-          final_prompt: 'You are an expert SEO content evaluator. Your task is to evaluate articles based on EEAT principles...',
-          language: 'en',
-          reasoning: 'Created clear, actionable prompt for SEO evaluation',
-          system_message: 'You are an SEO expert specializing in content quality assessment.',
-          user_message: 'Please evaluate the following article using EEAT principles...',
+          final_prompt:
+            "You are an expert SEO content evaluator. Your task is to evaluate articles based on EEAT principles...",
+          language: "en",
+          reasoning: "Created clear, actionable prompt for SEO evaluation",
+          system_message:
+            "You are an SEO expert specializing in content quality assessment.",
+          user_message:
+            "Please evaluate the following article using EEAT principles...",
         }),
       };
     }
 
-    throw new Error(`Unknown request type: ${systemPrompt.substring(0, 100)}...`);
+    throw new Error(
+      `Unknown request type: ${systemPrompt.substring(0, 100)}...`,
+    );
   }
 
-  async streamChat(_options: any, _onChunk: (chunk: any) => void): Promise<void> {
+  async streamChat(
+    _options: any,
+    _onChunk: (chunk: any) => void,
+  ): Promise<void> {
     // Not implemented for tests
-    throw new Error('streamChat not implemented in mock');
+    throw new Error("streamChat not implemented in mock");
   }
 
   validateConfig(): boolean {
@@ -155,11 +177,11 @@ class MockLLMClient implements LLMClient {
   }
 
   getProviderName(): string {
-    return 'MockProvider';
+    return "MockProvider";
   }
 }
 
-describe('Strategy Layer Integration Tests', () => {
+describe("Strategy Layer Integration Tests", () => {
   let mockLLM: MockLLMClient;
   let intentClassifier: IntentClassifier;
   let frameworkSelector: StructureFrameworkSelector;
@@ -168,15 +190,15 @@ describe('Strategy Layer Integration Tests', () => {
 
   beforeEach(() => {
     mockLLM = new MockLLMClient();
-    intentClassifier = new IntentClassifier(mockLLM, 'gpt-4o-mini');
-    frameworkSelector = new StructureFrameworkSelector(mockLLM, 'gpt-4o-mini');
-    promptIRGenerator = new PromptIRGenerator(mockLLM, 'gpt-4o-mini');
-    finalConstructor = new FinalPromptConstructor(mockLLM, 'gpt-4o-mini');
+    intentClassifier = new IntentClassifier(mockLLM, "gpt-4o-mini");
+    frameworkSelector = new StructureFrameworkSelector(mockLLM, "gpt-4o-mini");
+    promptIRGenerator = new PromptIRGenerator(mockLLM, "gpt-4o-mini");
+    finalConstructor = new FinalPromptConstructor(mockLLM, "gpt-4o-mini");
   });
 
-  describe('Complete Workflow - Happy Path', () => {
-    it('should execute the full four-layer pipeline successfully', async () => {
-      const userInput = 'Generate a SEO article EEAT evaluation prompt';
+  describe("Complete Workflow - Happy Path", () => {
+    it("should execute the full four-layer pipeline successfully", async () => {
+      const userInput = "Generate a SEO article EEAT evaluation prompt";
 
       // Layer 1: Intent Classification
       const intentResult = await intentClassifier.classify({ userInput });
@@ -184,7 +206,9 @@ describe('Strategy Layer Integration Tests', () => {
       if (intentResult.isValid) {
         expect(intentResult.categories).toHaveLength(1);
         expect(intentResult.categories[0].intents).toHaveLength(1);
-        expect(intentResult.categories[0].intents[0].confidence).toBeGreaterThanOrEqual(0.95);
+        expect(
+          intentResult.categories[0].intents[0].confidence,
+        ).toBeGreaterThanOrEqual(0.95);
       }
 
       // Layer 2: Structure Framework Selection
@@ -224,20 +248,20 @@ describe('Strategy Layer Integration Tests', () => {
       // Layer 4: Final Prompt Construction
       const finalPrompt = await finalConstructor.construct({
         promptIR: firstPromptIR,
-        styleMode: 'gpt',
-        outputFormat: 'string',
+        styleMode: "gpt",
+        outputFormat: "string",
         originalUserInput: userInput,
       });
 
       expect(finalPrompt.finalPrompt).toBeDefined();
-      expect(finalPrompt.metadata.styleMode).toBe('gpt');
+      expect(finalPrompt.metadata.styleMode).toBe("gpt");
       expect(finalPrompt.metadata.language).toBeDefined();
     });
   });
 
-  describe('Intent Classifier - Layer 1', () => {
-    it('should classify valid input successfully', async () => {
-      const userInput = 'Create a technical documentation guide for REST APIs';
+  describe("Intent Classifier - Layer 1", () => {
+    it("should classify valid input successfully", async () => {
+      const userInput = "Create a technical documentation guide for REST APIs";
 
       const result = await intentClassifier.classify({ userInput });
 
@@ -249,22 +273,25 @@ describe('Strategy Layer Integration Tests', () => {
       }
     });
 
-    it('should handle invalid input with suggestions', async () => {
+    it("should handle invalid input with suggestions", async () => {
       // Mock invalid response
-      mockLLM.setResponse('intent', {
+      mockLLM.setResponse("intent", {
         content: JSON.stringify({
           isValid: false,
-          reason: 'Input is too vague',
+          reason: "Input is too vague",
           suggestions: [
-            'Be more specific about the topic',
-            'Provide context about your goal',
-            'Specify the target audience',
+            "Be more specific about the topic",
+            "Provide context about your goal",
+            "Specify the target audience",
           ],
-          improvedInputExample: 'Create a technical guide for building REST APIs with Node.js',
+          improvedInputExample:
+            "Create a technical guide for building REST APIs with Node.js",
         }),
       });
 
-      const result = await intentClassifier.classify({ userInput: 'help me write something' });
+      const result = await intentClassifier.classify({
+        userInput: "help me write something",
+      });
 
       expect(result.isValid).toBe(false);
       if (!result.isValid) {
@@ -274,80 +301,86 @@ describe('Strategy Layer Integration Tests', () => {
       }
     });
 
-    it('should include context when provided', async () => {
-      const userInput = 'Write a sales email';
-      const context = 'Selling enterprise software to CTOs';
+    it("should include context when provided", async () => {
+      const userInput = "Write a sales email";
+      const context = "Selling enterprise software to CTOs";
 
       const result = await intentClassifier.classify({ userInput, context });
 
       expect(result.isValid).toBe(true);
     });
 
-    it('should filter intents by confidence threshold', async () => {
+    it("should filter intents by confidence threshold", async () => {
       // Mock response with multiple intents
-      mockLLM.setResponse('intent', {
+      mockLLM.setResponse("intent", {
         content: JSON.stringify({
           isValid: true,
           categories: [
             {
-              category: 'Content Creation',
-              description: 'Creating content',
+              category: "Content Creation",
+              description: "Creating content",
               intents: [
                 {
-                  intentType: 'High Confidence Intent',
-                  reasoning: 'Very clear intent',
+                  intentType: "High Confidence Intent",
+                  reasoning: "Very clear intent",
                   confidence: 0.98,
                 },
                 {
-                  intentType: 'Medium Confidence Intent',
-                  reasoning: 'Somewhat clear',
+                  intentType: "Medium Confidence Intent",
+                  reasoning: "Somewhat clear",
                   confidence: 0.85,
                 },
                 {
-                  intentType: 'Low Confidence Intent',
-                  reasoning: 'Not very clear',
+                  intentType: "Low Confidence Intent",
+                  reasoning: "Not very clear",
                   confidence: 0.65,
                 },
               ],
             },
           ],
-          summary: 'Multiple intents detected',
+          summary: "Multiple intents detected",
         }),
       });
 
-      const result = await intentClassifier.classify({ userInput: 'test input' });
+      const result = await intentClassifier.classify({
+        userInput: "test input",
+      });
 
       expect(result.isValid).toBe(true);
       if (result.isValid) {
         // Should filter out low-confidence intents
         const totalIntents = result.categories.reduce(
           (sum, cat) => sum + cat.intents.length,
-          0
+          0,
         );
         expect(totalIntents).toBeLessThanOrEqual(2); // TOP1 or TOP1+TOP2
       }
     });
 
-    it('should allow custom system prompt', async () => {
-      const customPrompt = 'You are a custom classifier';
-      const classifier = new IntentClassifier(mockLLM, 'gpt-4o-mini', customPrompt);
+    it("should allow custom system prompt", async () => {
+      const customPrompt = "You are a custom classifier";
+      const classifier = new IntentClassifier(
+        mockLLM,
+        "gpt-4o-mini",
+        customPrompt,
+      );
 
       expect(classifier).toBeDefined();
     });
   });
 
-  describe('Structure Framework Selector - Layer 2', () => {
-    it('should select appropriate frameworks', async () => {
+  describe("Structure Framework Selector - Layer 2", () => {
+    it("should select appropriate frameworks", async () => {
       const intents = [
         {
-          intentType: 'Problem Solving',
-          reasoning: 'User needs to solve a complex problem',
+          intentType: "Problem Solving",
+          reasoning: "User needs to solve a complex problem",
           confidence: 0.92,
         },
       ];
 
       const result = await frameworkSelector.select({
-        userInput: 'Help debug a distributed system issue',
+        userInput: "Help debug a distributed system issue",
         intents,
       });
 
@@ -357,40 +390,40 @@ describe('Strategy Layer Integration Tests', () => {
       expect(result.timestamp).toBeDefined();
     });
 
-    it('should filter frameworks by match score', async () => {
+    it("should filter frameworks by match score", async () => {
       // Mock response with multiple frameworks
-      mockLLM.setResponse('framework', {
+      mockLLM.setResponse("framework", {
         content: JSON.stringify({
           frameworks: [
             {
-              name: 'High Match Framework',
-              type: 'existing',
-              description: 'Perfect match',
+              name: "High Match Framework",
+              type: "existing",
+              description: "Perfect match",
               match_score: 0.96,
-              match_reasoning: 'Excellent fit',
+              match_reasoning: "Excellent fit",
             },
             {
-              name: 'Medium Match Framework',
-              type: 'existing',
-              description: 'Good match',
+              name: "Medium Match Framework",
+              type: "existing",
+              description: "Good match",
               match_score: 0.94,
-              match_reasoning: 'Good fit',
+              match_reasoning: "Good fit",
             },
             {
-              name: 'Low Match Framework',
-              type: 'existing',
-              description: 'Poor match',
+              name: "Low Match Framework",
+              type: "existing",
+              description: "Poor match",
               match_score: 0.75,
-              match_reasoning: 'Not ideal',
+              match_reasoning: "Not ideal",
             },
           ],
-          overall_reasoning: 'Found suitable frameworks',
+          overall_reasoning: "Found suitable frameworks",
         }),
       });
 
       const result = await frameworkSelector.select({
-        userInput: 'test',
-        intents: [{ intentType: 'Test', reasoning: 'test', confidence: 0.9 }],
+        userInput: "test",
+        intents: [{ intentType: "Test", reasoning: "test", confidence: 0.9 }],
       });
 
       // Should return TOP1 or TOP1+TOP2 based on confidence
@@ -401,50 +434,50 @@ describe('Strategy Layer Integration Tests', () => {
       }
     });
 
-    it('should allow model updates', () => {
-      frameworkSelector.setModel('gpt-4o');
-      expect(frameworkSelector.getModel()).toBe('gpt-4o');
+    it("should allow model updates", () => {
+      frameworkSelector.setModel("gpt-4o");
+      expect(frameworkSelector.getModel()).toBe("gpt-4o");
     });
   });
 
-  describe('Prompt IR Generator - Layer 3', () => {
-    it('should generate Prompt IR for intent × framework combinations', async () => {
+  describe("Prompt IR Generator - Layer 3", () => {
+    it("should generate Prompt IR for intent × framework combinations", async () => {
       const intentResult: IntentClassificationResult = {
         isValid: true,
         categories: [
           {
-            category: 'Test Category',
-            description: 'Test',
+            category: "Test Category",
+            description: "Test",
             intents: [
               {
-                intentType: 'Test Intent',
-                reasoning: 'Test reasoning',
+                intentType: "Test Intent",
+                reasoning: "Test reasoning",
                 confidence: 0.95,
               },
             ],
           },
         ],
-        summary: 'Test summary',
+        summary: "Test summary",
         timestamp: Date.now(),
       };
 
       const frameworkResult: FrameworkSelectorOutput = {
         frameworks: [
           {
-            name: 'Test Framework',
-            type: 'existing',
-            description: 'Test framework',
+            name: "Test Framework",
+            type: "existing",
+            description: "Test framework",
             matchScore: 0.92,
-            matchReasoning: 'Good match',
-            template: 'Test template',
+            matchReasoning: "Good match",
+            template: "Test template",
           },
         ],
-        overallReasoning: 'Test reasoning',
+        overallReasoning: "Test reasoning",
         timestamp: Date.now(),
       };
 
       const result = await promptIRGenerator.generate({
-        userInput: 'Test input',
+        userInput: "Test input",
         intentResult,
         frameworkResult,
       });
@@ -462,54 +495,54 @@ describe('Strategy Layer Integration Tests', () => {
       expect(promptIR.structure).toBeDefined();
     });
 
-    it('should create Cartesian product of multiple intents and frameworks', async () => {
+    it("should create Cartesian product of multiple intents and frameworks", async () => {
       const intentResult: IntentClassificationResult = {
         isValid: true,
         categories: [
           {
-            category: 'Test Category',
-            description: 'Test',
+            category: "Test Category",
+            description: "Test",
             intents: [
               {
-                intentType: 'Intent A',
-                reasoning: 'Test',
+                intentType: "Intent A",
+                reasoning: "Test",
                 confidence: 0.95,
               },
               {
-                intentType: 'Intent B',
-                reasoning: 'Test',
+                intentType: "Intent B",
+                reasoning: "Test",
                 confidence: 0.94,
               },
             ],
           },
         ],
-        summary: 'Test',
+        summary: "Test",
         timestamp: Date.now(),
       };
 
       const frameworkResult: FrameworkSelectorOutput = {
         frameworks: [
           {
-            name: 'Framework A',
-            type: 'existing',
-            description: 'Test',
+            name: "Framework A",
+            type: "existing",
+            description: "Test",
             matchScore: 0.95,
-            matchReasoning: 'Test',
+            matchReasoning: "Test",
           },
           {
-            name: 'Framework B',
-            type: 'existing',
-            description: 'Test',
+            name: "Framework B",
+            type: "existing",
+            description: "Test",
             matchScore: 0.94,
-            matchReasoning: 'Test',
+            matchReasoning: "Test",
           },
         ],
-        overallReasoning: 'Test',
+        overallReasoning: "Test",
         timestamp: Date.now(),
       };
 
       const result = await promptIRGenerator.generate({
-        userInput: 'Test',
+        userInput: "Test",
         intentResult,
         frameworkResult,
       });
@@ -518,19 +551,19 @@ describe('Strategy Layer Integration Tests', () => {
       expect(result.combinations.length).toBe(4);
     });
 
-    it('should handle process as array or string', async () => {
+    it("should handle process as array or string", async () => {
       // Mock response with process as array
-      mockLLM.setResponse('promptIR', {
+      mockLLM.setResponse("promptIR", {
         content: JSON.stringify({
-          role: 'Test Role',
-          goal: 'Test Goal',
-          context: 'Test Context',
-          constraints: ['constraint1'],
-          process: ['Step 1', 'Step 2', 'Step 3'],
-          output: 'Test Output',
+          role: "Test Role",
+          goal: "Test Goal",
+          context: "Test Context",
+          constraints: ["constraint1"],
+          process: ["Step 1", "Step 2", "Step 3"],
+          output: "Test Output",
           structure: {
-            frameworkName: 'Test Framework',
-            template: 'Test Template',
+            frameworkName: "Test Framework",
+            template: "Test Template",
           },
         }),
       });
@@ -539,213 +572,217 @@ describe('Strategy Layer Integration Tests', () => {
         isValid: true,
         categories: [
           {
-            category: 'Test',
-            description: 'Test',
-            intents: [{ intentType: 'Test', reasoning: 'Test', confidence: 0.95 }],
+            category: "Test",
+            description: "Test",
+            intents: [
+              { intentType: "Test", reasoning: "Test", confidence: 0.95 },
+            ],
           },
         ],
-        summary: 'Test',
+        summary: "Test",
         timestamp: Date.now(),
       };
 
       const frameworkResult: FrameworkSelectorOutput = {
         frameworks: [
           {
-            name: 'Test',
-            type: 'existing',
-            description: 'Test',
+            name: "Test",
+            type: "existing",
+            description: "Test",
             matchScore: 0.95,
-            matchReasoning: 'Test',
+            matchReasoning: "Test",
           },
         ],
-        overallReasoning: 'Test',
+        overallReasoning: "Test",
         timestamp: Date.now(),
       };
 
       const result = await promptIRGenerator.generate({
-        userInput: 'Test',
+        userInput: "Test",
         intentResult,
         frameworkResult,
       });
 
-      expect(result.combinations[0].promptIR.process).toBe('Step 1\nStep 2\nStep 3');
+      expect(result.combinations[0].promptIR.process).toBe(
+        "Step 1\nStep 2\nStep 3",
+      );
     });
 
-    it('should allow model updates', () => {
-      promptIRGenerator.setModel('gpt-4o');
-      expect(promptIRGenerator.getModel()).toBe('gpt-4o');
+    it("should allow model updates", () => {
+      promptIRGenerator.setModel("gpt-4o");
+      expect(promptIRGenerator.getModel()).toBe("gpt-4o");
     });
   });
 
-  describe('Final Prompt Constructor - Layer 4', () => {
-    it('should construct final prompt in GPT style', async () => {
+  describe("Final Prompt Constructor - Layer 4", () => {
+    it("should construct final prompt in GPT style", async () => {
       const promptIR = {
-        role: 'SEO Expert',
-        goal: 'Evaluate content',
-        context: 'EEAT framework',
-        constraints: ['Be objective', 'Provide examples'],
-        process: 'Analyze and evaluate',
-        output: 'Evaluation report',
+        role: "SEO Expert",
+        goal: "Evaluate content",
+        context: "EEAT framework",
+        constraints: ["Be objective", "Provide examples"],
+        process: "Analyze and evaluate",
+        output: "Evaluation report",
         structure: {
-          frameworkName: 'CoT',
-          template: 'Step-by-step evaluation',
+          frameworkName: "CoT",
+          template: "Step-by-step evaluation",
         },
       };
 
       const result = await finalConstructor.construct({
         promptIR,
-        styleMode: 'gpt',
-        outputFormat: 'string',
-        originalUserInput: 'Test input',
+        styleMode: "gpt",
+        outputFormat: "string",
+        originalUserInput: "Test input",
       });
 
-      expect(result.finalPrompt.format).toBe('string');
-      expect(result.metadata.styleMode).toBe('gpt');
+      expect(result.finalPrompt.format).toBe("string");
+      expect(result.metadata.styleMode).toBe("gpt");
       expect(result.metadata.language).toBeDefined();
     });
 
-    it('should construct final prompt in Claude style', async () => {
+    it("should construct final prompt in Claude style", async () => {
       const promptIR = {
-        role: 'Expert',
-        goal: 'Help with task',
-        context: 'Context',
+        role: "Expert",
+        goal: "Help with task",
+        context: "Context",
         constraints: [],
-        process: 'Process',
-        output: 'Output',
+        process: "Process",
+        output: "Output",
         structure: {
-          frameworkName: 'Framework',
-          template: 'Template',
+          frameworkName: "Framework",
+          template: "Template",
         },
       };
 
       const result = await finalConstructor.construct({
         promptIR,
-        styleMode: 'claude',
-        outputFormat: 'messages',
-        originalUserInput: 'Test input',
+        styleMode: "claude",
+        outputFormat: "messages",
+        originalUserInput: "Test input",
       });
 
-      expect(result.finalPrompt.format).toBe('messages');
-      expect(result.metadata.styleMode).toBe('claude');
-      if (result.finalPrompt.format === 'messages') {
+      expect(result.finalPrompt.format).toBe("messages");
+      expect(result.metadata.styleMode).toBe("claude");
+      if (result.finalPrompt.format === "messages") {
         expect(result.finalPrompt.messages).toBeInstanceOf(Array);
         expect(result.finalPrompt.messages.length).toBeGreaterThan(0);
       }
     });
 
-    it('should auto-detect language from Chinese input', async () => {
+    it("should auto-detect language from Chinese input", async () => {
       const promptIR = {
-        role: 'SEO专家',
-        goal: '评估文章',
-        context: 'EEAT框架',
-        constraints: ['客观评估'],
-        process: '分析流程',
-        output: '评估报告',
+        role: "SEO专家",
+        goal: "评估文章",
+        context: "EEAT框架",
+        constraints: ["客观评估"],
+        process: "分析流程",
+        output: "评估报告",
         structure: {
-          frameworkName: 'CoT',
-          template: '模板',
+          frameworkName: "CoT",
+          template: "模板",
         },
       };
 
       const result = await finalConstructor.construct({
         promptIR,
-        styleMode: 'general',
-        outputFormat: 'string',
-        originalUserInput: '生成一个SEO文章评估提示词',
+        styleMode: "general",
+        outputFormat: "string",
+        originalUserInput: "生成一个SEO文章评估提示词",
       });
 
-      expect(result.metadata.language).toBe('zh');
+      expect(result.metadata.language).toBe("zh");
     });
 
-    it('should support language override', async () => {
+    it("should support language override", async () => {
       const promptIR = {
-        role: 'Expert',
-        goal: 'Task',
-        context: 'Context',
+        role: "Expert",
+        goal: "Task",
+        context: "Context",
         constraints: [],
-        process: 'Process',
-        output: 'Output',
+        process: "Process",
+        output: "Output",
         structure: {
-          frameworkName: 'Framework',
-          template: 'Template',
+          frameworkName: "Framework",
+          template: "Template",
         },
       };
 
       const result = await finalConstructor.construct({
         promptIR,
-        styleMode: 'general',
-        outputFormat: 'string',
-        languageOverride: 'zh',
+        styleMode: "general",
+        outputFormat: "string",
+        languageOverride: "zh",
       });
 
-      expect(result.metadata.language).toBe('zh');
+      expect(result.metadata.language).toBe("zh");
     });
 
-    it('should construct batch prompts', async () => {
+    it("should construct batch prompts", async () => {
       const promptIR1 = {
-        role: 'Expert1',
-        goal: 'Goal1',
-        context: 'Context1',
+        role: "Expert1",
+        goal: "Goal1",
+        context: "Context1",
         constraints: [],
-        process: 'Process1',
-        output: 'Output1',
+        process: "Process1",
+        output: "Output1",
         structure: {
-          frameworkName: 'Framework1',
-          template: 'Template1',
+          frameworkName: "Framework1",
+          template: "Template1",
         },
       };
 
       const promptIR2 = {
-        role: 'Expert2',
-        goal: 'Goal2',
-        context: 'Context2',
+        role: "Expert2",
+        goal: "Goal2",
+        context: "Context2",
         constraints: [],
-        process: 'Process2',
-        output: 'Output2',
+        process: "Process2",
+        output: "Output2",
         structure: {
-          frameworkName: 'Framework2',
-          template: 'Template2',
+          frameworkName: "Framework2",
+          template: "Template2",
         },
       };
 
       const results = await finalConstructor.constructBatch([
-        { promptIR: promptIR1, styleMode: 'gpt' },
-        { promptIR: promptIR2, styleMode: 'claude' },
+        { promptIR: promptIR1, styleMode: "gpt" },
+        { promptIR: promptIR2, styleMode: "claude" },
       ]);
 
       expect(results).toHaveLength(2);
-      expect(results[0].metadata.styleMode).toBe('gpt');
-      expect(results[1].metadata.styleMode).toBe('claude');
+      expect(results[0].metadata.styleMode).toBe("gpt");
+      expect(results[1].metadata.styleMode).toBe("claude");
     });
 
-    it('should allow model and configuration updates', () => {
-      finalConstructor.setModel('gpt-4o');
-      expect(finalConstructor.getModel()).toBe('gpt-4o');
+    it("should allow model and configuration updates", () => {
+      finalConstructor.setModel("gpt-4o");
+      expect(finalConstructor.getModel()).toBe("gpt-4o");
 
-      finalConstructor.setDefaultStyleMode('claude');
-      expect(finalConstructor.getDefaultStyleMode()).toBe('claude');
+      finalConstructor.setDefaultStyleMode("claude");
+      expect(finalConstructor.getDefaultStyleMode()).toBe("claude");
 
-      finalConstructor.setDefaultOutputFormat('messages');
-      expect(finalConstructor.getDefaultOutputFormat()).toBe('messages');
+      finalConstructor.setDefaultOutputFormat("messages");
+      expect(finalConstructor.getDefaultOutputFormat()).toBe("messages");
     });
   });
 
-  describe('Error Handling', () => {
-    it('should handle invalid JSON in intent classification', async () => {
-      mockLLM.setResponse('intent', {
-        content: 'Invalid JSON {{{',
+  describe("Error Handling", () => {
+    it("should handle invalid JSON in intent classification", async () => {
+      mockLLM.setResponse("intent", {
+        content: "Invalid JSON {{{",
       });
 
       await expect(
-        intentClassifier.classify({ userInput: 'test' })
+        intentClassifier.classify({ userInput: "test" }),
       ).rejects.toThrow();
     });
 
-    it('should handle invalid Prompt IR structure gracefully', async () => {
-      mockLLM.setResponse('promptIR', {
+    it("should handle invalid Prompt IR structure gracefully", async () => {
+      mockLLM.setResponse("promptIR", {
         content: JSON.stringify({
           // Missing required fields
-          role: 'Test',
+          role: "Test",
           // goal is missing
         }),
       });
@@ -754,32 +791,34 @@ describe('Strategy Layer Integration Tests', () => {
         isValid: true,
         categories: [
           {
-            category: 'Test',
-            description: 'Test',
-            intents: [{ intentType: 'Test', reasoning: 'Test', confidence: 0.95 }],
+            category: "Test",
+            description: "Test",
+            intents: [
+              { intentType: "Test", reasoning: "Test", confidence: 0.95 },
+            ],
           },
         ],
-        summary: 'Test',
+        summary: "Test",
         timestamp: Date.now(),
       };
 
       const frameworkResult: FrameworkSelectorOutput = {
         frameworks: [
           {
-            name: 'Test',
-            type: 'existing',
-            description: 'Test',
+            name: "Test",
+            type: "existing",
+            description: "Test",
             matchScore: 0.95,
-            matchReasoning: 'Test',
+            matchReasoning: "Test",
           },
         ],
-        overallReasoning: 'Test',
+        overallReasoning: "Test",
         timestamp: Date.now(),
       };
 
       // PromptIRGenerator uses Promise.allSettled, so it returns empty combinations instead of throwing
       const result = await promptIRGenerator.generate({
-        userInput: 'Test',
+        userInput: "Test",
         intentResult,
         frameworkResult,
       });
@@ -788,57 +827,57 @@ describe('Strategy Layer Integration Tests', () => {
       expect(result.combinations).toEqual([]);
     });
 
-    it('should handle invalid final prompt response', async () => {
-      mockLLM.setResponse('finalPrompt', {
+    it("should handle invalid final prompt response", async () => {
+      mockLLM.setResponse("finalPrompt", {
         content: JSON.stringify({
           // Missing final_prompt field
-          language: 'en',
+          language: "en",
         }),
       });
 
       const promptIR = {
-        role: 'Expert',
-        goal: 'Task',
-        context: 'Context',
+        role: "Expert",
+        goal: "Task",
+        context: "Context",
         constraints: [],
-        process: 'Process',
-        output: 'Output',
+        process: "Process",
+        output: "Output",
         structure: {
-          frameworkName: 'Framework',
-          template: 'Template',
+          frameworkName: "Framework",
+          template: "Template",
         },
       };
 
       await expect(
         finalConstructor.construct({
           promptIR,
-          styleMode: 'general',
-          outputFormat: 'string',
-        })
+          styleMode: "general",
+          outputFormat: "string",
+        }),
       ).rejects.toThrow();
     });
   });
 
-  describe('Edge Cases', () => {
-    it('should handle frameworks with optional fields', async () => {
+  describe("Edge Cases", () => {
+    it("should handle frameworks with optional fields", async () => {
       const promptIR = {
-        role: 'Expert',
-        goal: 'Task',
-        context: 'Context',
+        role: "Expert",
+        goal: "Task",
+        context: "Context",
         constraints: [],
-        process: 'Process',
-        output: 'Output',
+        process: "Process",
+        output: "Output",
         structure: {
-          frameworkName: 'Framework',
-          template: 'Template',
+          frameworkName: "Framework",
+          template: "Template",
         },
         // tools and terminationConditions are optional
       };
 
       const result = await finalConstructor.construct({
         promptIR,
-        styleMode: 'general',
-        outputFormat: 'string',
+        styleMode: "general",
+        outputFormat: "string",
       });
 
       expect(result.finalPrompt).toBeDefined();

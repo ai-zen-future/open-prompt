@@ -1,15 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from "next/server";
 import {
   OpenAIProvider,
   IntentClassifier,
   StructureFrameworkSelector,
   PromptIRGenerator,
   FinalPromptConstructor,
-} from '@open-prompt/core';
+} from "@open-prompt/core";
 import type {
   GenerationRequest,
   GenerationResponse,
-} from '@/types/generation.types';
+} from "@/types/generation.types";
 
 /**
  * Main generation endpoint
@@ -29,14 +29,14 @@ export async function POST(req: NextRequest) {
     const request: GenerationRequest = await req.json();
 
     // Validate request format
-    if (!request.userInput || typeof request.userInput !== 'string') {
+    if (!request.userInput || typeof request.userInput !== "string") {
       return NextResponse.json(
         {
           success: false,
-          error: 'Invalid user input',
+          error: "Invalid user input",
           timestamp: Date.now(),
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -44,10 +44,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'API key is required',
+          error: "API key is required",
           timestamp: Date.now(),
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       baseURL: settings.baseUrl,
     });
 
-    const model = settings.model || 'gpt-4o-mini';
+    const model = settings.model || "gpt-4o-mini";
 
     // ============================================================================
     // Layer 1: Intent Classification
@@ -76,18 +76,18 @@ export async function POST(req: NextRequest) {
             error: `Invalid input: ${layer1Result.reason}`,
             timestamp: Date.now(),
           },
-          { status: 400 }
+          { status: 400 },
         );
       }
     } catch (error) {
-      console.error('Layer 1 (Intent Classification) error:', error);
+      console.error("Layer 1 (Intent Classification) error:", error);
       return NextResponse.json(
         {
           success: false,
-          error: `Intent classification failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          error: `Intent classification failed: ${error instanceof Error ? error.message : "Unknown error"}`,
           timestamp: Date.now(),
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -98,12 +98,12 @@ export async function POST(req: NextRequest) {
     try {
       const frameworkSelector = new StructureFrameworkSelector(
         llmClient,
-        model
+        model,
       );
 
       // Extract all intents from categories
       const intents = layer1Result.categories.flatMap(
-        (category: any) => category.intents
+        (category: any) => category.intents,
       );
 
       layer2Result = await frameworkSelector.select({
@@ -111,14 +111,14 @@ export async function POST(req: NextRequest) {
         intents,
       });
     } catch (error) {
-      console.error('Layer 2 (Framework Selection) error:', error);
+      console.error("Layer 2 (Framework Selection) error:", error);
       return NextResponse.json(
         {
           success: false,
-          error: `Framework selection failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          error: `Framework selection failed: ${error instanceof Error ? error.message : "Unknown error"}`,
           timestamp: Date.now(),
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -135,14 +135,14 @@ export async function POST(req: NextRequest) {
         frameworkResult: layer2Result,
       });
     } catch (error) {
-      console.error('Layer 3 (PromptIR Generation) error:', error);
+      console.error("Layer 3 (PromptIR Generation) error:", error);
       return NextResponse.json(
         {
           success: false,
-          error: `PromptIR generation failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          error: `PromptIR generation failed: ${error instanceof Error ? error.message : "Unknown error"}`,
           timestamp: Date.now(),
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -156,24 +156,24 @@ export async function POST(req: NextRequest) {
       // Use the first combination for final prompt construction
       const firstCombination = layer3Result.combinations[0];
       if (!firstCombination) {
-        throw new Error('No PromptIR combinations available');
+        throw new Error("No PromptIR combinations available");
       }
 
       layer4Result = await finalConstructor.construct({
         promptIR: firstCombination.promptIR,
-        styleMode: options.styleMode || 'general',
-        outputFormat: options.outputFormat || 'string',
+        styleMode: options.styleMode || "general",
+        outputFormat: options.outputFormat || "string",
         originalUserInput: userInput,
       });
     } catch (error) {
-      console.error('Layer 4 (Final Prompt Construction) error:', error);
+      console.error("Layer 4 (Final Prompt Construction) error:", error);
       return NextResponse.json(
         {
           success: false,
-          error: `Final prompt construction failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          error: `Final prompt construction failed: ${error instanceof Error ? error.message : "Unknown error"}`,
           timestamp: Date.now(),
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -196,15 +196,15 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error('Generation endpoint error:', error);
+    console.error("Generation endpoint error:", error);
 
     return NextResponse.json(
       {
         success: false,
-        error: `Generation failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        error: `Generation failed: ${error instanceof Error ? error.message : "Unknown error"}`,
         timestamp: Date.now(),
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -214,32 +214,32 @@ export async function POST(req: NextRequest) {
  */
 export async function GET() {
   return NextResponse.json({
-    name: 'Generation API',
-    version: '1.0.0',
-    description: '4-layer prompt generation pipeline',
+    name: "Generation API",
+    version: "1.0.0",
+    description: "4-layer prompt generation pipeline",
     endpoints: {
-      POST: '/api/generate',
+      POST: "/api/generate",
     },
     pipeline: [
       {
         layer: 1,
-        name: 'Intent Classification',
-        description: 'Analyze user input to identify underlying intents',
+        name: "Intent Classification",
+        description: "Analyze user input to identify underlying intents",
       },
       {
         layer: 2,
-        name: 'Framework Selection',
-        description: 'Select optimal thinking frameworks',
+        name: "Framework Selection",
+        description: "Select optimal thinking frameworks",
       },
       {
         layer: 3,
-        name: 'PromptIR Generation',
-        description: 'Generate structured intermediate representation',
+        name: "PromptIR Generation",
+        description: "Generate structured intermediate representation",
       },
       {
         layer: 4,
-        name: 'Final Prompt Construction',
-        description: 'Transform into polished, ready-to-use prompts',
+        name: "Final Prompt Construction",
+        description: "Transform into polished, ready-to-use prompts",
       },
     ],
   });

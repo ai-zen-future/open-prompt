@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { useGenerationStore } from '@/lib/generation-store';
-import { Check } from 'lucide-react';
-import { useI18n } from '@/components/providers/i18n-provider';
+import * as React from "react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useGenerationStore } from "@/lib/generation-store";
+import { Check } from "lucide-react";
+import { useI18n } from "@/components/providers/i18n-provider";
 
 interface IntentInstance {
   intentType: string;
@@ -39,14 +39,14 @@ interface IntentCardsProps {
 
 // Color palette for categories - consistent colors for same categories
 const CATEGORY_COLORS = [
-  'bg-blue-500/10 text-blue-700 border-blue-500/30 hover:bg-blue-500/20',
-  'bg-green-500/10 text-green-700 border-green-500/30 hover:bg-green-500/20',
-  'bg-purple-500/10 text-purple-700 border-purple-500/30 hover:bg-purple-500/20',
-  'bg-orange-500/10 text-orange-700 border-orange-500/30 hover:bg-orange-500/20',
-  'bg-pink-500/10 text-pink-700 border-pink-500/30 hover:bg-pink-500/20',
-  'bg-cyan-500/10 text-cyan-700 border-cyan-500/30 hover:bg-cyan-500/20',
-  'bg-yellow-500/10 text-yellow-700 border-yellow-500/30 hover:bg-yellow-500/20',
-  'bg-indigo-500/10 text-indigo-700 border-indigo-500/30 hover:bg-indigo-500/20',
+  "bg-blue-500/10 text-blue-700 border-blue-500/30 hover:bg-blue-500/20",
+  "bg-green-500/10 text-green-700 border-green-500/30 hover:bg-green-500/20",
+  "bg-purple-500/10 text-purple-700 border-purple-500/30 hover:bg-purple-500/20",
+  "bg-orange-500/10 text-orange-700 border-orange-500/30 hover:bg-orange-500/20",
+  "bg-pink-500/10 text-pink-700 border-pink-500/30 hover:bg-pink-500/20",
+  "bg-cyan-500/10 text-cyan-700 border-cyan-500/30 hover:bg-cyan-500/20",
+  "bg-yellow-500/10 text-yellow-700 border-yellow-500/30 hover:bg-yellow-500/20",
+  "bg-indigo-500/10 text-indigo-700 border-indigo-500/30 hover:bg-indigo-500/20",
 ];
 
 // Get consistent color for a category based on its name
@@ -77,7 +77,6 @@ function IntentCard({
 }) {
   const { t } = useI18n();
 
-
   const handleCardClick = () => {
     if (selectable && onToggle) {
       onToggle();
@@ -87,22 +86,20 @@ function IntentCard({
   return (
     <div
       className="min-w-0 animate-fade-in"
-      style={{ animationDelay: `${delay}ms`, animationFillMode: 'both' }}
+      style={{ animationDelay: `${delay}ms`, animationFillMode: "both" }}
     >
       <Card
         className={cn(
-          'h-[320px] w-full flex flex-col overflow-hidden transition-all border-2',
-          selectable && 'cursor-pointer hover:shadow-md hover:border-blue-300',
-          isSelected
-            ? 'border-blue-400 shadow-lg'
-            : 'border-border'
+          "h-[320px] w-full flex flex-col overflow-hidden transition-all border-2",
+          selectable && "cursor-pointer hover:shadow-md hover:border-blue-300",
+          isSelected ? "border-blue-400 shadow-lg" : "border-border",
         )}
         onClick={handleCardClick}
       >
         <CardHeader className="pb-3 relative flex-shrink-0">
           {/* Category Badge  */}
           <div className="mb-2">
-            <Badge className={cn('text-xs', getCategoryColor(categoryName))}>
+            <Badge className={cn("text-xs", getCategoryColor(categoryName))}>
               {categoryName}
             </Badge>
           </div>
@@ -115,11 +112,16 @@ function IntentCard({
           {/* Confidence Badge*/}
           <div className="absolute top-4 right-4" title={t.common.confidence}>
             <div className="relative">
-              <div className={cn(
-                "w-10 h-10 rounded-full flex items-center justify-center shadow-sm",
-                intent.confidence >= 0.9 ? "bg-green-500" :
-                  intent.confidence >= 0.8 ? "bg-yellow-500" : "bg-gray-500"
-              )}>
+              <div
+                className={cn(
+                  "w-10 h-10 rounded-full flex items-center justify-center shadow-sm",
+                  intent.confidence >= 0.9
+                    ? "bg-green-500"
+                    : intent.confidence >= 0.8
+                      ? "bg-yellow-500"
+                      : "bg-gray-500",
+                )}
+              >
                 <span className="text-white text-xs font-bold">
                   {intent.confidence.toFixed(2)}
                 </span>
@@ -141,17 +143,19 @@ function IntentCard({
             <div className="mt-4 pt-3 border-t flex items-center justify-start">
               <div
                 className={cn(
-                  'w-5 h-5 rounded border-2 flex items-center justify-center transition-all cursor-pointer',
+                  "w-5 h-5 rounded border-2 flex items-center justify-center transition-all cursor-pointer",
                   isSelected
-                    ? 'bg-primary border-primary'
-                    : 'bg-background border-muted-foreground/30 hover:border-primary/50'
+                    ? "bg-primary border-primary"
+                    : "bg-background border-muted-foreground/30 hover:border-primary/50",
                 )}
                 onClick={(e) => {
                   e.stopPropagation();
                   onToggle?.();
                 }}
               >
-                {isSelected && <Check className="w-3 h-3 text-primary-foreground" />}
+                {isSelected && (
+                  <Check className="w-3 h-3 text-primary-foreground" />
+                )}
               </div>
               <span className="ml-2 text-sm text-muted-foreground">
                 {isSelected ? t.common.selected : t.common.clickToSelect}
@@ -165,7 +169,12 @@ function IntentCard({
 }
 
 // Main IntentCards Container
-export function IntentCards({ data, delay = 0, selectable = false, onProceed }: IntentCardsProps) {
+export function IntentCards({
+  data,
+  delay = 0,
+  selectable = false,
+  onProceed,
+}: IntentCardsProps) {
   const { t } = useI18n();
   const { selectedIntents, toggleIntentSelection } = useGenerationStore();
 
@@ -191,7 +200,8 @@ export function IntentCards({ data, delay = 0, selectable = false, onProceed }: 
   // Check if an intent is selected
   const isIntentSelected = (intent: IntentInstance) => {
     return selectedIntents.some(
-      (i) => i.intentType === intent.intentType && i.reasoning === intent.reasoning
+      (i) =>
+        i.intentType === intent.intentType && i.reasoning === intent.reasoning,
     );
   };
 
@@ -200,7 +210,10 @@ export function IntentCards({ data, delay = 0, selectable = false, onProceed }: 
   }
 
   return (
-    <div className="w-full space-y-4 animate-fade-in" style={{ animationDelay: `${delay}ms`, animationFillMode: 'both' }}>
+    <div
+      className="w-full space-y-4 animate-fade-in"
+      style={{ animationDelay: `${delay}ms`, animationFillMode: "both" }}
+    >
       {/* 要求4: Summary Section - 保持与卡片一致的样式 */}
       {data.summary && (
         <Card className="w-full">
@@ -235,7 +248,10 @@ export function IntentCards({ data, delay = 0, selectable = false, onProceed }: 
             disabled={selectedIntents.length === 0}
             className="min-w-[200px]"
           >
-            {t.common.proceedWithSelected.replace('{count}', String(selectedIntents.length))}
+            {t.common.proceedWithSelected.replace(
+              "{count}",
+              String(selectedIntents.length),
+            )}
           </Button>
         </div>
       )}

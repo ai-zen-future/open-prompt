@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Button } from '@/components/ui/button';
-import { Copy, Check, ChevronDown, ChevronRight } from 'lucide-react';
-import { cn, copyToClipboard } from '@/lib/utils';
+import * as React from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
+import { Copy, Check, ChevronDown, ChevronRight } from "lucide-react";
+import { cn, copyToClipboard } from "@/lib/utils";
 
 interface JsonViewerProps {
   data: any;
@@ -19,17 +19,17 @@ interface JsonNodeProps {
 }
 
 function getTypedValue(value: any): string {
-  if (value === null) return 'null';
-  if (typeof value === 'boolean') return value.toString();
-  if (typeof value === 'number') return value.toString();
-  if (typeof value === 'string') return `"${value}"`;
+  if (value === null) return "null";
+  if (typeof value === "boolean") return value.toString();
+  if (typeof value === "number") return value.toString();
+  if (typeof value === "string") return `"${value}"`;
   return typeof value;
 }
 
 function JsonNode({ data, keyName, depth = 0, isLast = true }: JsonNodeProps) {
   const [isExpanded, setIsExpanded] = React.useState(depth < 2);
 
-  const isObject = data !== null && typeof data === 'object';
+  const isObject = data !== null && typeof data === "object";
   const isArray = Array.isArray(data);
   const isEmpty = isObject && Object.keys(data).length === 0;
 
@@ -49,11 +49,11 @@ function JsonNode({ data, keyName, depth = 0, isLast = true }: JsonNodeProps) {
         {keyName && <span className="text-gray-500">: </span>}
         <span
           className={cn(
-            'ml-1',
-            valueType === 'string' && 'text-green-600 dark:text-green-400',
-            valueType === 'number' && 'text-orange-600 dark:text-orange-400',
-            valueType === 'boolean' && 'text-blue-600 dark:text-blue-400',
-            value === 'null' && 'text-red-600 dark:text-red-400'
+            "ml-1",
+            valueType === "string" && "text-green-600 dark:text-green-400",
+            valueType === "number" && "text-orange-600 dark:text-orange-400",
+            valueType === "boolean" && "text-blue-600 dark:text-blue-400",
+            value === "null" && "text-red-600 dark:text-red-400",
           )}
         >
           {value}
@@ -64,18 +64,23 @@ function JsonNode({ data, keyName, depth = 0, isLast = true }: JsonNodeProps) {
   }
 
   const entries = Object.entries(data);
-  const bracketOpen = isArray ? '[' : '{';
-  const bracketClose = isArray ? ']' : '}';
+  const bracketOpen = isArray ? "[" : "{";
+  const bracketClose = isArray ? "]" : "}";
 
   return (
-    <div className={cn('ml-4', depth > 0 && 'border-l-2 border-muted pl-4')}>
+    <div className={cn("ml-4", depth > 0 && "border-l-2 border-muted pl-4")}>
       {keyName && (
         <div className="flex items-center gap-1">
           <button
             onClick={toggleExpanded}
             className="hover:bg-muted rounded p-0.5 transition-colors"
           >
-            {!isEmpty && (isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />)}
+            {!isEmpty &&
+              (isExpanded ? (
+                <ChevronDown size={14} />
+              ) : (
+                <ChevronRight size={14} />
+              ))}
           </button>
           <span className="text-purple-600 dark:text-purple-400 font-medium">
             {keyName}
@@ -125,7 +130,7 @@ export function JsonViewer({ data, className }: JsonViewerProps) {
   };
 
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn("relative", className)}>
       <div className="absolute right-2 top-2 z-10">
         <Button
           variant="ghost"

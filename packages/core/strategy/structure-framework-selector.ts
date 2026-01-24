@@ -3,14 +3,17 @@
  * LLM-driven structure framework selection with extensibility
  */
 
-import type { LLMClient } from '../llm';
-import { STRUCTURE_FRAMEWORK_SELECTOR_SYSTEM_PROMPT, buildStructureFrameworkSelectorUserPrompt } from '../prompts';
+import type { LLMClient } from "../llm";
+import {
+  STRUCTURE_FRAMEWORK_SELECTOR_SYSTEM_PROMPT,
+  buildStructureFrameworkSelectorUserPrompt,
+} from "../prompts";
 import type {
   FrameworkSelection,
   FrameworkSelectorInput,
   FrameworkSelectorOutput,
   FrameworkSelectionLLMResponse,
-} from './types/structure-framework.types';
+} from "./types/structure-framework.types";
 
 /**
  * Structure Framework Selector - Selects or creates thinking structure frameworks using LLM
@@ -39,17 +42,25 @@ export class StructureFrameworkSelector {
   /**
    * Select or create the most appropriate structure framework for the given intents
    */
-  async select(input: FrameworkSelectorInput): Promise<FrameworkSelectorOutput> {
+  async select(
+    input: FrameworkSelectorInput,
+  ): Promise<FrameworkSelectorOutput> {
     // Build user prompt with intents and user input
-    const userPrompt = buildStructureFrameworkSelectorUserPrompt(input.intents, input.userInput);
+    const userPrompt = buildStructureFrameworkSelectorUserPrompt(
+      input.intents,
+      input.userInput,
+    );
 
     try {
       // Call LLM for structure framework selection
       const response = await this.llmClient.chat({
         model: this.model,
         messages: [
-          { role: 'system', content: STRUCTURE_FRAMEWORK_SELECTOR_SYSTEM_PROMPT },
-          { role: 'user', content: userPrompt },
+          {
+            role: "system",
+            content: STRUCTURE_FRAMEWORK_SELECTOR_SYSTEM_PROMPT,
+          },
+          { role: "user", content: userPrompt },
         ],
         temperature: 0.5, // Balance creativity and consistency
         maxTokens: 3000,
@@ -59,15 +70,17 @@ export class StructureFrameworkSelector {
       const llmResponse = this.parseLLMResponse(response.content);
 
       // Build structure framework selection array from LLM response
-      const frameworks: FrameworkSelection[] = llmResponse.frameworks.map((fw) => ({
-        name: fw.name,
-        type: fw.type,
-        description: fw.description,
-        matchScore: fw.match_score,
-        matchReasoning: fw.match_reasoning,
-        applicationHint: fw.application_hint,
-        template: fw.template,
-      }));
+      const frameworks: FrameworkSelection[] = llmResponse.frameworks.map(
+        (fw) => ({
+          name: fw.name,
+          type: fw.type,
+          description: fw.description,
+          matchScore: fw.match_score,
+          matchReasoning: fw.match_reasoning,
+          applicationHint: fw.application_hint,
+          template: fw.template,
+        }),
+      );
 
       // Apply confidence-based filtering
       // const filteredFrameworks = this.filterFrameworksByConfidence(frameworks);
@@ -81,7 +94,7 @@ export class StructureFrameworkSelector {
       };
     } catch (error) {
       throw new Error(
-        `Structure framework selection failed: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Structure framework selection failed: ${error instanceof Error ? error.message : "Unknown error"}`,
       );
     }
   }
@@ -100,14 +113,14 @@ export class StructureFrameworkSelector {
       } else {
         // Handle incomplete markdown blocks (missing closing ```)
         // Remove opening ```json or ``` if present
-        jsonContent = content.replace(/^```(?:json)?\s*/, '').trim();
+        jsonContent = content.replace(/^```(?:json)?\s*/, "").trim();
       }
 
       // Try parsing extracted JSON or entire response as JSON
       return JSON.parse(jsonContent);
     } catch (error) {
       throw new Error(
-        `Failed to parse LLM response as JSON: ${error instanceof Error ? error.message : 'Unknown error'}\nResponse content:\n${content}`
+        `Failed to parse LLM response as JSON: ${error instanceof Error ? error.message : "Unknown error"}\nResponse content:\n${content}`,
       );
     }
   }
@@ -137,13 +150,17 @@ export class StructureFrameworkSelector {
    * - Otherwise, only return TOP1
    */
   // @ts-expect-error - Reserved method for future use
-  private _filterFrameworksByConfidence(frameworks: FrameworkSelection[]): FrameworkSelection[] {
+  private _filterFrameworksByConfidence(
+    frameworks: FrameworkSelection[],
+  ): FrameworkSelection[] {
     if (!frameworks || frameworks.length === 0) {
       return [];
     }
 
     // Sort by matchScore (descending)
-    const sortedFrameworks = [...frameworks].sort((a, b) => b.matchScore - a.matchScore);
+    const sortedFrameworks = [...frameworks].sort(
+      (a, b) => b.matchScore - a.matchScore,
+    );
 
     const top1 = sortedFrameworks[0];
     const top2 = sortedFrameworks[1];

@@ -4,9 +4,7 @@
  * System and user prompts for generating Prompt IR structures
  */
 
-import type {
-  IntentFrameworkCombination,
-} from '../strategy/types/prompt-ir.types';
+import type { IntentFrameworkCombination } from "../strategy/types/prompt-ir.types";
 
 /**
  * System prompt for Prompt IR generation
@@ -76,7 +74,7 @@ Return ONLY the JSON object, no additional text or explanation.`;
  */
 export function buildPromptIRGeneratorUserPrompt(
   combination: IntentFrameworkCombination,
-  userInput: string
+  userInput: string,
 ): string {
   const { intent, framework } = combination;
 
@@ -95,10 +93,10 @@ ${userInput}
 
 ** Structure Framework Template**:
 <structure-template>
-${framework.template || 'No specific template provided'}
+${framework.template || "No specific template provided"}
 </structure-template>
 
-${framework.applicationHint ? `**Application Hint**: ${framework.applicationHint}` : ''}
+${framework.applicationHint ? `**Application Hint**: ${framework.applicationHint}` : ""}
 
 # Task
 Generate a comprehensive Prompt IR that combines the user's intent with the selected thinking structure framework. The resulting prompt should be immediately usable by an LLM to accomplish the user's goal.

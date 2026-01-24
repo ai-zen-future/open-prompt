@@ -38,13 +38,7 @@
       "@open-prompt/core": ["./packages/core/src"]
     }
   },
-  "exclude": [
-    "node_modules",
-    "dist",
-    "build",
-    ".wxt",
-    "temp/test"
-  ],
+  "exclude": ["node_modules", "dist", "build", ".wxt", "temp/test"],
   "references": [
     {
       "path": "./packages/core"

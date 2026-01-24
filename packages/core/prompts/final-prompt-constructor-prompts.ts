@@ -11,8 +11,8 @@
  * - CLAUDE_STYLE_SYSTEM_PROMPT: Anthropic Claude optimized
  */
 
-import type { PromptIR } from '../strategy/types/prompt-ir.types';
-import type { PromptStyleMode } from '../strategy/types/final-prompt.types';
+import type { PromptIR } from "../strategy/types/prompt-ir.types";
+import type { PromptStyleMode } from "../strategy/types/final-prompt.types";
 
 // =============================================================================
 // COMMON SECTIONS (Shared across all style modes)
@@ -288,20 +288,20 @@ Return a JSON object:
 export function buildFinalPromptUserPrompt(
   promptIR: PromptIR,
   language: string,
-  styleMode: PromptStyleMode
+  styleMode: PromptStyleMode,
 ): string {
   const styleName =
-    styleMode === 'gpt'
-      ? 'GPT-optimized (imperative, structured, numbered requirements)'
-      : styleMode === 'claude'
-        ? 'Claude-optimized (conversational, XML tags, collaborative)'
-        : 'General/generic (universal, professional, portable)';
+    styleMode === "gpt"
+      ? "GPT-optimized (imperative, structured, numbered requirements)"
+      : styleMode === "claude"
+        ? "Claude-optimized (conversational, XML tags, collaborative)"
+        : "General/generic (universal, professional, portable)";
 
   // Build constraints section with emphasis
   const constraintsSection =
     promptIR.constraints.length > 0
-      ? promptIR.constraints.map((c, i) => `  ${i + 1}. ${c}`).join('\n')
-      : '  (No specific constraints provided)';
+      ? promptIR.constraints.map((c, i) => `  ${i + 1}. ${c}`).join("\n")
+      : "  (No specific constraints provided)";
 
   // Build tools section if present
   const toolsSection =
@@ -309,9 +309,9 @@ export function buildFinalPromptUserPrompt(
       ? `
 ## 7. Available Tools (工具)
 These tools/functions are available for the AI to use:
-${promptIR.tools.map((t, i) => `  ${i + 1}. ${t}`).join('\n')}
+${promptIR.tools.map((t, i) => `  ${i + 1}. ${t}`).join("\n")}
 `
-      : '';
+      : "";
 
   // Build termination conditions section if present
   const terminationSection =
@@ -319,9 +319,9 @@ ${promptIR.tools.map((t, i) => `  ${i + 1}. ${t}`).join('\n')}
       ? `
 ## 8. Termination Conditions (终止条件)
 The task should be considered complete when:
-${promptIR.terminationConditions.map((tc, i) => `  ${i + 1}. ${tc}`).join('\n')}
+${promptIR.terminationConditions.map((tc, i) => `  ${i + 1}. ${tc}`).join("\n")}
 `
-      : '';
+      : "";
 
   return `# Complete PromptIR Data
 =========================
@@ -394,7 +394,7 @@ Before generating, ensure the final prompt includes:
 - [ ] Context: Background information is provided
 - [ ] Constraints: All ${promptIR.constraints.length} constraints are included
 - [ ] Process: Methodology/approach is described
-- [ ] Output: Output format is specified${promptIR.tools && promptIR.tools.length > 0 ? `\n- [ ] Tools: All ${promptIR.tools.length} tools are listed` : ''}${promptIR.terminationConditions && promptIR.terminationConditions.length > 0 ? `\n- [ ] Termination: All ${promptIR.terminationConditions.length} completion conditions are included` : ''}
+- [ ] Output: Output format is specified${promptIR.tools && promptIR.tools.length > 0 ? `\n- [ ] Tools: All ${promptIR.tools.length} tools are listed` : ""}${promptIR.terminationConditions && promptIR.terminationConditions.length > 0 ? `\n- [ ] Termination: All ${promptIR.terminationConditions.length} completion conditions are included` : ""}
 - [ ] Structure: Framework template structure is followed
 
 ## Final Instructions
@@ -418,8 +418,8 @@ Return your response as a JSON object with the final_prompt, language, and reaso
  */
 function getLanguageName(code: string): string {
   const names: Record<string, string> = {
-    en: 'English',
-    zh: 'Chinese (中文)',
+    en: "English",
+    zh: "Chinese (中文)",
   };
   return names[code] || code;
 }

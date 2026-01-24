@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Eye, EyeOff, Check, X, Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useI18n } from '@/components/providers/i18n-provider';
+import * as React from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Eye, EyeOff, Check, X, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/providers/i18n-provider";
 
 interface ApiKeyInputProps {
   id?: string;
@@ -15,10 +15,10 @@ interface ApiKeyInputProps {
   disabled?: boolean;
 }
 
-type ValidationStatus = 'idle' | 'validating' | 'valid' | 'invalid';
+type ValidationStatus = "idle" | "validating" | "valid" | "invalid";
 
 export function ApiKeyInput({
-  id = 'apiKey',
+  id = "apiKey",
   value,
   onChange,
   baseUrl,
@@ -27,7 +27,7 @@ export function ApiKeyInput({
   const { t } = useI18n();
   const [showKey, setShowKey] = React.useState(false);
   const [validationStatus, setValidationStatus] =
-    React.useState<ValidationStatus>('idle');
+    React.useState<ValidationStatus>("idle");
   const [debouncedValue, setDebouncedValue] = React.useState(value);
 
   // Debounce API key validation (500ms)
@@ -42,16 +42,16 @@ export function ApiKeyInput({
   // Validate API key when debounced value changes
   React.useEffect(() => {
     if (!debouncedValue || debouncedValue.length < 10) {
-      setValidationStatus('idle');
+      setValidationStatus("idle");
       return;
     }
 
     const validateKey = async () => {
-      setValidationStatus('validating');
+      setValidationStatus("validating");
       try {
-        const response = await fetch('/api/validate-key', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const response = await fetch("/api/validate-key", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             apiKey: debouncedValue,
             baseUrl: baseUrl || undefined,
@@ -59,10 +59,10 @@ export function ApiKeyInput({
         });
 
         const data = await response.json();
-        setValidationStatus(data.valid ? 'valid' : 'invalid');
+        setValidationStatus(data.valid ? "valid" : "invalid");
       } catch (error) {
-        console.error('Validation error:', error);
-        setValidationStatus('invalid');
+        console.error("Validation error:", error);
+        setValidationStatus("invalid");
       }
     };
 
@@ -75,11 +75,13 @@ export function ApiKeyInput({
 
   const getStatusIcon = () => {
     switch (validationStatus) {
-      case 'validating':
-        return <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />;
-      case 'valid':
+      case "validating":
+        return (
+          <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+        );
+      case "valid":
         return <Check className="h-4 w-4 text-green-500" />;
-      case 'invalid':
+      case "invalid":
         return <X className="h-4 w-4 text-destructive" />;
       default:
         return null;
@@ -88,14 +90,14 @@ export function ApiKeyInput({
 
   const getStatusMessage = () => {
     switch (validationStatus) {
-      case 'validating':
+      case "validating":
         return t.settings.validation.checking;
-      case 'valid':
+      case "valid":
         return t.settings.validation.valid;
-      case 'invalid':
+      case "invalid":
         return t.settings.validation.invalid;
       default:
-        return '';
+        return "";
     }
   };
 
@@ -105,7 +107,7 @@ export function ApiKeyInput({
         <div className="relative flex-1">
           <Input
             id={id}
-            type={showKey ? 'text' : 'password'}
+            type={showKey ? "text" : "password"}
             placeholder="sk-..."
             value={value}
             onChange={(e) => onChange((e.target as HTMLInputElement).value)}
@@ -131,15 +133,15 @@ export function ApiKeyInput({
           </div>
         </div>
       </div>
-      {validationStatus !== 'idle' && (
+      {validationStatus !== "idle" && (
         <p
           className={cn(
-            'mt-1 text-xs',
-            validationStatus === 'valid'
-              ? 'text-green-600 dark:text-green-400'
-              : validationStatus === 'invalid'
-              ? 'text-destructive'
-              : 'text-muted-foreground'
+            "mt-1 text-xs",
+            validationStatus === "valid"
+              ? "text-green-600 dark:text-green-400"
+              : validationStatus === "invalid"
+                ? "text-destructive"
+                : "text-muted-foreground",
           )}
         >
           {getStatusMessage()}

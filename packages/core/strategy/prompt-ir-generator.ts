@@ -10,11 +10,11 @@
  * structured Prompt IR objects for each combination.
  */
 
-import type { LLMClient } from '../llm';
+import type { LLMClient } from "../llm";
 import {
   PROMPT_IR_GENERATOR_SYSTEM_PROMPT,
   buildPromptIRGeneratorUserPrompt,
-} from '../prompts';
+} from "../prompts";
 import type {
   IntentFrameworkCombination,
   PromptIR,
@@ -22,15 +22,15 @@ import type {
   PromptIRGenerationInput,
   PromptIRGenerationOutput,
   PromptIRLLMResponse,
-} from './types/prompt-ir.types';
+} from "./types/prompt-ir.types";
 import type {
   IntentClassificationResult,
   IntentInstance,
-} from './types/intent.types';
+} from "./types/intent.types";
 import type {
   FrameworkSelection,
   FrameworkSelectorOutput,
-} from './types/structure-framework.types';
+} from "./types/structure-framework.types";
 
 /**
  * Prompt IR Generator - Creates structured Prompt IR from intents and structure frameworks
@@ -54,7 +54,9 @@ export class PromptIRGenerator {
    * Creates a Cartesian product of intents and structure frameworks, then generates
    * a Prompt IR for each combination using the LLM.
    */
-  async generate(input: PromptIRGenerationInput): Promise<PromptIRGenerationOutput> {
+  async generate(
+    input: PromptIRGenerationInput,
+  ): Promise<PromptIRGenerationOutput> {
     // Step 1: Extract intents from intent result
     const intents = this.extractIntents(input.intentResult);
 
@@ -72,7 +74,7 @@ export class PromptIRGenerator {
       combinations.map(async (combination) => {
         const promptIR = await this.generatePromptIRForCombination(
           combination,
-          input.userInput
+          input.userInput,
         );
 
         return {
@@ -80,17 +82,17 @@ export class PromptIRGenerator {
           promptIR,
           generationReasoning: `Generated based on ${combination.intent.intentType} intent (confidence: ${(combination.intent.confidence * 100).toFixed(0)}%) using ${combination.framework.name} structure framework (match score: ${combination.framework.matchScore.toFixed(2)}).`,
         };
-      })
+      }),
     );
 
     // Collect successful results and log failures
     for (const result of results) {
-      if (result.status === 'fulfilled') {
+      if (result.status === "fulfilled") {
         promptIRResults.push(result.value);
       } else {
         console.warn(
-          'Failed to generate Prompt IR for combination:',
-          result.reason
+          "Failed to generate Prompt IR for combination:",
+          result.reason,
         );
       }
     }
@@ -105,9 +107,11 @@ export class PromptIRGenerator {
   /**
    * Extract all intents from intent classification result
    */
-  private extractIntents(intentResult: IntentClassificationResult): IntentInstance[] {
+  private extractIntents(
+    intentResult: IntentClassificationResult,
+  ): IntentInstance[] {
     if (!intentResult.isValid || !intentResult.categories) {
-      throw new Error('Invalid intent classification result');
+      throw new Error("Invalid intent classification result");
     }
 
     // Flatten intents from all categories
@@ -117,7 +121,9 @@ export class PromptIRGenerator {
   /**
    * Extract all structure frameworks from structure framework selection result
    */
-  private extractFrameworks(frameworkResult: FrameworkSelectorOutput): FrameworkSelection[] {
+  private extractFrameworks(
+    frameworkResult: FrameworkSelectorOutput,
+  ): FrameworkSelection[] {
     // Structure frameworks are already returned as a flat, ordered array
     return frameworkResult.frameworks;
   }
@@ -127,7 +133,7 @@ export class PromptIRGenerator {
    */
   private createCombinations(
     intents: IntentInstance[],
-    frameworks: FrameworkSelection[]
+    frameworks: FrameworkSelection[],
   ): IntentFrameworkCombination[] {
     const combinations: IntentFrameworkCombination[] = [];
 
@@ -149,7 +155,7 @@ export class PromptIRGenerator {
    */
   private async generatePromptIRForCombination(
     combination: IntentFrameworkCombination,
-    userInput: string
+    userInput: string,
   ): Promise<PromptIR> {
     // Build user prompt with intent and structure framework information
     const userPrompt = buildPromptIRGeneratorUserPrompt(combination, userInput);
@@ -158,8 +164,8 @@ export class PromptIRGenerator {
     const response = await this.llmClient.chat({
       model: this.model,
       messages: [
-        { role: 'system', content: PROMPT_IR_GENERATOR_SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt },
+        { role: "system", content: PROMPT_IR_GENERATOR_SYSTEM_PROMPT },
+        { role: "user", content: userPrompt },
       ],
       temperature: 0.7, // Balance creativity and consistency
       maxTokens: 4000,
@@ -186,14 +192,14 @@ export class PromptIRGenerator {
       } else {
         // Handle incomplete markdown blocks (missing closing ```)
         // Remove opening ```json or ``` if present
-        jsonContent = content.replace(/^```(?:json)?\s*/, '').trim();
+        jsonContent = content.replace(/^```(?:json)?\s*/, "").trim();
       }
 
       // Try parsing extracted JSON or entire response as JSON
       return JSON.parse(jsonContent);
     } catch (error) {
       throw new Error(
-        `Failed to parse LLM response as JSON: ${error instanceof Error ? error.message : 'Unknown error'}\nResponse content:\n${content}`
+        `Failed to parse LLM response as JSON: ${error instanceof Error ? error.message : "Unknown error"}\nResponse content:\n${content}`,
       );
     }
   }
@@ -203,53 +209,95 @@ export class PromptIRGenerator {
    */
   private validatePromptIR(response: PromptIRLLMResponse): PromptIR {
     // Validate required fields with detailed error messages
-    if (!response.role || typeof response.role !== 'string') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+    if (!response.role || typeof response.role !== "string") {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: missing or invalid "role" field');
     }
-    if (!response.goal || typeof response.goal !== 'string') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+    if (!response.goal || typeof response.goal !== "string") {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: missing or invalid "goal" field');
     }
-    if (!response.context || typeof response.context !== 'string') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+    if (!response.context || typeof response.context !== "string") {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: missing or invalid "context" field');
     }
     if (!Array.isArray(response.constraints)) {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: "constraints" must be an array');
     }
 
     // Handle process field - can be string or array
     let processValue: string;
     if (!response.process) {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: missing "process" field');
-    } else if (typeof response.process === 'string') {
+    } else if (typeof response.process === "string") {
       processValue = response.process;
     } else if (Array.isArray(response.process)) {
       // Convert array to string by joining elements
-      processValue = (response.process as string[]).join('\n');
+      processValue = (response.process as string[]).join("\n");
     } else {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: "process" must be a string or array');
     }
 
-    if (!response.output || typeof response.output !== 'string') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
+    if (!response.output || typeof response.output !== "string") {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
       throw new Error('Invalid Prompt IR: missing or invalid "output" field');
     }
-    if (!response.structure || typeof response.structure !== 'object') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
-      throw new Error('Invalid Prompt IR: missing or invalid "structure" field');
+    if (!response.structure || typeof response.structure !== "object") {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
+      throw new Error(
+        'Invalid Prompt IR: missing or invalid "structure" field',
+      );
     }
-    if (!response.structure.frameworkName || typeof response.structure.frameworkName !== 'string') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
-      throw new Error('Invalid Prompt IR: missing or invalid "structure.frameworkName" field');
+    if (
+      !response.structure.frameworkName ||
+      typeof response.structure.frameworkName !== "string"
+    ) {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
+      throw new Error(
+        'Invalid Prompt IR: missing or invalid "structure.frameworkName" field',
+      );
     }
-    if (!response.structure.template || typeof response.structure.template !== 'string') {
-      console.error('Invalid Prompt IR response:', JSON.stringify(response, null, 2));
-      throw new Error('Invalid Prompt IR: missing or invalid "structure.template" field');
+    if (
+      !response.structure.template ||
+      typeof response.structure.template !== "string"
+    ) {
+      console.error(
+        "Invalid Prompt IR response:",
+        JSON.stringify(response, null, 2),
+      );
+      throw new Error(
+        'Invalid Prompt IR: missing or invalid "structure.template" field',
+      );
     }
 
     // Return validated Prompt IR

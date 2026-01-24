@@ -6,7 +6,7 @@
 /**
  * Structure Framework types supported by the system
  */
-export type FrameworkType = 'existing' | 'hybrid' | 'custom';
+export type FrameworkType = "existing" | "hybrid" | "custom";
 
 /**
  * A structure framework selection result
@@ -54,7 +54,7 @@ export interface FrameworkSelectorInput {
     /** Preferred structure framework types (keywords) */
     preferredTypes?: string[];
     /** Complexity expectation */
-    complexityLevel?: 'simple' | 'moderate' | 'complex';
+    complexityLevel?: "simple" | "moderate" | "complex";
   };
 }
 

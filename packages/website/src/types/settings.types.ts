@@ -2,8 +2,8 @@
  * Settings types and interfaces
  */
 
-export type Theme = 'light' | 'dark' | 'system';
-export type Language = 'en' | 'zh';
+export type Theme = "light" | "dark" | "system";
+export type Language = "en" | "zh";
 
 export interface Settings {
   apiKey: string | null;
@@ -16,9 +16,9 @@ export interface Settings {
 export const defaultSettings: Settings = {
   apiKey: null,
   baseUrl: null,
-  model: 'gpt-4o-mini',
-  theme: 'system',
-  language: 'en',
+  model: "gpt-4o-mini",
+  theme: "system",
+  language: "en",
 };
 
-export const STORAGE_KEY = 'open-prompt-settings';
+export const STORAGE_KEY = "open-prompt-settings";

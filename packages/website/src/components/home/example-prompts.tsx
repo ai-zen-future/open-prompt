@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
-import { useI18n } from '@/components/providers/i18n-provider';
+import * as React from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/providers/i18n-provider";
 
 interface ExamplePrompt {
   id: string;
@@ -34,15 +34,15 @@ export function ExamplePrompts({
           <Card
             key={example.id}
             className={cn(
-              'group cursor-pointer transition-all duration-200',
-              'hover:shadow-lg hover:scale-[1.02] hover:border-primary/50',
-              'animate-fade-in',
-              'select-none',
-              disabled && 'cursor-not-allowed opacity-50'
+              "group cursor-pointer transition-all duration-200",
+              "hover:shadow-lg hover:scale-[1.02] hover:border-primary/50",
+              "animate-fade-in",
+              "select-none",
+              disabled && "cursor-not-allowed opacity-50",
             )}
             style={{
               animationDelay: `${index * 100}ms`,
-              animationFillMode: 'both',
+              animationFillMode: "both",
             }}
             onClick={() => !disabled && onSelectExample(example.text)}
           >
@@ -69,9 +69,9 @@ export function ExamplePrompts({
             <CardContent className="pt-0">
               <div
                 className={cn(
-                  'flex items-center gap-2 text-xs text-muted-foreground',
-                  'opacity-0 transition-opacity duration-200',
-                  'group-hover:opacity-100'
+                  "flex items-center gap-2 text-xs text-muted-foreground",
+                  "opacity-0 transition-opacity duration-200",
+                  "group-hover:opacity-100",
                 )}
               >
                 <span className="text-primary">{t.common.clickToUse}</span>
@@ -91,31 +91,31 @@ export function ExamplePrompts({
 }
 
 // Default examples with icons
-import { FileText, Code, BarChart, Bug } from 'lucide-react';
+import { FileText, Code, BarChart, Bug } from "lucide-react";
 
 export const defaultExamples: ExamplePrompt[] = [
   {
-    id: 'seo',
-    text: 'Generate a SEO article EEAT evaluation score prompt',
-    category: 'Content',
+    id: "seo",
+    text: "Generate a SEO article EEAT evaluation score prompt",
+    category: "Content",
     icon: <FileText className="h-5 w-5" />,
   },
   {
-    id: 'docs',
-    text: 'Create API documentation for a REST endpoint',
-    category: 'Documentation',
+    id: "docs",
+    text: "Create API documentation for a REST endpoint",
+    category: "Documentation",
     icon: <Code className="h-5 w-5" />,
   },
   {
-    id: 'analysis',
-    text: 'Analyze user behavior data for e-commerce',
-    category: 'Analysis',
+    id: "analysis",
+    text: "Analyze user behavior data for e-commerce",
+    category: "Analysis",
     icon: <BarChart className="h-5 w-5" />,
   },
   {
-    id: 'debug',
-    text: 'Help debug a React performance issue',
-    category: 'Debugging',
+    id: "debug",
+    text: "Help debug a React performance issue",
+    category: "Debugging",
     icon: <Bug className="h-5 w-5" />,
   },
 ];

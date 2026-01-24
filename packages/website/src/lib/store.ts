@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import type { Settings, Theme, Language } from '@/types/settings.types';
-import { defaultSettings, STORAGE_KEY } from '@/types/settings.types';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { Settings, Theme, Language } from "@/types/settings.types";
+import { defaultSettings, STORAGE_KEY } from "@/types/settings.types";
 
 interface SettingsStore extends Settings {
   setApiKey: (key: string | null) => void;
@@ -27,6 +27,6 @@ export const useSettingsStore = create<SettingsStore>()(
     }),
     {
       name: STORAGE_KEY,
-    }
-  )
+    },
+  ),
 );

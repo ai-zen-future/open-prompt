@@ -2,7 +2,7 @@
  * Safe localStorage wrapper with SSR safety
  */
 
-const isBrowser = typeof window !== 'undefined';
+const isBrowser = typeof window !== "undefined";
 
 export const storage = {
   /**
@@ -13,7 +13,7 @@ export const storage = {
 
     try {
       const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : defaultValue ?? null;
+      return item ? JSON.parse(item) : (defaultValue ?? null);
     } catch (error) {
       console.error(`Error reading from localStorage (${key}):`, error);
       return defaultValue ?? null;
@@ -60,7 +60,7 @@ export const storage = {
       window.localStorage.clear();
       return true;
     } catch (error) {
-      console.error('Error clearing localStorage:', error);
+      console.error("Error clearing localStorage:", error);
       return false;
     }
   },
@@ -70,6 +70,6 @@ export const storage = {
  * Storage keys for the application
  */
 export const STORAGE_KEYS = {
-  SETTINGS: 'open-prompt-settings',
-  GENERATION_STATE: 'open-prompt-generation-state',
+  SETTINGS: "open-prompt-settings",
+  GENERATION_STATE: "open-prompt-generation-state",
 } as const;

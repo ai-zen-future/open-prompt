@@ -8,11 +8,11 @@
 import type {
   IntentClassificationResult,
   IntentInstance,
-} from './intent.types';
+} from "./intent.types";
 import type {
   FrameworkSelection,
   FrameworkSelectorOutput,
-} from './structure-framework.types';
+} from "./structure-framework.types";
 
 /**
  * Prompt IR - Structured Intermediate Representation for prompts

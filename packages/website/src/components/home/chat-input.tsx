@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
-import { Sparkles, Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useI18n } from '@/components/providers/i18n-provider';
+import * as React from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Sparkles, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/providers/i18n-provider";
 
 interface ChatInputProps {
   value: string;
@@ -39,19 +39,19 @@ export function ChatInput({
     if (!textarea) return;
 
     const resetHeight = () => {
-      textarea.style.height = 'auto';
+      textarea.style.height = "auto";
       textarea.style.height = `${Math.min(textarea.scrollHeight, 300)}px`;
     };
 
     resetHeight();
 
-    textarea.addEventListener('input', resetHeight);
-    return () => textarea.removeEventListener('input', resetHeight);
+    textarea.addEventListener("input", resetHeight);
+    return () => textarea.removeEventListener("input", resetHeight);
   }, [value]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     // Submit on Ctrl+Enter or Cmd+Enter
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
       if (value.trim() && !disabled && !loading) {
         onSubmit();
@@ -74,8 +74,8 @@ export function ChatInput({
           onKeyDown={handleKeyDown}
           disabled={disabled || loading}
           className={cn(
-            'min-h-[120px] resize-none pr-12',
-            isAtLimit && 'border-destructive focus-visible:ring-destructive'
+            "min-h-[120px] resize-none pr-12",
+            isAtLimit && "border-destructive focus-visible:ring-destructive",
           )}
           maxLength={maxLength}
         />
@@ -84,12 +84,12 @@ export function ChatInput({
         {showCounter && (
           <div
             className={cn(
-              'absolute bottom-3 right-3 text-xs',
+              "absolute bottom-3 right-3 text-xs",
               isNearLimit
                 ? isAtLimit
-                  ? 'text-destructive font-semibold'
-                  : 'text-orange-500'
-                : 'text-muted-foreground'
+                  ? "text-destructive font-semibold"
+                  : "text-orange-500"
+                : "text-muted-foreground",
             )}
           >
             {charCount}/{maxLength}
@@ -126,7 +126,7 @@ export function ChatInput({
       {/* Warning when near limit */}
       {isNearLimit && !isAtLimit && (
         <p className="text-xs text-orange-500">
-          {t.common.approachingCharLimit.replace('{max}', String(maxLength))}
+          {t.common.approachingCharLimit.replace("{max}", String(maxLength))}
         </p>
       )}
 

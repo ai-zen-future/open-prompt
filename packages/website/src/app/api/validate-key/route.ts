@@ -1,14 +1,14 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { OpenAIProvider } from '@open-prompt/core';
+import { NextRequest, NextResponse } from "next/server";
+import { OpenAIProvider } from "@open-prompt/core";
 
 export async function POST(req: NextRequest) {
   try {
     const { apiKey, baseUrl } = await req.json();
 
-    if (!apiKey || typeof apiKey !== 'string') {
+    if (!apiKey || typeof apiKey !== "string") {
       return NextResponse.json(
-        { valid: false, error: 'Invalid API key format' },
-        { status: 400 }
+        { valid: false, error: "Invalid API key format" },
+        { status: 400 },
       );
     }
 
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     if (!isValid) {
       return NextResponse.json({
         valid: false,
-        error: 'API key configuration is invalid',
+        error: "API key configuration is invalid",
       });
     }
 
@@ -32,11 +32,11 @@ export async function POST(req: NextRequest) {
     try {
       // Make a simple chat completion request to validate the key
       const response = await provider.chat({
-        model: 'gpt-3.5-turbo',
+        model: "gpt-3.5-turbo",
         messages: [
           {
-            role: 'user',
-            content: 'test',
+            role: "user",
+            content: "test",
           },
         ],
         maxTokens: 5,
@@ -53,35 +53,35 @@ export async function POST(req: NextRequest) {
         apiError instanceof Error ? apiError.message : String(apiError);
 
       if (
-        errorMessage.includes('401') ||
-        errorMessage.includes('403') ||
-        errorMessage.includes('Unauthorized') ||
-        errorMessage.includes('Invalid API key')
+        errorMessage.includes("401") ||
+        errorMessage.includes("403") ||
+        errorMessage.includes("Unauthorized") ||
+        errorMessage.includes("Invalid API key")
       ) {
         return NextResponse.json(
           {
             valid: false,
-            error: 'Invalid API key or authentication failed',
+            error: "Invalid API key or authentication failed",
           },
-          { status: 401 }
+          { status: 401 },
         );
       }
 
       // Other errors (rate limit, etc.) - key is valid but there's an issue
       return NextResponse.json({
         valid: true,
-        error: 'API key is valid but encountered an issue during validation',
+        error: "API key is valid but encountered an issue during validation",
         details: errorMessage,
       });
     }
   } catch (error) {
-    console.error('Validation error:', error);
+    console.error("Validation error:", error);
     return NextResponse.json(
       {
         valid: false,
-        error: 'Validation request failed',
+        error: "Validation request failed",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

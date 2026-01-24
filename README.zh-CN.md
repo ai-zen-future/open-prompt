@@ -1,22 +1,22 @@
 <div align="center">
 
-  ![open-prompt Logo](https://img.shields.io/badge/open--prompt-确定性提示词工程-blue?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAyTDIgN2wxMCA1IDEwLTUtMTAtNXoiPjwvcGF0aD48cGF0aCBkPSJNMiAxN2wxMCA1IDEwLTVNNyA4bDggOHY4Ij48L3BhdGg+PC9zdmc+)
+![open-prompt Logo](https://img.shields.io/badge/open--prompt-确定性提示词工程-blue?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAyTDIgN2wxMCA1IDEwLTUtMTAtNXoiPjwvcGF0aD48cGF0aCBkPSJNMiAxN2wxMCA1IDEwLTVNNyA4bDggOHY4Ij48L3BhdGg+PC9zdmc+)
 
-  # open-prompt
+# open-prompt
 
-  ### **提示词工程不再是魔法，而是确定性工程**
+### **提示词工程不再是魔法，而是确定性工程**
 
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)](https://www.typescriptlang.org/)
-  [![Node Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
-  [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/ai-zen-future/open-prompt)
-  [![codecov](https://codecov.io/gh/ai-zen-future/open-prompt/branch/main/graph/badge.svg)](https://codecov.io/gh/ai-zen-future/open-prompt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)](https://www.typescriptlang.org/)
+[![Node Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/ai-zen-future/open-prompt)
+[![codecov](https://codecov.io/gh/ai-zen-future/open-prompt/branch/main/graph/badge.svg)](https://codecov.io/gh/ai-zen-future/open-prompt)
 
-  **将提示词工程从艺术转化为科学的四层架构系统**
+**将提示词工程从艺术转化为科学的四层架构系统**
 
-  [English](README.md) | [中文](README.zh-CN.md)
+[English](README.md) | [中文](README.zh-CN.md)
 
-  [核心特性](#-核心特性) • [快速开始](#-快速开始) • [系统架构](#-系统架构) • [文档](#-文档) • [贡献](#-贡献指南)
+[核心特性](#-核心特性) • [快速开始](#-快速开始) • [系统架构](#-系统架构) • [文档](#-文档) • [贡献](#-贡献指南)
 
 </div>
 
@@ -28,25 +28,27 @@
 
 ### 🎯 为什么选择 open-prompt？
 
-| 传统方法 | open-prompt |
-|---------------------|-------------|
-| ❌ 试错法 | ✅ **系统性分解** |
-| ❌ 千篇一律 | ✅ **多变体生成** |
+| 传统方法          | open-prompt               |
+| ----------------- | ------------------------- |
+| ❌ 试错法         | ✅ **系统性分解**         |
+| ❌ 千篇一律       | ✅ **多变体生成**         |
 | ❌ 非结构化提示词 | ✅ **PromptIR™ 中间格式** |
-| ❌ 特定提供商 | ✅ **多提供商优化** |
-| ❌ 手动调整 | ✅ **自动框架选择** |
+| ❌ 特定提供商     | ✅ **多提供商优化**       |
+| ❌ 手动调整       | ✅ **自动框架选择**       |
 
 ---
 
 ## ✨ 核心特性
 
 ### 🧠 四层架构
+
 - **第一层 - 意图分类器**：多意图检测与置信度评分
 - **第二层 - 结构框架选择器**：将意图映射到最优认知框架（CoT、MECE、SCQA 等）
 - **第三层 - PromptIR 生成器**：创建结构化中间表示
 - **第四层 - 最终提示词构造器**：提供商优化输出（GPT、Claude、通用）
 
 ### 🎨 提供商优化输出
+
 - **通用风格**：提供商无关，平衡方案（默认）
 - **GPT 风格**：针对 OpenAI GPT 优化（命令式，编号列表）
 - **Claude 风格**：针对 Anthropic Claude 优化（协作式，自然流畅）
@@ -54,12 +56,15 @@
 - **多语言**：自动检测中文、日文、韩文、英文
 
 ### 📦 PromptIR™ - 结构化中间表示
+
 每个提示词都表示为包含以下内容的结构化对象：
+
 - 角色、目标、上下文、约束、流程、输出
 - 结构框架与模板
 - 可选的工具和终止条件
 
 ### 🔌 LLM 无关设计
+
 - 统一接口支持 OpenAI、Anthropic、Qwen 等多个提供商
 - 简单的提供商集成
 - 内置监控和性能追踪
@@ -122,6 +127,7 @@
 │  针对目标提供商优化，具有适当的结构和语言                           │
 └─────────────────────────────────────────────────────────────────────┘
 ```
+
 ---
 
 ## 🚀 快速开始
@@ -148,23 +154,31 @@ pnpm build
 ### 基本用法
 
 ```typescript
-import { OpenAIProvider } from '@open-prompt/core';
-import { IntentClassifier, StructureFrameworkSelector, PromptIRGenerator, FinalPromptConstructor } from '@open-prompt/core';
+import { OpenAIProvider } from "@open-prompt/core";
+import {
+  IntentClassifier,
+  StructureFrameworkSelector,
+  PromptIRGenerator,
+  FinalPromptConstructor,
+} from "@open-prompt/core";
 
 // 初始化 LLM 客户端
 const llmClient = new OpenAIProvider({
   apiKey: process.env.OPENAI_API_KEY,
-  model: 'gpt-4o-mini',
+  model: "gpt-4o-mini",
 });
 
 // 初始化四层架构
-const intentClassifier = new IntentClassifier(llmClient, 'gpt-4o-mini');
-const frameworkSelector = new StructureFrameworkSelector(llmClient, 'gpt-4o-mini');
-const promptIRGenerator = new PromptIRGenerator(llmClient, 'gpt-4o-mini');
-const finalConstructor = new FinalPromptConstructor(llmClient, 'gpt-4o-mini');
+const intentClassifier = new IntentClassifier(llmClient, "gpt-4o-mini");
+const frameworkSelector = new StructureFrameworkSelector(
+  llmClient,
+  "gpt-4o-mini",
+);
+const promptIRGenerator = new PromptIRGenerator(llmClient, "gpt-4o-mini");
+const finalConstructor = new FinalPromptConstructor(llmClient, "gpt-4o-mini");
 
 // 生成优化的提示词
-const userInput = '生成一个基于 SEO EEAT 来评测文章的 Prompt';
+const userInput = "生成一个基于 SEO EEAT 来评测文章的 Prompt";
 
 // 第一层：分类意图
 const intentResult = await intentClassifier.classify({ userInput });
@@ -172,7 +186,7 @@ const intentResult = await intentClassifier.classify({ userInput });
 // 第二层：选择结构框架
 const frameworks = await frameworkSelector.select({
   userInput,
-  intents: intentResult.categories.flatMap(c => c.intents),
+  intents: intentResult.categories.flatMap((c) => c.intents),
 });
 
 // 第三层：生成 PromptIR
@@ -185,8 +199,8 @@ const promptIRResult = await promptIRGenerator.generate({
 // 第四层：构建最终提示词
 const finalPrompt = await finalConstructor.construct({
   promptIR: promptIRResult.combinations[0].promptIR,
-  styleMode: 'gpt',
-  outputFormat: 'string',
+  styleMode: "gpt",
+  outputFormat: "string",
   originalUserInput: userInput,
 });
 
@@ -194,7 +208,6 @@ console.log(finalPrompt.finalPrompt.content);
 ```
 
 ---
-
 
 ## 📚 文档
 
@@ -205,7 +218,6 @@ console.log(finalPrompt.finalPrompt.content);
 - [更新日志](.todo) - 版本历史和变更 [待办]
 
 ---
-
 
 ## 🤝 贡献指南
 
@@ -222,7 +234,6 @@ console.log(finalPrompt.finalPrompt.content);
 ---
 
 ## 🗺️ 路线图
-
 
 - [x] 启动阶段：定义整体架构和核心能力，仅支持编程方式调用
 - [ ] 用户界面：构建用于提示词生成和实验的 UI（网站、浏览器扩展等）
@@ -247,8 +258,8 @@ console.log(finalPrompt.finalPrompt.content);
 
 <div align="center">
 
-  **由 open-prompt 团队用 ❤️ 构建**
+**由 open-prompt 团队用 ❤️ 构建**
 
-  [⬆ 返回顶部](#open-prompt)
+[⬆ 返回顶部](#open-prompt)
 
 </div>

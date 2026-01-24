@@ -3,10 +3,13 @@
  * Manages the generation state and API calls
  */
 
-import { useState, useCallback } from 'react';
-import { useSettings } from './use-settings';
-import { generatePrompt } from '@/lib/api';
-import type { GenerationResponse, GenerationOptions } from '@/types/generation.types';
+import { useState, useCallback } from "react";
+import { useSettings } from "./use-settings";
+import { generatePrompt } from "@/lib/api";
+import type {
+  GenerationResponse,
+  GenerationOptions,
+} from "@/types/generation.types";
 
 interface UseGenerationOptions {
   onSuccess?: (data: GenerationResponse) => void;
@@ -27,7 +30,7 @@ export function useGeneration(options: UseGenerationOptions = {}) {
   const { apiKey, baseUrl, model } = useSettings();
   const [state, setState] = useState<GenerationState>({
     isGenerating: false,
-    progress: { stage: null, message: '' },
+    progress: { stage: null, message: "" },
     data: null,
     error: null,
   });
@@ -37,7 +40,7 @@ export function useGeneration(options: UseGenerationOptions = {}) {
       // Reset state
       setState({
         isGenerating: true,
-        progress: { stage: 1, message: 'Starting generation...' },
+        progress: { stage: 1, message: "Starting generation..." },
         data: null,
         error: null,
       });
@@ -45,7 +48,7 @@ export function useGeneration(options: UseGenerationOptions = {}) {
       try {
         // Validate API key
         if (!apiKey) {
-          throw new Error('API key is not configured');
+          throw new Error("API key is not configured");
         }
 
         // Call generation API
@@ -54,17 +57,17 @@ export function useGeneration(options: UseGenerationOptions = {}) {
           apiKey,
           baseUrl || undefined,
           model,
-          genOptions
+          genOptions,
         );
 
         if (!response.success) {
-          throw new Error(response.error || 'Generation failed');
+          throw new Error(response.error || "Generation failed");
         }
 
         // Success
         setState({
           isGenerating: false,
-          progress: { stage: 4, message: 'Complete!' },
+          progress: { stage: 4, message: "Complete!" },
           data: response,
           error: null,
         });
@@ -73,11 +76,11 @@ export function useGeneration(options: UseGenerationOptions = {}) {
         return response;
       } catch (error) {
         const errorMessage =
-          error instanceof Error ? error.message : 'Unknown error';
+          error instanceof Error ? error.message : "Unknown error";
 
         setState({
           isGenerating: false,
-          progress: { stage: null, message: '' },
+          progress: { stage: null, message: "" },
           data: null,
           error: errorMessage,
         });
@@ -86,13 +89,13 @@ export function useGeneration(options: UseGenerationOptions = {}) {
         throw error;
       }
     },
-    [apiKey, baseUrl, model, options]
+    [apiKey, baseUrl, model, options],
   );
 
   const reset = useCallback(() => {
     setState({
       isGenerating: false,
-      progress: { stage: null, message: '' },
+      progress: { stage: null, message: "" },
       data: null,
       error: null,
     });

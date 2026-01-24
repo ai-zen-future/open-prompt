@@ -1,5 +1,5 @@
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 /**
  * Merge Tailwind CSS classes with proper precedence
@@ -11,11 +11,11 @@ export function cn(...inputs: ClassValue[]) {
 /**
  * Format a date to locale string
  */
-export function formatDate(date: Date, locale: string = 'en-US'): string {
+export function formatDate(date: Date, locale: string = "en-US"): string {
   return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   }).format(date);
 }
 
@@ -24,7 +24,7 @@ export function formatDate(date: Date, locale: string = 'en-US'): string {
  */
 export function truncate(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;
-  return text.slice(0, maxLength) + '...';
+  return text.slice(0, maxLength) + "...";
 }
 
 /**
@@ -35,7 +35,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     await navigator.clipboard.writeText(text);
     return true;
   } catch (error) {
-    console.error('Failed to copy text:', error);
+    console.error("Failed to copy text:", error);
     return false;
   }
 }

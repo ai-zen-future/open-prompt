@@ -1,11 +1,11 @@
-import OpenAI from 'openai';
+import OpenAI from "openai";
 import type {
   LLMClient,
   ChatCompletionOptions,
   ChatCompletionResponse,
   StreamChunk,
-} from '../llmclient';
-import { startLLMMonitor } from '../monitor';
+} from "../llmclient";
+import { startLLMMonitor } from "../monitor";
 
 export interface OpenAIConfig {
   apiKey: string;
@@ -30,18 +30,18 @@ export class OpenAIProvider implements LLMClient {
   }
 
   async chat(options: ChatCompletionOptions): Promise<ChatCompletionResponse> {
-    const model = options.model || this.config.defaultModel || 'gpt-4o-mini';
+    const model = options.model || this.config.defaultModel || "gpt-4o-mini";
 
     // Start monitoring
     const monitorRecord = startLLMMonitor(
       this.getProviderName(),
       model,
-      'chat',
+      "chat",
       {
         messages: options.messages,
         temperature: options.temperature,
         maxTokens: options.maxTokens,
-      }
+      },
     );
 
     try {
@@ -55,7 +55,7 @@ export class OpenAIProvider implements LLMClient {
 
       const choice = response.choices[0];
       if (!choice?.message?.content) {
-        const finishReason = choice?.finish_reason || 'unknown';
+        const finishReason = choice?.finish_reason || "unknown";
         const error =
           `Empty response from OpenAI. Finish reason: ${finishReason}. ` +
           `Model: ${response.model}. ` +
@@ -88,30 +88,33 @@ export class OpenAIProvider implements LLMClient {
       return result;
     } catch (error) {
       // Log error
-      monitorRecord(undefined, error instanceof Error ? error.message : String(error));
+      monitorRecord(
+        undefined,
+        error instanceof Error ? error.message : String(error),
+      );
       throw error;
     }
   }
 
   async streamChat(
     options: ChatCompletionOptions,
-    onChunk: (chunk: StreamChunk) => void
+    onChunk: (chunk: StreamChunk) => void,
   ): Promise<void> {
-    const model = options.model || this.config.defaultModel || 'gpt-4o-mini';
+    const model = options.model || this.config.defaultModel || "gpt-4o-mini";
 
     // Start monitoring
     const monitorRecord = startLLMMonitor(
       this.getProviderName(),
       model,
-      'streamChat',
+      "streamChat",
       {
         messages: options.messages,
         temperature: options.temperature,
         maxTokens: options.maxTokens,
-      }
+      },
     );
 
-    let fullContent = '';
+    let fullContent = "";
 
     try {
       const stream = await this.client.chat.completions.create({
@@ -123,7 +126,7 @@ export class OpenAIProvider implements LLMClient {
       });
 
       for await (const chunk of stream) {
-        const content = chunk.choices[0]?.delta?.content || '';
+        const content = chunk.choices[0]?.delta?.content || "";
         const done = chunk.choices[0]?.finish_reason !== null;
 
         fullContent += content;
@@ -140,7 +143,10 @@ export class OpenAIProvider implements LLMClient {
       });
     } catch (error) {
       // Log error
-      monitorRecord(undefined, error instanceof Error ? error.message : String(error));
+      monitorRecord(
+        undefined,
+        error instanceof Error ? error.message : String(error),
+      );
       throw error;
     }
   }
@@ -150,6 +156,6 @@ export class OpenAIProvider implements LLMClient {
   }
 
   getProviderName(): string {
-    return 'openai';
+    return "openai";
   }
 }

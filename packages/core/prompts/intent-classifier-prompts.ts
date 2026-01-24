@@ -153,26 +153,26 @@ export function buildUserPrompt(input: UserPromptInput): string {
   let prompt = INTENT_CLASSIFIER_USER_PROMPT_TEMPLATE;
 
   // Replace user input
-  prompt = prompt.replace('{{userInput}}', input.userInput);
+  prompt = prompt.replace("{{userInput}}", input.userInput);
 
   // Replace context section
   if (input.context) {
-    prompt = prompt.replace('{{contextSection}}', `Context: ${input.context}`);
+    prompt = prompt.replace("{{contextSection}}", `Context: ${input.context}`);
   } else {
-    prompt = prompt.replace('{{contextSection}}', '');
+    prompt = prompt.replace("{{contextSection}}", "");
   }
 
   // Replace constraints section
   if (input.constraints && input.constraints.length > 0) {
-    const constraintsText = 'Constraints:\n' +
-      input.constraints.map(c => `  - ${c}`).join('\n');
-    prompt = prompt.replace('{{constraintsSection}}', constraintsText + '\n');
+    const constraintsText =
+      "Constraints:\n" + input.constraints.map((c) => `  - ${c}`).join("\n");
+    prompt = prompt.replace("{{constraintsSection}}", constraintsText + "\n");
   } else {
-    prompt = prompt.replace('{{constraintsSection}}', '');
+    prompt = prompt.replace("{{constraintsSection}}", "");
   }
 
   // Clean up extra newlines
-  prompt = prompt.replace(/\n\n\n+/g, '\n\n');
+  prompt = prompt.replace(/\n\n\n+/g, "\n\n");
 
   return prompt;
 }

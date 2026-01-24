@@ -1,36 +1,39 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { useI18n } from '@/components/providers/i18n-provider';
-import { SettingsDialog } from '@/components/settings/settings-dialog';
-import { ChatInput } from '@/components/home/chat-input';
-import { ExamplePrompts, defaultExamples } from '@/components/home/example-prompts';
-import { useSettings } from '@/hooks/use-settings';
-import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
-import { Sparkles, Settings } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { useI18n } from "@/components/providers/i18n-provider";
+import { SettingsDialog } from "@/components/settings/settings-dialog";
+import { ChatInput } from "@/components/home/chat-input";
+import {
+  ExamplePrompts,
+  defaultExamples,
+} from "@/components/home/example-prompts";
+import { useSettings } from "@/hooks/use-settings";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import { Sparkles, Settings } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function HomePage() {
   const { t, locale, setLocale } = useI18n();
   const { apiKey } = useSettings();
   const { toast } = useToast();
   const router = useRouter();
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const toggleLanguage = () => {
-    setLocale(locale === 'en' ? 'zh' : 'en');
+    setLocale(locale === "en" ? "zh" : "en");
   };
 
   const handleExampleClick = (exampleText: string) => {
     setInput(exampleText);
     // Scroll to input
-    document.getElementById('chat-input')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
+    document.getElementById("chat-input")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
     });
   };
 
@@ -39,8 +42,8 @@ export default function HomePage() {
     if (!input.trim()) {
       toast({
         title: t.common.error,
-        description: 'Please enter a prompt',
-        variant: 'destructive',
+        description: "Please enter a prompt",
+        variant: "destructive",
       });
       return;
     }
@@ -48,9 +51,9 @@ export default function HomePage() {
     // Validate API key
     if (!apiKey) {
       toast({
-        title: 'API Key Required',
-        description: 'Please configure your OpenAI API key in settings',
-        variant: 'destructive',
+        title: "API Key Required",
+        description: "Please configure your OpenAI API key in settings",
+        variant: "destructive",
       });
       setSettingsOpen(true);
       return;
@@ -60,20 +63,18 @@ export default function HomePage() {
 
     try {
       // Store input and new instance ID in sessionStorage for progress page
-      sessionStorage.setItem('userInput', input);
-      sessionStorage.setItem('instanceId', crypto.randomUUID());
+      sessionStorage.setItem("userInput", input);
+      sessionStorage.setItem("instanceId", crypto.randomUUID());
 
       // Navigate to progress page
-      router.push('/progress');
+      router.push("/progress");
     } catch (error) {
-      console.error('Generation error:', error);
+      console.error("Generation error:", error);
       toast({
-        title: 'Error',
+        title: "Error",
         description:
-          error instanceof Error
-            ? error.message
-            : 'Failed to start generation',
-        variant: 'destructive',
+          error instanceof Error ? error.message : "Failed to start generation",
+        variant: "destructive",
       });
       setIsGenerating(false);
     }
@@ -90,7 +91,7 @@ export default function HomePage() {
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={toggleLanguage}>
-              {locale === 'en' ? '中文' : 'EN'}
+              {locale === "en" ? "中文" : "EN"}
             </Button>
             <Button
               variant="ghost"
@@ -118,8 +119,13 @@ export default function HomePage() {
         </div>
 
         {/* Input Section */}
-        <Card className="mb-8 p-6 animate-fade-in" style={{ animationDelay: '100ms' }}>
-          <h3 className="mb-4 text-lg font-semibold">{t.home.createYourPrompt}</h3>
+        <Card
+          className="mb-8 p-6 animate-fade-in"
+          style={{ animationDelay: "100ms" }}
+        >
+          <h3 className="mb-4 text-lg font-semibold">
+            {t.home.createYourPrompt}
+          </h3>
           <div id="chat-input">
             <ChatInput
               value={input}
@@ -132,7 +138,7 @@ export default function HomePage() {
         </Card>
 
         {/* Examples Section */}
-        <div className="animate-fade-in" style={{ animationDelay: '200ms' }}>
+        <div className="animate-fade-in" style={{ animationDelay: "200ms" }}>
           <ExamplePrompts
             examples={defaultExamples}
             onSelectExample={handleExampleClick}
