@@ -26,6 +26,10 @@ open-prompt/
 │       │   └── types/                 # Domain type definitions
 │       └── test/                      # Integration tests
 │           └── strategy.integration.test.ts
+│   └── website/                       # Next.js web application
+│       ├── src/app/                   # App router pages
+│       ├── src/components/            # React components (shadcn/ui)
+│       └── public/                    # Static assets
 ├── temp/test/                         # Temporary test code (AI-generated),do not add to git worktree
 ├── AGENTS.md                          # Global rules (this file)
 ├── CLAUDE.md                          # reference to AGENTS.md
@@ -133,6 +137,16 @@ The core package must implement the following four-layer architecture for prompt
 
 [See detailed spec: docs/spec/core-capabilities.md](../docs/spec/core-capabilities.md)
 
+### 3.4 Website Capabilities (CRITICAL)
+
+The website package (`packages/website`) provides a visual interface for the core logic:
+
+-   **Interactive Generation Flow**: Visualizes the 4-layer process (Input -> Intent -> Framework -> PromptIR -> Final Prompt).
+-   **Stage Management**: Users can intervene and modify specific stages (e.g., selecting specific intents or frameworks).
+-   **Preview & Edit**: Real-time preview of generated artifacts (PromptIR JSON, Final Prompt).
+-   **Configuration**: UI controls for LLM settings, output styles (GPT/Claude), and language preferences.
+-   **Internationalization**: Full support for English and Chinese (i18n).
+
 ### Code Conventions (CRITICAL)
 
 #### Type File Naming Convention
@@ -191,6 +205,9 @@ import type {
 
 - **Build Tool**: Monorepo structure with pnpm workspaces
 - **Build Tooling**: tsup for package bundling
+- **Web Framework**: Next.js 14+ (App Router)
+- **UI Components**: Radix UI + Tailwind CSS (shadcn/ui compatible)
+- **Styling**: Tailwind CSS
 - **Extension Framework**: WXT (Web Extension Tools) for the browser extension
 - **Testing**: Vitest
 - **Language**: TypeScript (strict mode enabled)
@@ -207,6 +224,9 @@ pnpm install
 
 # Build all packages
 pnpm build
+
+# Start Development Website (Root)
+pnpm dev
 
 # Testing
 pnpm test               # Run all tests once

@@ -23,7 +23,7 @@ const API_BASE = "/api";
 /**
  * Stage 1: Intent Classification
  */
-export async function generateStage1(
+export async function generateIntentClassification(
   userInput: string,
   apiKey: string,
   baseUrl?: string,
@@ -33,7 +33,7 @@ export async function generateStage1(
   data: IntentClassificationResult;
   error?: string;
 }> {
-  const response = await fetch(`${API_BASE}/stage1`, {
+  const response = await fetch(`${API_BASE}/intent-classification`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ userInput, settings: { apiKey, baseUrl, model } }),
@@ -46,7 +46,7 @@ export async function generateStage1(
     return {
       success: false,
       data: null as any,
-      error: error.error || "Stage 1 failed",
+      error: error.error || "Intent Classification failed",
     };
   }
 
@@ -56,7 +56,7 @@ export async function generateStage1(
 /**
  * Stage 2: Framework Selection
  */
-export async function generateStage2(
+export async function generateFrameworkSelection(
   userInput: string,
   intents: any[],
   apiKey: string,
@@ -67,7 +67,7 @@ export async function generateStage2(
   data: FrameworkSelectorOutput;
   error?: string;
 }> {
-  const response = await fetch(`${API_BASE}/stage2`, {
+  const response = await fetch(`${API_BASE}/framework-selection`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -84,7 +84,7 @@ export async function generateStage2(
     return {
       success: false,
       data: null as any,
-      error: error.error || "Stage 2 failed",
+      error: error.error || "Framework Selection failed",
     };
   }
 
@@ -94,7 +94,7 @@ export async function generateStage2(
 /**
  * Stage 3: PromptIR Generation
  */
-export async function generateStage3(
+export async function generatePromptIR(
   userInput: string,
   intentResult: IntentClassificationResult,
   frameworkResult: FrameworkSelectorOutput,
@@ -106,7 +106,7 @@ export async function generateStage3(
   data: PromptIRGenerationOutput;
   error?: string;
 }> {
-  const response = await fetch(`${API_BASE}/stage3`, {
+  const response = await fetch(`${API_BASE}/prompt-ir-generation`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -124,7 +124,7 @@ export async function generateStage3(
     return {
       success: false,
       data: null as any,
-      error: error.error || "Stage 3 failed",
+      error: error.error || "PromptIR Generation failed",
     };
   }
 
@@ -134,7 +134,7 @@ export async function generateStage3(
 /**
  * Stage 4: Final Prompt Construction
  */
-export async function generateStage4(
+export async function generateFinalPrompt(
   promptIR: any,
   originalUserInput: string,
   apiKey: string,
@@ -146,7 +146,7 @@ export async function generateStage4(
   data: FinalPromptConstructorOutput;
   error?: string;
 }> {
-  const response = await fetch(`${API_BASE}/stage4`, {
+  const response = await fetch(`${API_BASE}/final-prompt-construction`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -164,7 +164,7 @@ export async function generateStage4(
     return {
       success: false,
       data: null as any,
-      error: error.error || "Stage 4 failed",
+      error: error.error || "Final Prompt Construction failed",
     };
   }
 

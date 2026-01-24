@@ -9,10 +9,10 @@ import { useSettings } from "@/hooks/use-settings";
 import { useToast } from "@/hooks/use-toast";
 import { useGenerationStore } from "@/lib/generation-store";
 import {
-  generateStage1,
-  generateStage2,
-  generateStage3,
-  generateStage4,
+  generateIntentClassification,
+  generateFrameworkSelection,
+  generatePromptIR,
+  generateFinalPrompt,
 } from "@/lib/api";
 import { ArrowLeft, Loader2 } from "lucide-react";
 
@@ -56,7 +56,7 @@ export default function ProgressPage() {
       setStageStatus(1, "running");
 
       try {
-        const response = await generateStage1(
+        const response = await generateIntentClassification(
           input,
           apiKey,
           baseUrl || undefined,
@@ -119,7 +119,7 @@ export default function ProgressPage() {
     setStageStatus(2, "running");
 
     try {
-      const response = await generateStage2(
+      const response = await generateFrameworkSelection(
         userInput,
         selectedIntents,
         apiKey,
@@ -218,7 +218,7 @@ export default function ProgressPage() {
         frameworks: [selectedFramework],
       };
 
-      const response = await generateStage3(
+      const response = await generatePromptIR(
         userInput,
         filteredIntentResult,
         filteredFrameworkResult,
@@ -238,6 +238,7 @@ export default function ProgressPage() {
         description:
           t.progress.stage3CompleteDesc ||
           "PromptIR has been generated successfully",
+        variant: "destructive",
       });
     } catch (err) {
       const errorMessage =
@@ -296,7 +297,7 @@ export default function ProgressPage() {
       const selectedCombination = progress.stage3.combinations[0];
       const promptIR = selectedCombination.promptIR;
 
-      const response = await generateStage4(
+      const response = await generateFinalPrompt(
         promptIR,
         userInput,
         apiKey,

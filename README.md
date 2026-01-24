@@ -69,6 +69,13 @@ Every prompt is represented as a structured object with:
 - Easy provider integration
 - Built-in monitoring and performance tracking
 
+### 💻 Interactive Web Interface
+
+- **Visual Workflow**: Step-by-step visualization of the prompt generation process.
+- **Stage Control**: detailed views for Intent Classification, Framework Selection, and PromptIR.
+- **Real-time Preview**: See how changes in configuration affect the output.
+- **One-Click Copy**: Easily copy the generated prompt to clipboard.
+
 ---
 
 ## 📊 Use Cases
@@ -149,6 +156,9 @@ pnpm install
 
 # Build all packages
 pnpm build
+
+# Start the Website
+pnpm dev
 ```
 
 ### Basic Usage
