@@ -11,13 +11,13 @@
  * provider-optimized prompt text ready for use with LLMs.
  */
 
-import type { LLMClient } from '../llm';
+import type { LLMClient } from "../llm";
 import {
   GENERAL_STYLE_SYSTEM_PROMPT,
   GPT_STYLE_SYSTEM_PROMPT,
   CLAUDE_STYLE_SYSTEM_PROMPT,
   buildFinalPromptUserPrompt,
-} from '../prompts';
+} from "../prompts";
 import type {
   FinalPromptConstructorInput,
   FinalPromptConstructorOutput,
@@ -30,7 +30,7 @@ import type {
   PromptMessage,
   PromptStyleMode,
   FinalPromptConstructorOptions,
-} from './types/final-prompt.types';
+} from "./types/final-prompt.types";
 
 /**
  * Final Prompt Constructor - Transforms PromptIR into polished, ready-to-use prompts
@@ -49,16 +49,16 @@ export class FinalPromptConstructor {
   constructor(
     llmClient: LLMClient,
     model: string,
-    options?: FinalPromptConstructorOptions
+    options?: FinalPromptConstructorOptions,
   ) {
     this.llmClient = llmClient;
     this.model = model;
-    this.defaultStyleMode = options?.defaultStyleMode || 'general';
-    this.defaultOutputFormat = options?.defaultOutputFormat || 'string';
+    this.defaultStyleMode = options?.defaultStyleMode || "general";
+    this.defaultOutputFormat = options?.defaultOutputFormat || "string";
     this.languageConfig = {
       enabled: true,
-      fallbackLanguage: 'en',
-      supportedLanguages: ['en', 'zh'],
+      fallbackLanguage: "en",
+      supportedLanguages: ["en", "zh"],
       ...options?.languageConfig,
     };
   }
@@ -67,7 +67,7 @@ export class FinalPromptConstructor {
    * Construct final prompt from PromptIR
    */
   async construct(
-    input: FinalPromptConstructorInput
+    input: FinalPromptConstructorInput,
   ): Promise<FinalPromptConstructorOutput> {
     // Step 1: Detect or determine language
     const language = this.determineLanguage(input);
@@ -85,7 +85,7 @@ export class FinalPromptConstructor {
     const userPrompt = buildFinalPromptUserPrompt(
       input.promptIR,
       language,
-      styleMode
+      styleMode,
     );
 
     // Step 6: Call LLM to construct final prompt
@@ -96,7 +96,7 @@ export class FinalPromptConstructor {
       llmResponse,
       outputFormat,
       styleMode,
-      language
+      language,
     );
 
     return {
@@ -114,20 +114,20 @@ export class FinalPromptConstructor {
    * Batch construct final prompts from multiple PromptIRs
    */
   async constructBatch(
-    inputs: FinalPromptConstructorInput[]
+    inputs: FinalPromptConstructorInput[],
   ): Promise<FinalPromptConstructorOutput[]> {
     // Process all PromptIRs in parallel
     const results = await Promise.allSettled(
-      inputs.map((input) => this.construct(input))
+      inputs.map((input) => this.construct(input)),
     );
 
     // Collect successful results and log failures
     const outputs: FinalPromptConstructorOutput[] = [];
     for (const result of results) {
-      if (result.status === 'fulfilled') {
+      if (result.status === "fulfilled") {
         outputs.push(result.value);
       } else {
-        console.warn('Failed to construct final prompt:', result.reason);
+        console.warn("Failed to construct final prompt:", result.reason);
       }
     }
 
@@ -157,7 +157,7 @@ export class FinalPromptConstructor {
         input.promptIR.role,
         input.promptIR.goal,
         input.promptIR.context,
-      ].join(' ');
+      ].join(" ");
 
       const detected = this.detectLanguage(textToAnalyze);
       if (detected) {
@@ -174,23 +174,22 @@ export class FinalPromptConstructor {
    */
   private detectLanguage(text: string): string | null {
     // Simple heuristic: check for CJK characters
-    const hasCJK = /[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u309f\u30a0-\u30ff]/.test(
-      text
-    );
+    const hasCJK =
+      /[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u309f\u30a0-\u30ff]/.test(text);
     if (hasCJK) {
       // Further differentiate Chinese/Japanese
       const hasHiragana = /[\u3040-\u309f]/.test(text);
-      if (hasHiragana) return 'ja';
-      return 'zh';
+      if (hasHiragana) return "ja";
+      return "zh";
     }
 
     // Check for Korean
     const hasHangul = /[\uac00-\ud7af\u1100-\u11ff]/.test(text);
-    if (hasHangul) return 'ko';
+    if (hasHangul) return "ko";
 
     // Default to English for Latin scripts
     // Could be enhanced with more sophisticated detection
-    return 'en';
+    return "en";
   }
 
   /**
@@ -198,11 +197,11 @@ export class FinalPromptConstructor {
    */
   private getSystemPrompt(styleMode: PromptStyleMode): string {
     switch (styleMode) {
-      case 'gpt':
+      case "gpt":
         return GPT_STYLE_SYSTEM_PROMPT;
-      case 'claude':
+      case "claude":
         return CLAUDE_STYLE_SYSTEM_PROMPT;
-      case 'general':
+      case "general":
         return GENERAL_STYLE_SYSTEM_PROMPT;
       default:
         return GENERAL_STYLE_SYSTEM_PROMPT;
@@ -214,13 +213,13 @@ export class FinalPromptConstructor {
    */
   private async callLLM(
     systemPrompt: string,
-    userPrompt: string
+    userPrompt: string,
   ): Promise<FinalPromptConstructorLLMResponse> {
     const response = await this.llmClient.chat({
       model: this.model,
       messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
       ],
       temperature: 0.5, // Lower temperature for consistency
       maxTokens: 6000,
@@ -232,11 +231,9 @@ export class FinalPromptConstructor {
   /**
    * Parse LLM response
    */
-  private parseLLMResponse(
-    content: string
-  ): FinalPromptConstructorLLMResponse {
+  private parseLLMResponse(content: string): FinalPromptConstructorLLMResponse {
     let jsonContent = content;
-    let extractionMethod = '';
+    let extractionMethod = "";
 
     try {
       // Method 1: Try to extract JSON from markdown code blocks (greedy match from start)
@@ -244,17 +241,19 @@ export class FinalPromptConstructor {
       const jsonMatchFull = content.match(/```(?:json)?\s*([\s\S]*)\s*```$/);
       if (jsonMatchFull) {
         jsonContent = jsonMatchFull[1].trim();
-        extractionMethod = 'full code block';
+        extractionMethod = "full code block";
       } else {
         // Method 2: Try non-greedy match for simple cases
-        const jsonMatchSimple = content.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+        const jsonMatchSimple = content.match(
+          /```(?:json)?\s*([\s\S]*?)\s*```/,
+        );
         if (jsonMatchSimple) {
           jsonContent = jsonMatchSimple[1].trim();
-          extractionMethod = 'simple code block';
+          extractionMethod = "simple code block";
         } else {
           // Method 3: Handle incomplete blocks (missing closing ```)
-          jsonContent = content.replace(/^```(?:json)?\s*/, '').trim();
-          extractionMethod = 'incomplete block';
+          jsonContent = content.replace(/^```(?:json)?\s*/, "").trim();
+          extractionMethod = "incomplete block";
         }
       }
 
@@ -264,25 +263,27 @@ export class FinalPromptConstructor {
         parsed = JSON.parse(jsonContent);
       } catch (parseError) {
         // If extraction from code block failed, try parsing the entire raw content
-        console.warn(`Failed to parse extracted JSON (${extractionMethod}), trying raw content...`);
+        console.warn(
+          `Failed to parse extracted JSON (${extractionMethod}), trying raw content...`,
+        );
         jsonContent = content.trim();
         parsed = JSON.parse(jsonContent);
-        extractionMethod = 'raw content';
+        extractionMethod = "raw content";
       }
 
       // Validate required fields
-      if (!parsed.final_prompt || typeof parsed.final_prompt !== 'string') {
+      if (!parsed.final_prompt || typeof parsed.final_prompt !== "string") {
         throw new Error('Missing or invalid "final_prompt" field');
       }
 
-      if (!parsed.language || typeof parsed.language !== 'string') {
+      if (!parsed.language || typeof parsed.language !== "string") {
         throw new Error('Missing or invalid "language" field');
       }
 
       return parsed;
     } catch (error) {
       throw new Error(
-        `Failed to parse LLM response: ${error instanceof Error ? error.message : 'Unknown error'}\nExtraction method: ${extractionMethod}\nExtracted content (${jsonContent.length} chars):\n${jsonContent.substring(0, 1000)}\n...\n\nOriginal response:\n${content}`
+        `Failed to parse LLM response: ${error instanceof Error ? error.message : "Unknown error"}\nExtraction method: ${extractionMethod}\nExtracted content (${jsonContent.length} chars):\n${jsonContent.substring(0, 1000)}\n...\n\nOriginal response:\n${content}`,
       );
     }
   }
@@ -294,30 +295,31 @@ export class FinalPromptConstructor {
     llmResponse: FinalPromptConstructorLLMResponse,
     outputFormat: FinalPromptFormat,
     styleMode: PromptStyleMode,
-    language: string
+    language: string,
   ): FinalPromptOutput {
-    if (outputFormat === 'messages') {
+    if (outputFormat === "messages") {
       // Build messages array
       const messages: PromptMessage[] = [];
 
       // Add system message if provided or if style warrants it
       if (llmResponse.system_message) {
-        messages.push({ role: 'system', content: llmResponse.system_message });
-      } else if (styleMode === 'claude') {
+        messages.push({ role: "system", content: llmResponse.system_message });
+      } else if (styleMode === "claude") {
         // For Claude, split into system + user if natural
-        const systemContent = this.extractSystemContent(llmResponse.final_prompt);
+        const systemContent = this.extractSystemContent(
+          llmResponse.final_prompt,
+        );
         if (systemContent) {
-          messages.push({ role: 'system', content: systemContent });
+          messages.push({ role: "system", content: systemContent });
         }
       }
 
       // Add user message
-      const userContent =
-        llmResponse.user_message || llmResponse.final_prompt;
-      messages.push({ role: 'user', content: userContent });
+      const userContent = llmResponse.user_message || llmResponse.final_prompt;
+      messages.push({ role: "user", content: userContent });
 
       const result: FinalPromptMessages = {
-        format: 'messages',
+        format: "messages",
         messages,
         style: styleMode,
         language,
@@ -326,7 +328,7 @@ export class FinalPromptConstructor {
     } else {
       // Return as single string
       const result: FinalPromptString = {
-        format: 'string',
+        format: "string",
         content: llmResponse.final_prompt,
         style: styleMode,
         language,
@@ -341,7 +343,7 @@ export class FinalPromptConstructor {
   private extractSystemContent(fullPrompt: string): string | null {
     // Look for XML-style tags or role sections
     const systemMatch = fullPrompt.match(
-      /<(?:role|context|background)>([\s\S]*?)<\/\1>/
+      /<(?:role|context|background)>([\s\S]*?)<\/\1>/,
     );
     if (systemMatch) {
       return systemMatch[1].trim();
@@ -349,7 +351,7 @@ export class FinalPromptConstructor {
 
     // Look for "You are" or similar role declarations at start
     const roleMatch = fullPrompt.match(
-      /^(You are|You'll be|Your role)[\s\S]{0,500}?(\n\n|$)/
+      /^(You are|You'll be|Your role)[\s\S]{0,500}?(\n\n|$)/,
     );
     if (roleMatch) {
       return roleMatch[0].trim();

@@ -11,8 +11,8 @@
  * - CLAUDE_STYLE_SYSTEM_PROMPT: Anthropic Claude optimized
  */
 
-import type { PromptIR } from '../strategy/types/prompt-ir.types';
-import type { PromptStyleMode } from '../strategy/types/final-prompt.types';
+import type { PromptIR } from "../strategy/types/prompt-ir.types";
+import type { PromptStyleMode } from "../strategy/types/final-prompt.types";
 
 // =============================================================================
 // COMMON SECTIONS (Shared across all style modes)
@@ -25,15 +25,15 @@ const COMMON_PROMPTIR_FIELDS_EXPLANATION = `## PromptIR Fields Explanation
 
 The PromptIR contains these essential components that MUST ALL be incorporated:
 
-1. **Role (角色)**: The AI's persona, expertise, and identity - establishes who the AI should act as
-2. **Goal (目标)**: The primary objective and what the AI should accomplish
-3. **Context (上下文)**: Background information, domain knowledge, and situational context
-4. **Constraints (约束)**: Rules, limitations, boundaries, and required behaviors
-5. **Process (过程)**: Step-by-step methodology, approach, or workflow to follow
-6. **Output (输出)**: Expected output format, structure, and quality requirements
-7. **Structure (结构)**: The prompt framework template that provides the structural skeleton
-8. **Tools (工具)**: Available tools, functions, or capabilities (if provided)
-9. **Termination Conditions (终止条件)**: Conditions that indicate task completion (if provided)`;
+1. **Role**: The AI's persona, expertise, and identity - establishes who the AI should act as
+2. **Goal**: The primary objective and what the AI should accomplish
+3. **Context**: Background information, domain knowledge, and situational context
+4. **Constraints**: Rules, limitations, boundaries, and required behaviors
+5. **Process**: Step-by-step methodology, approach, or workflow to follow
+6. **Output**: Expected output format, structure, and quality requirements
+7. **Structure**: The prompt framework template that provides the structural skeleton
+8. **Tools**: Available tools, functions, or capabilities (if provided)
+9. **Termination Conditions**: Conditions that indicate task completion (if provided)`;
 
 // =============================================================================
 // GENERAL STYLE SYSTEM PROMPT (Provider-Agnostic)
@@ -288,81 +288,81 @@ Return a JSON object:
 export function buildFinalPromptUserPrompt(
   promptIR: PromptIR,
   language: string,
-  styleMode: PromptStyleMode
+  styleMode: PromptStyleMode,
 ): string {
   const styleName =
-    styleMode === 'gpt'
-      ? 'GPT-optimized (imperative, structured, numbered requirements)'
-      : styleMode === 'claude'
-        ? 'Claude-optimized (conversational, XML tags, collaborative)'
-        : 'General/generic (universal, professional, portable)';
+    styleMode === "gpt"
+      ? "GPT-optimized (imperative, structured, numbered requirements)"
+      : styleMode === "claude"
+        ? "Claude-optimized (conversational, XML tags, collaborative)"
+        : "General/generic (universal, professional, portable)";
 
   // Build constraints section with emphasis
   const constraintsSection =
     promptIR.constraints.length > 0
-      ? promptIR.constraints.map((c, i) => `  ${i + 1}. ${c}`).join('\n')
-      : '  (No specific constraints provided)';
+      ? promptIR.constraints.map((c, i) => `  ${i + 1}. ${c}`).join("\n")
+      : "  (No specific constraints provided)";
 
   // Build tools section if present
   const toolsSection =
     promptIR.tools && promptIR.tools.length > 0
       ? `
-## 7. Available Tools (工具)
+## 7. Available Tools
 These tools/functions are available for the AI to use:
-${promptIR.tools.map((t, i) => `  ${i + 1}. ${t}`).join('\n')}
+${promptIR.tools.map((t, i) => `  ${i + 1}. ${t}`).join("\n")}
 `
-      : '';
+      : "";
 
   // Build termination conditions section if present
   const terminationSection =
     promptIR.terminationConditions && promptIR.terminationConditions.length > 0
       ? `
-## 8. Termination Conditions (终止条件)
+## 8. Termination Conditions
 The task should be considered complete when:
-${promptIR.terminationConditions.map((tc, i) => `  ${i + 1}. ${tc}`).join('\n')}
+${promptIR.terminationConditions.map((tc, i) => `  ${i + 1}. ${tc}`).join("\n")}
 `
-      : '';
+      : "";
 
   return `# Complete PromptIR Data
 =========================
 
 All fields below MUST be incorporated into the final prompt. Do not omit any section.
 
-## 1. Role (角色)
+## 1. Role
 The AI persona, expertise, and identity:
 """
 ${promptIR.role}
 """
 
-## 2. Goal (目标)
+## 2. Goal
 The primary objective to accomplish:
 """
 ${promptIR.goal}
 """
 
-## 3. Context (上下文)
+## 3. Context
 Background information and situational context:
 """
 ${promptIR.context}
 """
 
-## 4. Constraints (约束)
+## 4. Constraints
 Rules, limitations, and required behaviors:
 ${constraintsSection}
 
-## 5. Process (过程)
+## 5. Process
 Step-by-step approach and methodology:
 """
 ${promptIR.process}
 """
 
-## 6. Output Requirements (输出)
+## 6. Output Requirements
 Expected output format and structure:
 """
 ${promptIR.output}
 """
 ${toolsSection}${terminationSection}
-## Framework Structure Information (结构)
+## Framework Structure Information
 This defines the structural skeleton for the final prompt:
 
 **Framework Name**: ${promptIR.structure.frameworkName}
@@ -394,7 +394,7 @@ Before generating, ensure the final prompt includes:
 - [ ] Context: Background information is provided
 - [ ] Constraints: All ${promptIR.constraints.length} constraints are included
 - [ ] Process: Methodology/approach is described
-- [ ] Output: Output format is specified${promptIR.tools && promptIR.tools.length > 0 ? `\n- [ ] Tools: All ${promptIR.tools.length} tools are listed` : ''}${promptIR.terminationConditions && promptIR.terminationConditions.length > 0 ? `\n- [ ] Termination: All ${promptIR.terminationConditions.length} completion conditions are included` : ''}
+- [ ] Output: Output format is specified${promptIR.tools && promptIR.tools.length > 0 ? `\n- [ ] Tools: All ${promptIR.tools.length} tools are listed` : ""}${promptIR.terminationConditions && promptIR.terminationConditions.length > 0 ? `\n- [ ] Termination: All ${promptIR.terminationConditions.length} completion conditions are included` : ""}
 - [ ] Structure: Framework template structure is followed
 
 ## Final Instructions
@@ -418,8 +418,8 @@ Return your response as a JSON object with the final_prompt, language, and reaso
  */
 function getLanguageName(code: string): string {
   const names: Record<string, string> = {
-    en: 'English',
-    zh: 'Chinese (中文)',
+    en: "English",
+    zh: "Chinese",
   };
   return names[code] || code;
 }

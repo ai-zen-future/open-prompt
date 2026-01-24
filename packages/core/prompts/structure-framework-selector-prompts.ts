@@ -248,7 +248,8 @@ export function buildStructureFrameworkSelectorUserPrompt(
     confidence: number;
     suggestedPromptDirection?: string;
   }>,
-  userInput: string
+  userInput: string,
+  language?: string,
 ): string {
   const intentSummary = intents
     .map(
@@ -257,15 +258,14 @@ export function buildStructureFrameworkSelectorUserPrompt(
 - Type: ${intent.intentType}
 - Reasoning: ${intent.reasoning}
 - Confidence: ${(intent.confidence * 100).toFixed(0)}%
-${
-  intent.suggestedPromptDirection
-    ? `- Suggested Direction: ${intent.suggestedPromptDirection}`
-    : ''
-}`
+${intent.suggestedPromptDirection
+          ? `- Suggested Direction: ${intent.suggestedPromptDirection}`
+          : ""
+        }`,
     )
-    .join('\n');
+    .join("\n");
 
-  return `# User Input
+  let prompt = `# User Input
 
 "${userInput}"
 
@@ -287,4 +287,11 @@ Consider:
 Provide your structure framework selection as a JSON object following the specified format.
 
 Remember: You can select existing structure frameworks, create hybrids, or invent entirely new custom structure frameworks - whatever will produce the BEST prompt for this user's needs.`;
+
+  if (language) {
+    const langName = language === "zh" ? "Chinese" : "English";
+    prompt += `\n\nOutput Language Requirement: The output content must be in ${langName} (descriptions, reasoning, suggestions). Keep JSON keys in English.`;
+  }
+
+  return prompt;
 }

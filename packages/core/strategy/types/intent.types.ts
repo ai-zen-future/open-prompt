@@ -77,7 +77,9 @@ export interface IntentClassificationResult {
 /**
  * Union type for all possible classification results
  */
-export type IntentClassifierOutput = IntentClassificationResult | InvalidInputResult;
+export type IntentClassifierOutput =
+  | IntentClassificationResult
+  | InvalidInputResult;
 
 /**
  * Input for intent classification
@@ -91,4 +93,7 @@ export interface IntentClassifierInput {
 
   /** Optional constraints or preferences */
   constraints?: string[];
+
+  /** Optional target language for output (e.g., 'en', 'zh') */
+  language?: string;
 }

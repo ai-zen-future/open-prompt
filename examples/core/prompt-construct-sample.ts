@@ -15,19 +15,19 @@
  *   npm run example:core
  */
 
-import { IntentClassifier } from '../../packages/core/strategy';
-import { StructureFrameworkSelector } from '../../packages/core/strategy';
-import { PromptIRGenerator } from '../../packages/core/strategy';
-import { FinalPromptConstructor } from '../../packages/core/strategy';
-import { OpenAIProvider } from '../../packages/core/llm';
+import { IntentClassifier } from "../../packages/core/strategy";
+import { StructureFrameworkSelector } from "../../packages/core/strategy";
+import { PromptIRGenerator } from "../../packages/core/strategy";
+import { FinalPromptConstructor } from "../../packages/core/strategy";
+import { OpenAIProvider } from "../../packages/core/llm";
 
 /**
  * Main function - runs a simple prompt generation workflow
  */
 async function main() {
-  console.log('\n' + '='.repeat(70));
-  console.log('  Open-Prompt: Simple Prompt Construction Example');
-  console.log('='.repeat(70) + '\n');
+  console.log("\n" + "=".repeat(70));
+  console.log("  Open-Prompt: Simple Prompt Construction Example");
+  console.log("=".repeat(70) + "\n");
 
   // ============================================================
   // Step 0: Setup
@@ -42,11 +42,14 @@ async function main() {
 
   if (useCustomEndpoint) {
     // Use custom OpenAI-compatible endpoint
-    const customApiKey = process.env.CUSTOM_OPENAI_API_KEY || process.env.OPENAI_API_KEY || 'your-api-key';
+    const customApiKey =
+      process.env.CUSTOM_OPENAI_API_KEY ||
+      process.env.OPENAI_API_KEY ||
+      "your-api-key";
     const customBaseURL = process.env.CUSTOM_OPENAI_BASE_URL!;
-    model = process.env.CUSTOM_OPENAI_MODEL || 'gpt-4o-mini';
+    model = process.env.CUSTOM_OPENAI_MODEL || "gpt-4o-mini";
 
-    console.log('⚙️  Configuration: Custom OpenAI-compatible endpoint');
+    console.log("⚙️  Configuration: Custom OpenAI-compatible endpoint");
     console.log(`   API Key: ${customApiKey.substring(0, 10)}...`);
     console.log(`   Base URL: ${customBaseURL}`);
     console.log(`   Model: ${model}\n`);
@@ -58,10 +61,10 @@ async function main() {
     });
   } else {
     // Use default OpenAI API
-    const apiKey = process.env.OPENAI_API_KEY || 'your-api-key-here';
-    model = 'gpt-4o-mini';
+    const apiKey = process.env.OPENAI_API_KEY || "your-api-key-here";
+    model = "gpt-4o-mini";
 
-    console.log('⚙️  Configuration: Default OpenAI API');
+    console.log("⚙️  Configuration: Default OpenAI API");
     console.log(`   API Key: ${apiKey.substring(0, 10)}...`);
     console.log(`   Model: ${model}\n`);
 
@@ -75,12 +78,13 @@ async function main() {
   const frameworkSelector = new StructureFrameworkSelector(llmClient, model);
   const promptIRGenerator = new PromptIRGenerator(llmClient, model);
   const finalConstructor = new FinalPromptConstructor(llmClient, model, {
-    defaultStyleMode: 'general',
-    defaultOutputFormat: 'string',
+    defaultStyleMode: "general",
+    defaultOutputFormat: "string",
   });
 
   // Your user input - what kind of prompt do you want to create?
-  const userInput = 'Create a prompt for evaluating blog articles based on SEO best practices';
+  const userInput =
+    "Create a prompt for evaluating blog articles based on SEO best practices";
 
   console.log(`📝 User Input: "${userInput}"\n`);
 
@@ -88,38 +92,42 @@ async function main() {
   // Step 1: Intent Classification
   // ============================================================
 
-  console.log('📍 Step 1: Intent Classification');
-  console.log('─'.repeat(70));
+  console.log("📍 Step 1: Intent Classification");
+  console.log("─".repeat(70));
 
   const intentResult = await intentClassifier.classify({ userInput });
 
   if (intentResult.isValid) {
     console.log(`✓ Summary: ${intentResult.summary}`);
-    console.log(`✓ Found ${intentResult.categories.length} intent category(ies):\n`);
+    console.log(
+      `✓ Found ${intentResult.categories.length} intent category(ies):\n`,
+    );
 
     intentResult.categories.forEach((category, idx) => {
       console.log(`  ${idx + 1}. ${category.category}`);
       category.intents.forEach((intent) => {
-        console.log(`     • ${intent.intentType} (${Math.round(intent.confidence * 100)}% confidence)`);
+        console.log(
+          `     • ${intent.intentType} (${Math.round(intent.confidence * 100)}% confidence)`,
+        );
       });
     });
   } else {
     console.log(`✗ Invalid input: ${intentResult.reason}`);
-    console.log('Suggestions:');
+    console.log("Suggestions:");
     intentResult.suggestions.forEach((suggestion, idx) => {
       console.log(`  ${idx + 1}. ${suggestion}`);
     });
     return;
   }
 
-  console.log('');
+  console.log("");
 
   // ============================================================
   // Step 2: Structure Framework Selection
   // ============================================================
 
-  console.log('📍 Step 2: Structure Framework Selection');
-  console.log('─'.repeat(70));
+  console.log("📍 Step 2: Structure Framework Selection");
+  console.log("─".repeat(70));
 
   // Extract all intents from classification result
   const allIntents = intentResult.categories.flatMap((cat) => cat.intents);
@@ -129,23 +137,27 @@ async function main() {
     intents: allIntents,
   });
 
-  console.log(`✓ Selected ${frameworkResult.frameworks.length} framework(s):\n`);
+  console.log(
+    `✓ Selected ${frameworkResult.frameworks.length} framework(s):\n`,
+  );
 
   frameworkResult.frameworks.forEach((framework, idx) => {
     console.log(`  ${idx + 1}. ${framework.name}`);
     console.log(`     Match Score: ${framework.matchScore.toFixed(2)}`);
     console.log(`     Type: ${framework.type}`);
-    console.log(`     Description: ${framework.description.substring(0, 80)}...`);
+    console.log(
+      `     Description: ${framework.description.substring(0, 80)}...`,
+    );
   });
 
-  console.log('');
+  console.log("");
 
   // ============================================================
   // Step 3: Prompt IR Generation
   // ============================================================
 
-  console.log('📍 Step 3: Prompt IR Generation');
-  console.log('─'.repeat(70));
+  console.log("📍 Step 3: Prompt IR Generation");
+  console.log("─".repeat(70));
 
   const promptIRResult = await promptIRGenerator.generate({
     userInput,
@@ -153,33 +165,37 @@ async function main() {
     frameworkResult,
   });
 
-  console.log(`✓ Generated ${promptIRResult.combinations.length} Prompt IR variation(s)\n`);
+  console.log(
+    `✓ Generated ${promptIRResult.combinations.length} Prompt IR variation(s)\n`,
+  );
 
   // Show first Prompt IR structure
   const firstCombination = promptIRResult.combinations[0];
   const firstPromptIR = firstCombination.promptIR;
 
-  console.log('First Prompt IR Structure:');
-  console.log(`  Combination: ${firstCombination.combination.combinationLabel}`);
+  console.log("First Prompt IR Structure:");
+  console.log(
+    `  Combination: ${firstCombination.combination.combinationLabel}`,
+  );
   console.log(`  Role: ${firstPromptIR.role}`);
   console.log(`  Goal: ${firstPromptIR.goal.substring(0, 80)}...`);
   console.log(`  Framework: ${firstPromptIR.structure.frameworkName}`);
   console.log(`  Constraints: ${firstPromptIR.constraints.length} rules`);
 
-  console.log('');
+  console.log("");
 
   // ============================================================
   // Step 4: Final Prompt Construction
   // ============================================================
 
-  console.log('📍 Step 4: Final Prompt Construction');
-  console.log('─'.repeat(70));
+  console.log("📍 Step 4: Final Prompt Construction");
+  console.log("─".repeat(70));
 
   // Use the first Prompt IR to create the final prompt
   const finalPromptResult = await finalConstructor.construct({
     promptIR: firstPromptIR,
-    styleMode: 'general', // Options: 'general' | 'gpt' | 'claude'
-    outputFormat: 'string', // Options: 'string' | 'messages'
+    styleMode: "general", // Options: 'general' | 'gpt' | 'claude'
+    outputFormat: "string", // Options: 'string' | 'messages'
     originalUserInput: userInput,
   });
 
@@ -189,33 +205,33 @@ async function main() {
   console.log(`  Format: ${finalPromptResult.finalPrompt.format}\n`);
 
   // Display the final prompt
-  console.log('─'.repeat(70));
-  console.log('📋 FINAL PROMPT');
-  console.log('─'.repeat(70));
-  console.log('');
+  console.log("─".repeat(70));
+  console.log("📋 FINAL PROMPT");
+  console.log("─".repeat(70));
+  console.log("");
 
-  if (finalPromptResult.finalPrompt.format === 'string') {
+  if (finalPromptResult.finalPrompt.format === "string") {
     const promptContent = (finalPromptResult.finalPrompt as any).content;
     console.log(promptContent);
-  } else if (finalPromptResult.finalPrompt.format === 'messages') {
+  } else if (finalPromptResult.finalPrompt.format === "messages") {
     const messages = (finalPromptResult.finalPrompt as any).messages;
     messages.forEach((msg: any) => {
       console.log(`[${msg.role.toUpperCase()}]`);
       console.log(msg.content);
-      console.log('');
+      console.log("");
     });
   }
 
-  console.log('');
-  console.log('='.repeat(70));
-  console.log('✅ Example completed successfully!');
-  console.log('='.repeat(70));
-  console.log('\nNext steps:');
-  console.log('  • Try different user inputs');
+  console.log("");
+  console.log("=".repeat(70));
+  console.log("✅ Example completed successfully!");
+  console.log("=".repeat(70));
+  console.log("\nNext steps:");
+  console.log("  • Try different user inputs");
   console.log('  • Experiment with different style modes: "gpt", "claude"');
   console.log('  • Use outputFormat: "messages" for API integration');
-  console.log('  • Check out the full test in temp/test/full-flow-test.ts');
-  console.log('');
+  console.log("  • Check out the full test in temp/test/full-flow-test.ts");
+  console.log("");
 }
 
 /**
@@ -225,7 +241,7 @@ async function run() {
   try {
     await main();
   } catch (error) {
-    console.error('\n❌ Error:');
+    console.error("\n❌ Error:");
     console.error(error instanceof Error ? error.message : error);
 
     process.exit(1);

@@ -5,7 +5,7 @@
  * with provider-specific optimizations (GPT, Claude, General).
  */
 
-import type { PromptIR } from './prompt-ir.types';
+import type { PromptIR } from "./prompt-ir.types";
 
 /**
  * Style mode for prompt construction
@@ -14,7 +14,7 @@ import type { PromptIR } from './prompt-ir.types';
  * - `claude`: Optimized for Anthropic Claude models with collaborative tone
  * - `general`: Provider-agnostic approach (default)
  */
-export type PromptStyleMode = 'gpt' | 'claude' | 'general';
+export type PromptStyleMode = "gpt" | "claude" | "general";
 
 /**
  * Output format for final prompt
@@ -22,14 +22,14 @@ export type PromptStyleMode = 'gpt' | 'claude' | 'general';
  * - `string`: Single complete prompt text
  * - `messages`: Array of message objects compatible with LLM APIs
  */
-export type FinalPromptFormat = 'string' | 'messages';
+export type FinalPromptFormat = "string" | "messages";
 
 /**
  * Message array format (for messages output)
  */
 export interface PromptMessage {
   /** Message role */
-  role: 'system' | 'user' | 'assistant';
+  role: "system" | "user" | "assistant";
   /** Message content */
   content: string;
 }
@@ -39,7 +39,7 @@ export interface PromptMessage {
  */
 export interface FinalPromptString {
   /** Format identifier */
-  format: 'string';
+  format: "string";
   /** The complete prompt text */
   content: string;
   /** Style mode used */
@@ -53,7 +53,7 @@ export interface FinalPromptString {
  */
 export interface FinalPromptMessages {
   /** Format identifier */
-  format: 'messages';
+  format: "messages";
   /** Array of message objects */
   messages: PromptMessage[];
   /** Style mode used */

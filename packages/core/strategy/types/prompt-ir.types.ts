@@ -8,11 +8,11 @@
 import type {
   IntentClassificationResult,
   IntentInstance,
-} from './intent.types';
+} from "./intent.types";
 import type {
   FrameworkSelection,
   FrameworkSelectorOutput,
-} from './structure-framework.types';
+} from "./structure-framework.types";
 
 /**
  * Prompt IR - Structured Intermediate Representation for prompts
@@ -22,37 +22,37 @@ import type {
  */
 export interface PromptIR {
   /**
-   * Role (角色) - The AI's role, expertise, and persona
+   * Role - The AI's role, expertise, and persona
    */
   role: string;
 
   /**
-   * Goal (目标) - The main objective to accomplish
+   * Goal - The main objective to accomplish
    */
   goal: string;
 
   /**
-   * Context (上下文) - Background information and context
+   * Context - Background information and context
    */
   context: string;
 
   /**
-   * Constraints (约束) - List of constraints, rules, and limitations
+   * Constraints - List of constraints, rules, and limitations
    */
   constraints: string[];
 
   /**
-   * Process (过程) - Step-by-step approach or methodology
+   * Process - Step-by-step approach or methodology
    */
   process: string;
 
   /**
-   * Output (输出) - Expected output format and structure
+   * Output - Expected output format and structure
    */
   output: string;
 
   /**
-   * Structure (结构) - Framework structure information from selector stage
+   * Structure - Framework structure information from selector stage
    * Contains the framework name and template for structured output
    */
   structure: {
@@ -63,12 +63,12 @@ export interface PromptIR {
   };
 
   /**
-   * Tools (工具) - Optional list of available tools or resources
+   * Tools - Optional list of available tools or resources
    */
   tools?: string[];
 
   /**
-   * Termination Conditions (终止条件) - Optional conditions for completion
+   * Termination Conditions - Optional conditions for completion
    */
   terminationConditions?: string[];
 }
@@ -85,6 +85,9 @@ export interface PromptIRGenerationInput {
 
   /** Result from framework selection (Layer 2) */
   frameworkResult: FrameworkSelectorOutput;
+
+  /** Optional target language for output (e.g., 'en', 'zh') */
+  language?: string;
 }
 
 /**

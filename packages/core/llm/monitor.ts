@@ -1,5 +1,5 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import * as fs from "fs";
+import * as path from "path";
 
 /**
  * LLM Call Monitoring Data
@@ -8,7 +8,7 @@ export interface LLMCallLog {
   timestamp: string;
   provider: string;
   model: string;
-  method: 'chat' | 'streamChat';
+  method: "chat" | "streamChat";
 
   // Request info
   request: {
@@ -116,13 +116,13 @@ class LLMMonitorLogger {
       // Append logs to file
       const logLines = this.logBuffer
         .map((log) => JSON.stringify(log))
-        .join('\n');
+        .join("\n");
 
-      fs.appendFileSync(logFilePath, logLines + '\n');
+      fs.appendFileSync(logFilePath, logLines + "\n");
 
       this.logBuffer = [];
     } catch (error) {
-      console.error('[LLMMonitor] Failed to write logs:', error);
+      console.error("[LLMMonitor] Failed to write logs:", error);
     }
   }
 
@@ -130,8 +130,8 @@ class LLMMonitorLogger {
    * Get default log file path
    */
   private getDefaultLogPath(): string {
-    const date = new Date().toISOString().split('T')[0];
-    return path.join(process.cwd(), 'logs', `llm-calls-${date}.jsonl`);
+    const date = new Date().toISOString().split("T")[0];
+    return path.join(process.cwd(), "logs", `llm-calls-${date}.jsonl`);
   }
 
   /**
@@ -152,12 +152,12 @@ const logger = new LLMMonitorLogger();
 export function startLLMMonitor(
   provider: string,
   model: string,
-  method: 'chat' | 'streamChat',
-  request: LLMCallLog['request']
-): (response?: LLMCallLog['response'], error?: string) => void {
+  method: "chat" | "streamChat",
+  request: LLMCallLog["request"],
+): (response?: LLMCallLog["response"], error?: string) => void {
   const startTime = Date.now();
 
-  return (response?: LLMCallLog['response'], error?: string) => {
+  return (response?: LLMCallLog["response"], error?: string) => {
     const duration = Date.now() - startTime;
 
     const logData: LLMCallLog = {
@@ -184,16 +184,16 @@ export function flushLogs(): void {
 }
 
 // Ensure logs are flushed on process exit
-process.on('exit', () => {
+process.on("exit", () => {
   logger.forceFlush();
 });
 
-process.on('SIGINT', () => {
+process.on("SIGINT", () => {
   logger.forceFlush();
   process.exit(0);
 });
 
-process.on('SIGTERM', () => {
+process.on("SIGTERM", () => {
   logger.forceFlush();
   process.exit(0);
 });

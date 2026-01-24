@@ -4,7 +4,7 @@
  */
 
 export interface Message {
-  role: 'system' | 'user' | 'assistant';
+  role: "system" | "user" | "assistant";
   content: string;
 }
 
@@ -46,7 +46,7 @@ export interface LLMClient {
    */
   streamChat(
     options: ChatCompletionOptions,
-    onChunk: (chunk: StreamChunk) => void
+    onChunk: (chunk: StreamChunk) => void,
   ): Promise<void>;
 
   /**
