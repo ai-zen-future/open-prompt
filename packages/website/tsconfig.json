@@ -7,12 +7,38 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@open-prompt/core": [
+        "../../packages/core/index.ts"
+      ],
+      "@open-prompt/core/*": [
+        "../../packages/core/*"
+      ]
     },
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "incremental": true,
-    "jsx": "preserve"
+    "jsx": "preserve",
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "rootDir": "../.."
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/**/*.json",
+    "../../packages/core/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "../../packages/core/node_modules"
+  ]
 }
