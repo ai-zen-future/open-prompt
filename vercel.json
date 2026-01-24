@@ -1,6 +1,5 @@
 {
   "buildCommand": "pnpm build",
   "framework": "nextjs",
-  "installCommand": "pnpm install",
-  "outputDirectory": "packages/website/.next"
+  "outputDirectory": ".next"
 }
