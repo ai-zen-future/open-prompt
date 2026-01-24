@@ -2,7 +2,9 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
-    "lib": ["ES2022"],
+    "lib": [
+      "ES2022"
+    ],
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "allowJs": true,
@@ -35,10 +37,21 @@
     "sourceMap": true,
     "composite": true,
     "paths": {
-      "@open-prompt/core": ["./packages/core/src"]
+      "@open-prompt/core": [
+        "./packages/core/index.ts"
+      ],
+      "@open-prompt/core/*": [
+        "./packages/core/*"
+      ]
     }
   },
-  "exclude": ["node_modules", "dist", "build", ".wxt", "temp/test"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".wxt",
+    "temp/test"
+  ],
   "references": [
     {
       "path": "./packages/core"
