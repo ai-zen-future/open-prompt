@@ -9,6 +9,12 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@open-prompt/core": [
+        "../../packages/core/index.ts"
+      ],
+      "@open-prompt/core/*": [
+        "../../packages/core/*"
       ]
     },
     "lib": [
@@ -17,16 +23,22 @@
       "DOM.Iterable"
     ],
     "incremental": true,
-    "jsx": "preserve"
+    "jsx": "preserve",
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "rootDir": "../.."
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/**/*.json"
+    "src/**/*.json",
+    "../../packages/core/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "../../packages/core/node_modules"
   ]
 }
