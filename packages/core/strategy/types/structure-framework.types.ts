@@ -56,6 +56,9 @@ export interface FrameworkSelectorInput {
     /** Complexity expectation */
     complexityLevel?: "simple" | "moderate" | "complex";
   };
+
+  /** Optional target language for output (e.g., 'en', 'zh') */
+  language?: string;
 }
 
 /**

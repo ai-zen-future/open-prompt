@@ -8,7 +8,7 @@ import { OpenAIProvider, IntentClassifier } from "@open-prompt/core";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { userInput, settings } = body;
+    const { userInput, settings, language } = body;
 
     // Validate request
     if (!userInput || typeof userInput !== "string") {
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 
     // Run Intent Classification
     const intentClassifier = new IntentClassifier(llmClient, model);
-    const result = await intentClassifier.classify({ userInput });
+    const result = await intentClassifier.classify({ userInput, language });
 
     if (!result.isValid) {
       return NextResponse.json(

@@ -12,8 +12,9 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
+  typedRoutes: true,
   experimental: {
-    typedRoutes: true,
+    // Add any experimental features here if needed
   },
 };
 

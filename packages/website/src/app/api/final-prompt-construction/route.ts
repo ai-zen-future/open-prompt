@@ -15,12 +15,13 @@ interface Stage4RequestBody {
     baseUrl?: string;
     model?: string;
   };
+  language?: string;
 }
 
 export async function POST(request: NextRequest) {
   try {
     const body: Stage4RequestBody = await request.json();
-    const { promptIR, settings } = body;
+    const { promptIR, settings, language } = body;
 
     // Validate required fields
     if (!promptIR) {
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
         promptIR,
         styleMode: "general",
         outputFormat: "string",
+        languageOverride: language,
       };
 
       // Generate final prompt

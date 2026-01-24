@@ -75,6 +75,7 @@ export class PromptIRGenerator {
         const promptIR = await this.generatePromptIRForCombination(
           combination,
           input.userInput,
+          input.language,
         );
 
         return {
@@ -156,9 +157,14 @@ export class PromptIRGenerator {
   private async generatePromptIRForCombination(
     combination: IntentFrameworkCombination,
     userInput: string,
+    language?: string,
   ): Promise<PromptIR> {
     // Build user prompt with intent and structure framework information
-    const userPrompt = buildPromptIRGeneratorUserPrompt(combination, userInput);
+    const userPrompt = buildPromptIRGeneratorUserPrompt(
+      combination,
+      userInput,
+      language,
+    );
 
     // Call LLM to generate Prompt IR
     const response = await this.llmClient.chat({

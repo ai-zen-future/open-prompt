@@ -34,7 +34,19 @@
     "selectExampleOrWrite": "Select an example above or write your own prompt",
     "promptirCombinations": "Generated {count} PromptIR combination(s)",
     "generateFinalPrompt": "Generate Final Prompt",
-    "confidence": "Confidence"
+    "confidence": "Confidence",
+    "back": "Back",
+    "regenerate": "Regenerate",
+    "apiKeyRequired": "API Key Required",
+    "apiKeyRequiredDesc": "Please configure your OpenAI API key in settings",
+    "unknownError": "Unknown error occurred",
+    "stageFailed": "Stage {stage} failed",
+    "missingData": "Missing Data",
+    "missingDataDesc": "{data} data is missing. {instruction}",
+    "finalPromptGenerated": "Final Prompt Generated",
+    "finalPromptReady": "Your final prompt is ready!",
+    "selectedIntents": "Selected Intents",
+    "selectedIntentsDesc": "Intents selected by user"
   },
   "home": {
     "title": "open-prompt",
@@ -46,10 +58,17 @@
       "seo": "Generate a SEO article EEAT evaluation prompt",
       "docs": "Create API documentation for a REST endpoint",
       "analysis": "Analyze user behavior data for e-commerce",
-      "debug": "Help debug a React performance issue"
+      "debug": "Help debug a React performance issue",
+      "categories": {
+        "content": "Content",
+        "documentation": "Documentation",
+        "analysis": "Analysis",
+        "debugging": "Debugging"
+      }
     },
     "generateButton": "Generate",
-    "settingsButton": "Settings"
+    "settingsButton": "Settings",
+    "targetLanguage": "Target Language"
   },
   "progress": {
     "title": "Generation Progress",
@@ -86,9 +105,12 @@
   },
   "settings": {
     "title": "Settings",
+    "description": "Configure your OpenAI API settings",
     "apiKey": "OpenAI API Key",
     "baseUrl": "Base URL (Optional)",
+    "baseUrlHelp": "Optional: Use a custom base URL for compatible APIs",
     "model": "Model",
+    "modelHelp": "Default model to use for prompt generation",
     "save": "Save",
     "cancel": "Cancel",
     "validation": {

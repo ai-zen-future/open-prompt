@@ -93,4 +93,7 @@ export interface IntentClassifierInput {
 
   /** Optional constraints or preferences */
   constraints?: string[];
+
+  /** Optional target language for output (e.g., 'en', 'zh') */
+  language?: string;
 }

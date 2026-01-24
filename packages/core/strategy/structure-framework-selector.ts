@@ -49,6 +49,7 @@ export class StructureFrameworkSelector {
     const userPrompt = buildStructureFrameworkSelectorUserPrompt(
       input.intents,
       input.userInput,
+      input.language,
     );
 
     try {

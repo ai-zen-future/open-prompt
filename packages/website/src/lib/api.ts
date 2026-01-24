@@ -28,6 +28,7 @@ export async function generateIntentClassification(
   apiKey: string,
   baseUrl?: string,
   model?: string,
+  language?: string,
 ): Promise<{
   success: boolean;
   data: IntentClassificationResult;
@@ -36,7 +37,11 @@ export async function generateIntentClassification(
   const response = await fetch(`${API_BASE}/intent-classification`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userInput, settings: { apiKey, baseUrl, model } }),
+    body: JSON.stringify({
+      userInput,
+      settings: { apiKey, baseUrl, model },
+      language,
+    }),
   });
 
   if (!response.ok) {
@@ -62,6 +67,7 @@ export async function generateFrameworkSelection(
   apiKey: string,
   baseUrl?: string,
   model?: string,
+  language?: string,
 ): Promise<{
   success: boolean;
   data: FrameworkSelectorOutput;
@@ -74,6 +80,7 @@ export async function generateFrameworkSelection(
       userInput,
       intents,
       settings: { apiKey, baseUrl, model },
+      language,
     }),
   });
 
@@ -101,6 +108,7 @@ export async function generatePromptIR(
   apiKey: string,
   baseUrl?: string,
   model?: string,
+  language?: string,
 ): Promise<{
   success: boolean;
   data: PromptIRGenerationOutput;
@@ -114,6 +122,7 @@ export async function generatePromptIR(
       intentResult,
       frameworkResult,
       settings: { apiKey, baseUrl, model },
+      language,
     }),
   });
 
@@ -140,7 +149,7 @@ export async function generateFinalPrompt(
   apiKey: string,
   baseUrl?: string,
   model?: string,
-  options?: GenerationOptions,
+  options?: GenerationOptions & { languageOverride?: string },
 ): Promise<{
   success: boolean;
   data: FinalPromptConstructorOutput;
@@ -154,6 +163,7 @@ export async function generateFinalPrompt(
       originalUserInput,
       settings: { apiKey, baseUrl, model },
       options,
+      language: options?.languageOverride,
     }),
   });
 

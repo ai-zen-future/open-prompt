@@ -56,7 +56,7 @@ export function ExamplePrompts({
                 <div className="flex-1 space-y-1">
                   {example.category && (
                     <p className="text-xs font-medium text-muted-foreground uppercase">
-                      {example.category}
+                      {t.home.examples.categories[example.category.split(".")[2] as keyof typeof t.home.examples.categories]}
                     </p>
                   )}
                   <CardTitle className="text-base leading-snug">
@@ -97,25 +97,25 @@ export const defaultExamples: ExamplePrompt[] = [
   {
     id: "seo",
     text: "Generate a SEO article EEAT evaluation score prompt",
-    category: "Content",
+    category: "examples.categories.content",
     icon: <FileText className="h-5 w-5" />,
   },
   {
     id: "docs",
     text: "Create API documentation for a REST endpoint",
-    category: "Documentation",
+    category: "examples.categories.documentation",
     icon: <Code className="h-5 w-5" />,
   },
   {
     id: "analysis",
     text: "Analyze user behavior data for e-commerce",
-    category: "Analysis",
+    category: "examples.categories.analysis",
     icon: <BarChart className="h-5 w-5" />,
   },
   {
     id: "debug",
     text: "Help debug a React performance issue",
-    category: "Debugging",
+    category: "examples.categories.debugging",
     icon: <Bug className="h-5 w-5" />,
   },
 ];

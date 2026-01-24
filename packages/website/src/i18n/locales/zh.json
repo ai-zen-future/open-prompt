@@ -34,7 +34,19 @@
     "selectExampleOrWrite": "选择上面的示例或编写您自己的提示词",
     "promptirCombinations": "共生成 {count} 个 PromptIR 组合",
     "generateFinalPrompt": "生成最终 Prompt",
-    "confidence": "置信度"
+    "confidence": "置信度",
+    "back": "返回",
+    "regenerate": "重新生成",
+    "apiKeyRequired": "需要 API 密钥",
+    "apiKeyRequiredDesc": "请在设置中配置您的 OpenAI API 密钥",
+    "unknownError": "发生未知错误",
+    "stageFailed": "Stage {stage} 失败",
+    "missingData": "数据缺失",
+    "missingDataDesc": "{data} 数据缺失。{instruction}",
+    "finalPromptGenerated": "最终 Prompt 已生成",
+    "finalPromptReady": "您的最终 Prompt 已准备就绪！",
+    "selectedIntents": "已选中的 Intent",
+    "selectedIntentsDesc": "用户选中的 Intent"
   },
   "home": {
     "title": "open-prompt",
@@ -46,10 +58,17 @@
       "seo": "生成SEO文章EEAT评估提示词",
       "docs": "为REST端点创建API文档",
       "analysis": "分析电商用户行为数据",
-      "debug": "帮助调试React性能问题"
+      "debug": "帮助调试React性能问题",
+      "categories": {
+        "content": "内容",
+        "documentation": "文档",
+        "analysis": "分析",
+        "debugging": "调试"
+      }
     },
     "generateButton": "生成",
-    "settingsButton": "设置"
+    "settingsButton": "设置",
+    "targetLanguage": "目标语言"
   },
   "progress": {
     "title": "生成进度",
@@ -86,14 +105,17 @@
   },
   "settings": {
     "title": "设置",
-    "apiKey": "OpenAI API密钥",
-    "baseUrl": "基础URL（可选）",
+    "description": "配置您的 OpenAI API 设置",
+    "apiKey": "OpenAI API 密钥",
+    "baseUrl": "基础 URL（可选）",
+    "baseUrlHelp": "可选：为兼容 API 使用自定义基础 URL",
     "model": "模型",
+    "modelHelp": "用于生成提示词的默认模型",
     "save": "保存",
     "cancel": "取消",
     "validation": {
-      "valid": "API密钥有效",
-      "invalid": "无效的API密钥",
+      "valid": "API 密钥有效",
+      "invalid": "无效的 API 密钥",
       "checking": "验证中..."
     }
   }

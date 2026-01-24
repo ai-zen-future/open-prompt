@@ -21,12 +21,13 @@ interface Stage3RequestBody {
     baseUrl?: string;
     model?: string;
   };
+  language?: string;
 }
 
 export async function POST(request: NextRequest) {
   try {
     const body: Stage3RequestBody = await request.json();
-    const { userInput, intentResult, frameworkResult, settings } = body;
+    const { userInput, intentResult, frameworkResult, settings, language } = body;
 
     // Validate required fields
     if (!userInput || !intentResult || !frameworkResult) {
@@ -67,6 +68,7 @@ export async function POST(request: NextRequest) {
         userInput,
         intentResult,
         frameworkResult,
+        language,
       });
 
       return NextResponse.json({

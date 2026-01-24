@@ -8,7 +8,7 @@ import { OpenAIProvider, StructureFrameworkSelector } from "@open-prompt/core";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { userInput, intents, settings } = body;
+    const { userInput, intents, settings, language } = body;
 
     // Validate request
     if (!userInput || typeof userInput !== "string") {
@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
     const result = await frameworkSelector.select({
       userInput,
       intents,
+      language,
     });
 
     return NextResponse.json({

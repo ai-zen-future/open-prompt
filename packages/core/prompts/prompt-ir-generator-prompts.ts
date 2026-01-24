@@ -75,10 +75,11 @@ Return ONLY the JSON object, no additional text or explanation.`;
 export function buildPromptIRGeneratorUserPrompt(
   combination: IntentFrameworkCombination,
   userInput: string,
+  language?: string,
 ): string {
   const { intent, framework } = combination;
 
-  return `# User Input
+  let prompt = `# User Input
 ${userInput}
 
 # Intent Information
@@ -102,4 +103,11 @@ ${framework.applicationHint ? `**Application Hint**: ${framework.applicationHint
 Generate a comprehensive Prompt IR that combines the user's intent with the selected thinking structure framework. The resulting prompt should be immediately usable by an LLM to accomplish the user's goal.
 
 Use the structure framework's approach in the "process" field and ensure all other fields are properly filled based on the intent and context provided.`;
+
+  if (language) {
+    const langName = language === "zh" ? "Chinese" : "English";
+    prompt += `\n\nOutput Language Requirement: The output content must be in ${langName}. Keep JSON keys in English.`;
+  }
+
+  return prompt;
 }

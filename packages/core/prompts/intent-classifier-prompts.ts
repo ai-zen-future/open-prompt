@@ -147,6 +147,7 @@ export interface UserPromptInput {
   userInput: string;
   context?: string;
   constraints?: string[];
+  language?: string;
 }
 
 export function buildUserPrompt(input: UserPromptInput): string {
@@ -169,6 +170,12 @@ export function buildUserPrompt(input: UserPromptInput): string {
     prompt = prompt.replace("{{constraintsSection}}", constraintsText + "\n");
   } else {
     prompt = prompt.replace("{{constraintsSection}}", "");
+  }
+
+  // Add language instruction
+  if (input.language) {
+    const langName = input.language === "zh" ? "Chinese" : "English";
+    prompt += `\n\nOutput Language Requirement: The output content must be in ${langName}. Keep JSON keys in English.`;
   }
 
   // Clean up extra newlines

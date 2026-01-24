@@ -33,7 +33,10 @@ export class IntentClassifier {
   async classify(
     input: IntentClassifierInput,
   ): Promise<IntentClassifierOutput> {
-    const userPrompt = buildUserPrompt(input);
+    const userPrompt = buildUserPrompt({
+      ...input,
+      language: input.language,
+    });
 
     try {
       const response = await this.llmClient.chat({

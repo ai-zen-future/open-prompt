@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Sparkles, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default function HomePage() {
   const { t, locale, setLocale } = useI18n();
@@ -21,11 +22,14 @@ export default function HomePage() {
   const { toast } = useToast();
   const router = useRouter();
   const [input, setInput] = useState("");
+  const [targetLanguage, setTargetLanguage] = useState(locale); // Default to current UI locale
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const toggleLanguage = () => {
-    setLocale(locale === "en" ? "zh" : "en");
+    const newLocale = locale === "en" ? "zh" : "en";
+    setLocale(newLocale);
+    setTargetLanguage(newLocale); // Also update target language when UI language changes
   };
 
   const handleExampleClick = (exampleText: string) => {
@@ -65,6 +69,7 @@ export default function HomePage() {
       // Store input and new instance ID in sessionStorage for progress page
       sessionStorage.setItem("userInput", input);
       sessionStorage.setItem("instanceId", crypto.randomUUID());
+      sessionStorage.setItem("targetLanguage", targetLanguage);
 
       // Navigate to progress page
       router.push("/progress");
@@ -93,6 +98,7 @@ export default function HomePage() {
             <Button variant="ghost" size="sm" onClick={toggleLanguage}>
               {locale === "en" ? "中文" : "EN"}
             </Button>
+            <ThemeToggle />
             <Button
               variant="ghost"
               size="sm"
@@ -100,8 +106,8 @@ export default function HomePage() {
               className="relative"
             >
               <Settings className="h-4 w-4" />
-              {apiKey && (
-                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-green-500" />
+              {!apiKey && (
+                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
               )}
             </Button>
           </div>
@@ -126,13 +132,31 @@ export default function HomePage() {
           <h3 className="mb-4 text-lg font-semibold">
             {t.home.createYourPrompt}
           </h3>
-          <div id="chat-input">
+          <div className="flex flex-col gap-4">
             <ChatInput
               value={input}
               onChange={setInput}
               onSubmit={handleGenerate}
               loading={isGenerating}
               disabled={isGenerating}
+              extraActions={
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground">
+                    {t.home.targetLanguage}:
+                  </span>
+                  <select
+                    className="h-7 rounded-md border border-input bg-background px-2 text-xs ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    value={targetLanguage}
+                    onChange={(e) =>
+                      setTargetLanguage(e.target.value as "en" | "zh")
+                    }
+                    disabled={isGenerating}
+                  >
+                    <option value="en">EN</option>
+                    <option value="zh">中文</option>
+                  </select>
+                </div>
+              }
             />
           </div>
         </Card>
@@ -149,6 +173,6 @@ export default function HomePage() {
 
       {/* Settings Dialog */}
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
-    </div>
+    </div >
   );
 }

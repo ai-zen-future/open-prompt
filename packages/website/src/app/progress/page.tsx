@@ -38,15 +38,18 @@ export default function ProgressPage() {
   } = useGenerationStore();
 
   const [userInput, setUserInput] = useState<string>("");
+  const [targetLanguage, setTargetLanguage] = useState<string | undefined>(
+    undefined,
+  );
   const hasStartedRef = useRef(false);
 
   // Execute Stage 1: Intent Classification
   const executeStage1 = useCallback(
-    async (input: string) => {
+    async (input: string, language?: string) => {
       if (!apiKey) {
         toast({
-          title: "API Key Required",
-          description: "Please configure your OpenAI API key in settings",
+          title: t.common.apiKeyRequired,
+          description: t.common.apiKeyRequiredDesc,
           variant: "destructive",
         });
         router.push("/");
@@ -61,10 +64,11 @@ export default function ProgressPage() {
           apiKey,
           baseUrl || undefined,
           model || undefined,
+          language,
         );
 
         if (!response.success) {
-          throw new Error(response.error || "Stage 1 failed");
+          throw new Error(response.error || t.common.stageFailed.replace("{stage}", "1"));
         }
 
         updateStage1(response.data);
@@ -75,7 +79,7 @@ export default function ProgressPage() {
         });
       } catch (err) {
         const errorMessage =
-          err instanceof Error ? err.message : "Unknown error occurred";
+          err instanceof Error ? err.message : t.common.unknownError;
         setError(errorMessage);
         toast({
           title: t.progress.stage1Failed,
@@ -93,6 +97,8 @@ export default function ProgressPage() {
       setStageStatus,
       toast,
       updateStage1,
+      t.common,
+      t.progress,
     ],
   );
 
@@ -100,8 +106,8 @@ export default function ProgressPage() {
   const executeStage2 = useCallback(async () => {
     if (!apiKey) {
       toast({
-        title: "API Key Required",
-        description: "Please configure your OpenAI API key in settings",
+        title: t.common.apiKeyRequired,
+        description: t.common.apiKeyRequiredDesc,
         variant: "destructive",
       });
       return;
@@ -125,10 +131,11 @@ export default function ProgressPage() {
         apiKey,
         baseUrl || undefined,
         model || undefined,
+        targetLanguage,
       );
 
       if (!response.success) {
-        throw new Error(response.error || "Stage 2 failed");
+        throw new Error(response.error || t.common.stageFailed.replace("{stage}", "2"));
       }
 
       updateStage2(response.data);
@@ -139,7 +146,7 @@ export default function ProgressPage() {
       });
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Unknown error occurred";
+        err instanceof Error ? err.message : t.common.unknownError;
       setError(errorMessage);
       toast({
         title: t.progress.stage2Failed,
@@ -157,19 +164,21 @@ export default function ProgressPage() {
     toast,
     updateStage2,
     userInput,
+    t.common,
     t.progress.selectIntent,
     t.progress.selectIntentDesc,
     t.progress.stage2Complete,
     t.progress.stage2CompleteDesc,
     t.progress.stage2Failed,
+    targetLanguage,
   ]);
 
   // Execute Stage 3: PromptIR Generation with selected intents + framework
   const executeStage3 = useCallback(async () => {
     if (!apiKey) {
       toast({
-        title: "API Key Required",
-        description: "Please configure your OpenAI API key in settings",
+        title: t.common.apiKeyRequired,
+        description: t.common.apiKeyRequiredDesc,
         variant: "destructive",
       });
       return;
@@ -177,10 +186,10 @@ export default function ProgressPage() {
 
     if (!selectedFramework) {
       toast({
-        title: t.progress.selectFramework || "Please Select Framework",
+        title: t.progress.selectFramework || t.common.stageFailed.replace("{stage}", "3"),
         description:
           t.progress.selectFrameworkDesc ||
-          "Please select a framework to continue",
+          t.common.missingDataDesc.replace("{data}", "Framework").replace("{instruction}", "Please select a framework to continue"),
         variant: "destructive",
       });
       return;
@@ -188,9 +197,9 @@ export default function ProgressPage() {
 
     if (!progress.stage1 || !progress.stage2) {
       toast({
-        title: "Missing Data",
+        title: t.common.missingData,
         description:
-          "Intent classification or framework selection data is missing",
+          t.common.missingDataDesc.replace("{data}", "Intent classification or framework selection").replace("{instruction}", ""),
         variant: "destructive",
       });
       return;
@@ -205,8 +214,8 @@ export default function ProgressPage() {
         ...progress.stage1,
         categories: [
           {
-            category: "Selected Intents",
-            description: "Intents selected by user",
+            category: t.common.selectedIntents,
+            description: t.common.selectedIntentsDesc,
             intents: selectedIntents,
           },
         ],
@@ -225,27 +234,27 @@ export default function ProgressPage() {
         apiKey,
         baseUrl || undefined,
         model || undefined,
+        targetLanguage,
       );
 
       if (!response.success) {
-        throw new Error(response.error || "Stage 3 failed");
+        throw new Error(response.error || t.common.stageFailed.replace("{stage}", "3"));
       }
 
       updateStage3(response.data);
 
       toast({
-        title: t.progress.stage3Complete || "PromptIR Generation Complete",
+        title: t.progress.stage3Complete || t.common.finalPromptGenerated,
         description:
           t.progress.stage3CompleteDesc ||
-          "PromptIR has been generated successfully",
-        variant: "destructive",
+          t.common.finalPromptReady,
       });
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Unknown error occurred";
+        err instanceof Error ? err.message : t.common.unknownError;
       setError(errorMessage);
       toast({
-        title: t.progress.stage3Failed || "PromptIR Generation Failed",
+        title: t.progress.stage3Failed || t.common.stageFailed.replace("{stage}", "3"),
         description: errorMessage,
         variant: "destructive",
       });
@@ -262,15 +271,17 @@ export default function ProgressPage() {
     toast,
     updateStage3,
     userInput,
+    t.common,
     t.progress,
+    targetLanguage,
   ]);
 
   // Execute Stage 4: Final Prompt Construction from PromptIR
   const executeStage4 = useCallback(async () => {
     if (!apiKey) {
       toast({
-        title: "API Key Required",
-        description: "Please configure your OpenAI API key in settings",
+        title: t.common.apiKeyRequired,
+        description: t.common.apiKeyRequiredDesc,
         variant: "destructive",
       });
       return;
@@ -282,8 +293,10 @@ export default function ProgressPage() {
       progress.stage3.combinations.length === 0
     ) {
       toast({
-        title: "Missing Data",
-        description: "PromptIR data is missing. Please complete Stage 3 first.",
+        title: t.common.missingData,
+        description: t.common.missingDataDesc
+          .replace("{data}", "PromptIR")
+          .replace("{instruction}", "Please complete Stage 3 first."),
         variant: "destructive",
       });
       return;
@@ -303,25 +316,26 @@ export default function ProgressPage() {
         apiKey,
         baseUrl || undefined,
         model || undefined,
+        { languageOverride: targetLanguage },
       );
 
       if (!response.success) {
-        throw new Error(response.error || "Stage 4 failed");
+        throw new Error(response.error || t.common.stageFailed.replace("{stage}", "4"));
       }
 
       updateStage4(response.data);
 
       toast({
-        title: "Final Prompt Generated",
-        description: "Your final prompt is ready!",
+        title: t.common.finalPromptGenerated,
+        description: t.common.finalPromptReady,
       });
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Unknown error occurred";
+        err instanceof Error ? err.message : t.common.unknownError;
       console.error("Stage 4 Error:", err);
       setError(errorMessage);
       toast({
-        title: "Stage 4 Failed",
+        title: t.common.stageFailed.replace("{stage}", "4"),
         description: errorMessage,
         variant: "destructive",
       });
@@ -336,6 +350,8 @@ export default function ProgressPage() {
     toast,
     updateStage4,
     userInput,
+    t.common,
+    targetLanguage,
   ]);
 
   // Initialize on page load
@@ -345,11 +361,15 @@ export default function ProgressPage() {
     if (input) {
       setUserInput(input);
       setUserInput(input);
+      // Get target language
+      const language = sessionStorage.getItem("targetLanguage") || undefined;
+      setTargetLanguage(language);
+
       // Auto-start Stage 1 when page loads (only once)
       if (!hasStartedRef.current) {
         hasStartedRef.current = true;
         startGeneration();
-        executeStage1(input);
+        executeStage1(input, language);
       }
     } else {
       // No input found, redirect to home
@@ -377,7 +397,7 @@ export default function ProgressPage() {
       setTimeout(() => {
         hasStartedRef.current = true;
         startGeneration();
-        executeStage1(userInput);
+        executeStage1(userInput, targetLanguage);
       }, 0);
     }
   };
@@ -390,14 +410,14 @@ export default function ProgressPage() {
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={handleGoBack}>
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back
+              {t.common.back}
             </Button>
           </div>
           <h1 className="text-lg font-semibold">{t.progress.title}</h1>
           <div className="w-20">
             {!isGenerating && progress.stage1 && (
               <Button variant="outline" size="sm" onClick={handleRegenerate}>
-                Regenerate
+                {t.common.regenerate}
               </Button>
             )}
           </div>

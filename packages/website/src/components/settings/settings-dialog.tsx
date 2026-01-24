@@ -60,7 +60,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
         <DialogHeader>
           <DialogTitle>{t.settings.title}</DialogTitle>
           <DialogDescription>
-            Configure your OpenAI API settings
+            {t.settings.description}
           </DialogDescription>
         </DialogHeader>
 
@@ -88,7 +88,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
               }
             />
             <p className="text-xs text-muted-foreground">
-              Optional: Use a custom base URL for compatible APIs
+              {t.settings.baseUrlHelp}
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
               }
             />
             <p className="text-xs text-muted-foreground">
-              Default model to use for prompt generation
+              {t.settings.modelHelp}
             </p>
           </div>
         </div>

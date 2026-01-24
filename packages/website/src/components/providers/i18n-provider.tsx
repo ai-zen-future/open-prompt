@@ -22,9 +22,10 @@ interface I18nContextType {
 const I18nContext = React.createContext<I18nContextType | undefined>(undefined);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
+  // Always initialize with defaultLocale to match server-side rendering
   const [locale, setLocaleState] = React.useState<Locale>(defaultLocale);
 
-  // Load locale from localStorage on mount
+  // Sync with localStorage after mount (client-side only)
   React.useEffect(() => {
     const savedLocale = localStorage.getItem("open-prompt-locale") as Locale;
     if (savedLocale && (savedLocale === "en" || savedLocale === "zh")) {

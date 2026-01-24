@@ -16,6 +16,7 @@ interface ChatInputProps {
   maxLength?: number;
   placeholder?: string;
   showCounter?: boolean;
+  extraActions?: React.ReactNode;
 }
 
 const MAX_CHARS = 2000;
@@ -29,6 +30,7 @@ export function ChatInput({
   maxLength = MAX_CHARS,
   placeholder,
   showCounter = true,
+  extraActions,
 }: ChatInputProps) {
   const { t } = useI18n();
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
@@ -103,24 +105,27 @@ export function ChatInput({
           {loading ? t.common.loading : t.common.pressCtrlEnterToSubmit}
         </p>
 
-        <Button
-          onClick={onSubmit}
-          disabled={!value.trim() || disabled || loading}
-          size="lg"
-          className="min-w-[140px]"
-        >
-          {loading ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              {t.common.loading}
-            </>
-          ) : (
-            <>
-              <Sparkles className="mr-2 h-4 w-4" />
-              {t.home.generateButton}
-            </>
-          )}
-        </Button>
+        <div className="flex items-center gap-3">
+          {extraActions}
+          <Button
+            onClick={onSubmit}
+            disabled={!value.trim() || disabled || loading}
+            size="lg"
+            className="min-w-[140px]"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                {t.common.loading}
+              </>
+            ) : (
+              <>
+                <Sparkles className="mr-2 h-4 w-4" />
+                {t.home.generateButton}
+              </>
+            )}
+          </Button>
+        </div>
       </div>
 
       {/* Warning when near limit */}

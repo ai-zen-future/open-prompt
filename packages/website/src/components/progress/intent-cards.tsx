@@ -214,7 +214,7 @@ export function IntentCards({
       className="w-full space-y-4 animate-fade-in"
       style={{ animationDelay: `${delay}ms`, animationFillMode: "both" }}
     >
-      {/* 要求4: Summary Section - 保持与卡片一致的样式 */}
+      {/* Summary Section - Maintains consistent styling with cards */}
       {data.summary && (
         <Card className="w-full">
           <CardContent className="py-4">
