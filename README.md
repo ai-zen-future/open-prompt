@@ -24,10 +24,12 @@
 
 ## 📖 Overview
 
-* **Open-prompt** transforms prompt engineering from intuition-based art into a **deterministic, systematic process**. By decomposing user intent and applying proven cognitive structure frameworks, it generates production-ready prompts optimized for different LLM providers.
-* Try the live demo at  [https://open-prompt-sand.vercel.app](https://open-prompt-sand.vercel.app)
+**Open-prompt** transforms prompt engineering from intuition-based art into a **deterministic, systematic process**. By decomposing user intent and applying proven cognitive structure frameworks, it generates production-ready prompts optimized for different LLM providers.
+
 <img width="1200" height="654" alt="image" src="https://github.com/user-attachments/assets/075ef161-b244-4ce1-8dc3-a31a1e2e1f94" />
 <img width="1200" height="654" alt="image" src="https://github.com/user-attachments/assets/3faa1bc8-bc64-4aa1-8c12-6203baec6b57" />
+
+Try the live demo at [https://open-prompt-sand.vercel.app](https://open-prompt-sand.vercel.app)
 
 ### 🎯 Why open-prompt?
 
