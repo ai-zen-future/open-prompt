@@ -26,6 +26,10 @@
 
 **open-prompt** 将基于直觉的提示词工程转化为**确定性、系统化的流程**。通过分解用户意图并应用经过验证的认知结构框架，系统能够生成针对不同 LLM 提供商优化的生产级提示词。
 
+<img width="1200" height="654" alt="image" src="https://github.com/user-attachments/assets/075ef161-b244-4ce1-8dc3-a31a1e2e1f94" />
+<img width="1200" height="654" alt="image" src="https://github.com/user-attachments/assets/3faa1bc8-bc64-4aa1-8c12-6203baec6b57" />
+
+
 ### 🎯 为什么选择 open-prompt？
 
 | 传统方法          | open-prompt               |

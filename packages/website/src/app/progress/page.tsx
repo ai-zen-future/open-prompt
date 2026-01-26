@@ -14,7 +14,7 @@ import {
   generatePromptIR,
   generateFinalPrompt,
 } from "@/lib/api";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 
 export default function ProgressPage() {
   const { t } = useI18n();
@@ -407,12 +407,16 @@ export default function ProgressPage() {
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={handleGoBack}>
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              {t.common.back}
-            </Button>
-          </div>
+          <button
+            type="button"
+            onClick={handleGoBack}
+            className="flex items-center gap-2 rounded-md px-2 py-1 transition hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            aria-label={t.home.title}
+            title={t.home.title}
+          >
+            <Sparkles className="h-6 w-6 text-primary" />
+            <span className="text-xl font-bold">{t.home.title}</span>
+          </button>
           <h1 className="text-lg font-semibold">{t.progress.title}</h1>
           <div className="w-20">
             {!isGenerating && progress.stage1 && (
